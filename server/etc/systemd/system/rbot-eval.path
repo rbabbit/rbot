@@ -1,0 +1,8 @@
+[Unit]
+Description=Wake private RBot tester on idle handoff
+RequiresMountsFor=/var/lib/rblab
+[Path]
+PathChanged=/var/lib/rblab/wake
+Unit=rbot-eval.service
+[Install]
+WantedBy=multi-user.target

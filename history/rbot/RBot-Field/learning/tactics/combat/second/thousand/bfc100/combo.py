@@ -1,0 +1,10 @@
+from pathlib import Path
+s=Path('reinforce.js').read_text()
+s=s.replace('d.health<(breach?37:58)&&distance(d,bay)<(released?56:80)','d.health<(released?(breach?20:34):(breach?37:58))&&distance(d,bay)<(released?30:80)')
+s=s.replace('if(!thermalSeen && gameTime>=nextRotate','if(!thermalSeen && gameTime>=nextRotate')
+Path('light.js').write_text(s)
+s=s.replace('screen>=(rocketsSeen&&componentAvailable("Cyb-Hvywpn-Acannon")?40:', 'screen>=(rocketsSeen&&gameTime>760000&&spare()>850?44:').replace('forces.length>140','forces.length>146').replace('const heavy=["Cyb-Hvywpn-Acannon","Cyb-Hvywpn-HPV","Cyb-Hvywpn-Mcannon"]','const heavy=["Cyb-Hvywpn-Acannon","Cyb-Hvywpn-HPV","Cyb-Hvywpn-Mcannon"]')
+s=s.replace('army.length>=106 && spare()>900','army.length>=111 && spare()>1400')
+Path('screen.js').write_text(s)
+s=s.replace('"R-Struc-Research-Upgrade03","R-Vehicle-Body05"','"R-Struc-Research-Upgrade06","R-Vehicle-Body05"').replace('"R-Vehicle-Metals03","R-Struc-RepairFacility","R-Wpn-Cannon-Damage05"','"R-Vehicle-Metals03","R-Struc-RepairFacility","R-Struc-Power-Upgrade01","R-Wpn-Cannon-Damage05"')
+Path('boost.js').write_text(s)

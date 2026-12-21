@@ -1,0 +1,157 @@
+diff --git a/src/clparse.cpp b/src/clparse.cpp
+index 80c470a..d67de36 100644
+--- a/src/clparse.cpp
++++ b/src/clparse.cpp
+@@ -800,6 +800,7 @@ bool ParseCommandLine(int argc, const char * const *argv)
+ 			sstrcpy(iptoconnect, token);
+ 			// also set spectate flag
+ 			cliConnectAsSpectator = (option == CLI_CONNECTTOIP_SPECTATE);
++			setHeadlessGameMode(wz_cli_headless);
+ 			break;
+ 		case CLI_CONNECTTOLOBBYGAME:
+ 		case CLI_CONNECTTOLOBBYGAME_SPECTATE:
+@@ -811,6 +812,7 @@ bool ParseCommandLine(int argc, const char * const *argv)
+ 			wz_lobby_game_to_connect_str = token;
+ 			// also set spectate flag
+ 			cliConnectAsSpectator = (option == CLI_CONNECTTOLOBBYGAME_SPECTATE);
++			setHeadlessGameMode(wz_cli_headless);
+ 			break;
+ 		case CLI_HOSTLAUNCH:
+ 			// go directly to host screen, bypass all others.
+diff --git a/src/loop.cpp b/src/loop.cpp
+index 824d518..e0883b8 100644
+--- a/src/loop.cpp
++++ b/src/loop.cpp
+@@ -736,7 +736,7 @@ GAMECODE gameLoop()
+ #endif
+ 	previousUpdateWasRender = true;
+ 
+-	if (headlessGameMode() && autogame_enabled())
++	if (headlessGameMode() && (autogame_enabled() || (!NetPlay.isHost && NetPlay.bComms)))
+ 	{
+ 		// Output occasional stats to stdout
+ 		stdOutGameSummary();
+diff --git a/src/multiint.cpp b/src/multiint.cpp
+index bf8e186..cbddbcd 100644
+--- a/src/multiint.cpp
++++ b/src/multiint.cpp
+@@ -576,6 +576,19 @@ void loadMultiScripts()
+ 	{
+ 		for (unsigned i = 0; i < game.maxPlayers; i++)
+ 		{
++			// RBot controls only our allocated 1v1 slot, using the normal script lifecycle.
++            if (headlessGameMode() && !NetPlay.isHost && NetPlay.bComms && i == selectedPlayer
++                && NetPlay.players[i].allocated && !NetPlay.players[i].isSpectator && game.maxPlayers == 2)
++            {
++                if (!loadPlayerScript("builtin/rbot-controller.js", i, AIDifficulty::MEDIUM))
++                {
++                    debug(LOG_ERROR, "RBot script failed to load");
++                    wzQuit(1);
++                    return;
++                }
++                debug(LOG_INFO, "RBot loaded in multiplayer slot %u", i);
++                continue;
++            }
+ 			// Skip human players. Do not skip local player for autogames
+ 			const bool bIsLocalPlayer = i == selectedPlayer;
+ 			const bool bShouldSkipThisPlayer = !bIsLocalPlayer || !autogame_enabled();
+@@ -6489,6 +6502,19 @@ TITLECODE WzMultiplayerOptionsTitleUI::run()
+ 	{
+ 		sendScoreCheck();
+ 		sendPing();
++        if (isHeadless && !NetPlay.isHost && selectedPlayer < MAX_PLAYERS && game.maxPlayers == 2
++            && NetPlay.players[selectedPlayer].allocated && !NetPlay.players[selectedPlayer].isSpectator
++            && !NetPlay.players[selectedPlayer].ready && NET_getDownloadingWzFiles().empty()
++            && multiplayPlayersCanCheckReady())
++        {
++            static UDWORD lastReady = 0;
++            if (realTime - lastReady >= 3000)
++            {
++                lastReady = realTime;
++                debug(LOG_INFO, "RBot ready request in slot %u", selectedPlayer);
++                sendReadyRequest(selectedPlayer, true);
++            }
++        }
+ 	}
+ 
+ 	// if we don't have the focus, then autoclick in the chatbox.
+diff --git a/src/quickjs_backend.cpp b/src/quickjs_backend.cpp
+index 3681404..55daead 100644
+--- a/src/quickjs_backend.cpp
++++ b/src/quickjs_backend.cpp
+@@ -2769,20 +2769,35 @@ static const JSCFunctionListEntry js_builtin_funcs[] = {
+ 
+ bool quickjs_scripting_instance::loadScript(const WzString& path, int player, int difficulty)
+ {
+-	UDWORD size;
+-	char *bytes = nullptr;
+-	if (!loadFile(path.toUtf8().c_str(), &bytes, &size))
+-	{
+-		debug(LOG_ERROR, "Failed to read script file \"%s\"", path.toUtf8().c_str());
+-		return false;
++	// The player controller is part of this executable. It cannot load a
++	// replacement from a remote map or a downloaded mod.
++	if (path.toUtf8() == "builtin/rbot-controller.js" && headlessGameMode()
++	    && !NetPlay.isHost && NetPlay.bComms && player == static_cast<int>(selectedPlayer))
++	{
++		static const char controller[] =
++#include "rbot-controller.inc"
++		;
++		m_path = path.toUtf8();
++		compiledScriptObj = JS_Eval_BypassLimitedContext(ctx, controller, sizeof(controller)-1,
++		    m_path.c_str(), JS_EVAL_TYPE_GLOBAL | JS_EVAL_FLAG_COMPILE_ONLY);
+ 	}
+-	if (!isHostAI())
++	else
+ 	{
+-		calcDataHash(reinterpret_cast<const uint8_t *>(bytes), size, DATA_SCRIPT);
++		UDWORD size;
++		char *bytes = nullptr;
++		if (!loadFile(path.toUtf8().c_str(), &bytes, &size))
++		{
++			debug(LOG_ERROR, "Failed to read script file \"%s\"", path.toUtf8().c_str());
++			return false;
++		}
++		if (!isHostAI())
++		{
++			calcDataHash(reinterpret_cast<const uint8_t *>(bytes), size, DATA_SCRIPT);
++		}
++		m_path = path.toUtf8();
++		compiledScriptObj = JS_Eval_BypassLimitedContext(ctx, bytes, size, path.toUtf8().c_str(), JS_EVAL_TYPE_GLOBAL | JS_EVAL_FLAG_COMPILE_ONLY);
++		free(bytes);
+ 	}
+-	m_path = path.toUtf8();
+-	compiledScriptObj = JS_Eval_BypassLimitedContext(ctx, bytes, size, path.toUtf8().c_str(), JS_EVAL_TYPE_GLOBAL | JS_EVAL_FLAG_COMPILE_ONLY);
+-	free(bytes);
+ 	if (JS_IsException(compiledScriptObj))
+ 	{
+ 		// compilation error / syntax error
+diff --git a/src/scores.cpp b/src/scores.cpp
+index 70ea916..9bfcc8a 100644
+--- a/src/scores.cpp
++++ b/src/scores.cpp
+@@ -618,7 +618,7 @@ void stdOutGameSummary(UDWORD realTimeThrottleSeconds, bool flush_output /* = tr
+ 		fprintf(stdout, "-- | ----------- | ---------- | ------------ | ------------- | ----------- | ------- |\n");
+ 		for (unsigned n = 0; n < std::min<unsigned>(MAX_PLAYERS, (unsigned)game.maxPlayers); ++n)
+ 		{
+-			if (NetPlay.players[n].ai < 0)
++			if (NetPlay.players[n].ai < 0 && n != selectedPlayer)
+ 			{
+ 				// skip closed slots / open / empty slots
+ 				continue;
+diff --git a/src/wrappers.cpp b/src/wrappers.cpp
+index 3abe747..488dcf6 100644
+--- a/src/wrappers.cpp
++++ b/src/wrappers.cpp
+@@ -119,9 +119,9 @@ static void setupLoadingScreen()
+ 
+ bool recalculateEffectiveHeadlessValue()
+ {
+-	if (hostlaunch == HostLaunch::Skirmish || hostlaunch == HostLaunch::Autohost || hostlaunch == HostLaunch::LoadReplay || autogame_enabled())
++	if (strlen(iptoconnect) || !cli_lobby_game_to_connect_str().empty() || hostlaunch == HostLaunch::Skirmish || hostlaunch == HostLaunch::Autohost || hostlaunch == HostLaunch::LoadReplay || autogame_enabled())
+ 	{
+-		// only support headless mode if hostlaunch is --skirmish or --autogame
++		// Headless clients also support direct and lobby joins.
+ 		return bHeadlessAutoGameModeCLIOption;
+ 	}
+ 	return false;

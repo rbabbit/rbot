@@ -1,0 +1,51 @@
+{
+  "champ": "000111010000100000000001010",
+  "games": 5,
+  "learned": 4,
+  "stats": {
+    "retreat.other.home0": [
+      3.7663359999999995,
+      0.3469261509934072
+    ],
+    "flank.other.advance0": [
+      2.8815999999999997,
+      2.7860352862335054
+    ],
+    "allocation.other.supported1": [
+      2.8815999999999997,
+      0.5140276293712636
+    ],
+    "allocation.other.outnumbered0": [
+      1.0,
+      0.7019319727891157
+    ],
+    "defence.other.inside0": [
+      1.96,
+      1.1852476190476189
+    ],
+    "retreat.other.push0": [
+      1.96,
+      1.3093066666666666
+    ],
+    "timing.other.formed0": [
+      1.0,
+      -0.44999999999999996
+    ],
+    "defence.close.gate0": [
+      1.0,
+      -0.8638573012353501
+    ],
+    "retreat.close.home0": [
+      1.0,
+      -0.930965367965368
+    ],
+    "flank.close.advance1": [
+      1.0,
+      -0.8818881444141538
+    ],
+    "retreat.close.push0": [
+      1.0,
+      -1.12360348583878
+    ]
+  }
+}

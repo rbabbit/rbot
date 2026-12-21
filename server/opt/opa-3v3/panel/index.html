@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/assets/favicon.png"><title>Lobby control · Warzone 2100</title>
+<link rel="stylesheet" href="/lobby/style.css"><script defer src="/lobby/app.js"></script>
+</head><body>
+<header><div><svg width="35" height="32" viewBox="0 0 35 32" fill="currentColor" aria-hidden="true"><path d="M0 4h7l6 14 2-5-4-9h7l6 14 5-14h6L24 30l-6-12-5 12Z"/></svg> WARZONE 2100 <small> / &nbsp; WZ2100.UK</small><strong id="link">Connecting</strong></div></header>
+<main>
+<h1>Lobby control</h1>
+<section class="doctrine" aria-label="RBot play style">
+<div><label for="style">RBot style</label><h2 id="styleName">RBot Learning</h2><p id="styleHelp"></p><p id="learning"></p></div>
+<select id="style"><option value="original-repair" selected>RBot Learning</option><option value="original">Original</option></select>
+</section>
+<section class="controls">
+<div class="map"><canvas id="terrain" width="720" height="340" aria-label="Selected map starting positions"></canvas></div>
+<div class="setup"><label for="map">Map to host</label>
+<select id="map"><option value="opa">Opa 3v3</option><option value="rb">RB Useful FFA</option><option value="rbot">RBot 1v1</option></select>
+<p id="detail"></p>
+<div class="actions">
+<button id="host" disabled>▶ &nbsp; Host</button>
+<button id="stop" disabled>■ &nbsp; Stop hosting</button>
+<button id="kill" disabled>Kill all hosts</button></div>
+</div></section>
+<div class="line"><h2>Host slots</h2><span id="mode"></span></div>
+<div id="rooms"></div><p id="notice" role="status"></p>
+<div class="line"><h2>RBot multiplayer</h2><span id="pilotStatus">Connecting</span></div>
+<section id="pilot">
+<div class="pilotbar"><div><b id="target">Join as RBot</b><p id="pilotNote" role="status"></p></div>
+<div class="actions"><button disabled id="scan">Refresh games</button><button disabled id="leave">Stop RBot</button></div></div>
+<div id="pcRows"></div>
+<div class="pilotbar"><p>RBot readies up and plays on the VPS. Choose a 1v1 room that allows bots. Best on RO_1v1Full_FIX.</p><small id="listTime"></small></div>
+</section>
+<div class="line"><h2>Game history</h2><div class="counts"><b id="hosted">–</b> Hosted &nbsp; <b id="played">–</b> Played</div></div>
+<p><a href="/bot">RBot multiplayer results ↗</a></p>
+<p id="record">RBot · Awaiting results</p>
+<section class="history"><table><thead><tr><th>Map</th><th>Hosted</th><th>Started</th><th>Status</th></tr></thead><tbody id="games"></tbody></table>
+<footer><span id="range"></span><button id="prev" disabled aria-label="Previous page">←</button><button id="next" disabled aria-label="Next page">→</button></footer></section>
+<p>Times are local. Hosted counts public lobbies. Played counts matches that started.</p>
+</main>
+<dialog><h2 id="question"></h2><p id="warning"></p><div class="actions"><button id="cancel" autofocus>Cancel</button><button id="confirm">Confirm</button></div></dialog>
+</body></html>
+

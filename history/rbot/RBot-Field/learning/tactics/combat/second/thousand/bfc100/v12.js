@@ -1,0 +1,640 @@
+const net=[[-1.9411, 1.2112, -0.2944, 1.851, -0.3899, 1, 8, 1.0023, -0.3589, -0.9185, 3.8186, 2.4371, 896.5857, 82.8276, -0.4738, -0.8751, 1.1431, 0, 3, 2.035, -0.0754, 0.9282, 64.0879, 79.0879, 140.8557, 0, 2, -0.8158, -0.2092, -0.6152, 24], [0.4083, 0.0516, 2, 3, 1.6153, 1, 2.5256, -1.514, -0.2297, -4.1324, -2.9797, 6.5828, 704.6819, 79.3172, -0.8985, 2.0241, 1.5473, 0, 3, 1.0164, 0.4445, 5.5624, 42.55, 112, 148.8703, 1, 2, -0.685, -0.0304, 4.7745, 26], [], [], [-0.279, 0.209, 0.5644, 1.7596, 1.5441, 0.0348, 3.1191, 0.2553, -0.8363, -0.1331, 3.6286, 2.0587, 474.3862, 73.2632, -1.8109, -2.7727, 0.7571, 3, 3, 1.0088, 0.8012, 3.328, 36.1677, 97.8034, 96.9299, 1, 2, 0.0635, 0.3013, 2.8524, -0.4563, 0.658, 0.1862, 2.1872, 1.8313, 0.0498, 5.3228, -0.1761, -0.8363, -0.8856, 6.3762, 2.1217, 441.9449, 100.3957, -1.8109, -2.7727, 1.1974, 3, 3, 0.9862, 1.664, 2.4013, 44.2923, 71.6568, 83.2947, 1, 2, -0.726, -0.5222, 4.4157]];
+// Rebuild a wave following a failed push. Keep mobile survivors fighting
+// until support catches up, rather than sending new units out alone.
+let mustering=false, musterStart=0, lastMarch=0, lastRetreat=0;
+function rebuildWave(army,enemies){
+ if(!W.length||W.length<30||!released)return false;
+ if(!lastMarch)lastMarch=gameTime;
+ const strength=army.length;
+ const contact=enemies.filter(e=>e.type===DROID&&depth(e)<39);
+ if(!mustering&&strength<W[22]&&spread<60&&gameTime-lastMarch>75000&&
+    gameTime-lastRetreat>120000&&gameTime<1570000){
+  mustering=true;musterStart=gameTime;lastRetreat=gameTime;
+  debug("REGROUP "+gameTime+" "+strength);
+ }
+ if(!mustering)return false;
+ if(strength>=W[23]||(gameTime-musterStart>W[24]*1000&&strength>=(W[30]||25))||gameTime>=1600000){
+  mustering=false;lastMarch=gameTime;
+  debug("RECOMMIT "+gameTime+" "+strength);return false;
+ }
+ const inside=contact.filter(e=>depth(e)<24);
+ for(const d of army){
+  if(d.order===DORDER_RTR&&d.health<88)continue;
+  const local=nearest(inside.length?inside:contact,d);
+  if(local&&distance(local,d)<7.5){orderDroidObj(d,DORDER_ATTACK,local);continue;}
+  const rank=tile(16+(d.id%5),(Math.floor(d.id/2)%13-6)*1.75);
+  if(distance(d,rank)>3&&droidCanReach(d,rank.x,rank.y))move(d,rank);
+ }
+ return true;
+}
+// One allocation ledger per decision tick. No game objects retained.
+let allocatedFire={},spread=0;
+function allocate(force){
+ allocatedFire={};
+ if(!W.length||!force.length)return;
+ const depths=force.map(depth).sort((a,b)=>a-b);
+ spread=depths[Math.floor(depths.length*.6)];
+}
+function claim(d,e){
+ if(!orderDroidObj(d,DORDER_ATTACK,e))return false;
+ allocatedFire[e.id]=(allocatedFire[e.id]||0)+1;
+ orders[1]++;
+ return true;
+}
+// Residual controller. Only normal visible contacts and friendly telemetry enter the policy.
+let mode=-1,W=[],lastFrame=0,losses=0,orders=[0,0,0,0],killed=0,recentLoss=0;
+function eventDestroyed(o){
+ if(o.type!==DROID)return;
+ if(o.player===me){losses++;recentLoss++;}
+ else if(o.player===1-me)killed++;
+}
+function perceive(force,targets){
+ if(!chosen)return;
+ const ground=targets.filter(e=>e.type===DROID);
+ if(mode<0||mode===2){
+  const flame=thermalSeen||ground.some(d=>/Flam|Thermite/i.test(d.weapons[0].id));
+  const missile=rocketsSeen||ground.some(d=>/Rocket|Lancer/i.test(d.weapons[0].id));
+  mode=flame?3:missile?0:scouted&&pressureHistory>0&&pressureHistory<10?4:ground.length>=10&&!campSeen?1:2;
+  // Keep the undefeated north baseline for heavy contact.
+  W=uy>0&&(mode===0||mode===1)?[]:net[mode]||[];
+ }
+ if(mode===4&&net[4].length===60)W=net[4].slice(uy>0?0:30,uy>0?30:60);
+ if(W.length>=30){mix=W[25];tech=W[26];}
+ allocate(force);
+ if(gameTime-lastFrame>=10000){
+  const avg=force.reduce((n,d)=>n+depth(d),0)/Math.max(1,force.length);
+  debug("XP "+[gameTime,mode,force.length,ground.length,Math.round(avg),killed,losses,...orders].join(" "));
+  lastFrame=gameTime;recentLoss=0;
+ }
+}
+function hardpoint(k){
+ const offset=W.length>17?W[17]:0;
+ const setback=W.length>18?W[18]:3;
+ const column=(k*7+offset)%12;
+ return {x:5+column*2,y:wallY-Math.sign(uy)*(setback+3*Math.floor(k/12))};
+}
+function localOrder(d,near,gap,range,lane,targets,army,buildings){
+ if(!W.length||!released||!near||gap>16||depth(d)<10)return false;
+ if((d.y-wallY)*uy<2&&gap>5)return false;
+ let friends=0,hostile=0,best=null,cost=1e6;
+ for(const f of army)if((f.x-d.x)**2+(f.y-d.y)**2<64)friends++;
+ for(const e of targets){
+  const dd=(e.x-d.x)**2+(e.y-d.y)**2;
+  if(dd<100)hostile++;
+  if(dd>range*range)continue;
+  // Penalise redundant fire on a target already covered by nearby allies.
+  const load=(allocatedFire[e.id]||0)/Math.max(1,e.health/20);
+  const value=W[19]*Math.max(0,load-1)+dd/(range*range)+W[7]*e.health*.01+(e.type===STRUCTURE?W[8]:0);
+  if(value<cost){cost=value;best=e;}
+ }
+ const advantage=(friends-hostile)/(friends+hostile+1);
+ const exposed=Math.max(0,Math.min(1,(depth(d)-spread-4)/10));
+ const support=clamp((friends-hostile)/15,-1,1);
+ const risk=(W.length>=30?W[27]*support:0)+W[20]*exposed+W[0]+W[1]*(1-d.health*.01)-W[2]*advantage+W[3]*(1-gap/range)+W[4]*Math.min(1,recentLoss/10);
+ const side=clamp(lane*W[5]+across(near)*(1-W[5]),-13,13);
+ if(risk>0&&gap<=range+1&&depth(d)>16){
+  const p=tile(depth(d)-W[6],across(d)*.8+side*.2);
+  if(droidCanReach(d,p.x,p.y)&&orderDroidLoc(d,DORDER_MOVE,p.x,p.y)){orders[0]++;return true;}
+ }
+ if(best&&(risk>W[9]||(W.length>=30&&advantage>W[28]))&&claim(d,best))return true;
+ const advance=(W.length>=30&&d.droidType===DROID_CYBORG?W[29]:0)+W[10]+W[11]*advantage-W[21]*exposed;
+ const p=tile(Math.max(depth(d)-2,depth(near)+advance),side);
+ if(distance(d,p)<1.6)return false;
+ if(droidCanReach(d,p.x,p.y)&&orderDroidLoc(d,DORDER_MOVE,p.x,p.y)){orders[2]++;return true;}
+ return false;
+}
+const options=[[0, 0, 0, 0], [0, 0, 0, 1], [0, 0, 0, 2], [0, 0, 1, 0], [0, 0, 1, 1], [0, 0, 1, 2], [0, 0, 2, 0], [0, 0, 2, 1], [0, 0, 2, 2], [0, 1, 0, 0], [0, 1, 0, 1], [0, 1, 0, 2], [0, 1, 1, 0], [0, 1, 1, 1], [0, 1, 1, 2], [0, 1, 2, 0], [0, 1, 2, 1], [0, 1, 2, 2], [0, 2, 0, 0], [0, 2, 0, 1], [0, 2, 0, 2], [0, 2, 1, 0], [0, 2, 1, 1], [0, 2, 1, 2], [0, 2, 2, 0], [0, 2, 2, 1], [0, 2, 2, 2], [1, 0, 0, 0], [1, 0, 0, 1], [1, 0, 0, 2], [1, 0, 1, 0], [1, 0, 1, 1], [1, 0, 1, 2], [1, 0, 2, 0], [1, 0, 2, 1], [1, 0, 2, 2], [1, 1, 0, 0], [1, 1, 0, 1], [1, 1, 0, 2], [1, 1, 1, 0], [1, 1, 1, 1], [1, 1, 1, 2], [1, 1, 2, 0], [1, 1, 2, 1], [1, 1, 2, 2], [1, 2, 0, 0], [1, 2, 0, 1], [1, 2, 0, 2], [1, 2, 1, 0], [1, 2, 1, 1], [1, 2, 1, 2], [1, 2, 2, 0], [1, 2, 2, 1], [1, 2, 2, 2], [2, 0, 0, 0], [2, 0, 0, 1], [2, 0, 0, 2], [2, 0, 1, 0], [2, 0, 1, 1], [2, 0, 1, 2], [2, 0, 2, 0], [2, 0, 2, 1], [2, 0, 2, 2], [2, 1, 0, 0], [2, 1, 0, 1], [2, 1, 0, 2], [2, 1, 1, 0], [2, 1, 1, 1], [2, 1, 1, 2], [2, 1, 2, 0], [2, 1, 2, 1], [2, 1, 2, 2], [2, 2, 0, 0], [2, 2, 0, 1], [2, 2, 0, 2], [2, 2, 1, 0], [2, 2, 1, 1], [2, 2, 1, 2], [2, 2, 2, 0], [2, 2, 2, 1], [2, 2, 2, 2]],params=[[0.891148086625123, 1.104945099166003, 1.0848837667647728, 1.1092710290776397, 1.2101649941701025, 1.1901036617688723, 1.1506872694869583, 1.251581234579421, 1.2315199021781909, 0.8703970266461596, 0.9712909917386222, 0.951229659337392, 0.975616921650259, 1.0765108867427216, 0.9604481390772228, 1.0170331620595774, 1.1179271271520401, 1.09786579475081, 1.1080062297047037, 1.2089001947971665, 1.1888388623959363, 1.2132261247088032, 1.314120089801266, 1.2940587574000357, 1.2546423651181215, 1.4181569993170309, 1.335474997809354, 1.1596560821770172, 1.26055004726948, 1.2404887148682497, 1.2648759771811167, 1.466923800846478, 1.3457086098723492, 1.306292217590435, 1.4071861826828977, 1.3871248502816675, 1.0260019747496363, 1.126895939842099, 1.1068346074408688, 1.1312218697537357, 1.2321158348461985, 1.2120545024449683, 1.1342854542768581, 1.2735320752555168, 1.2534707428542866, 1.2636111778081807, 1.3645051429006432, 1.4348599257802932, 1.36883107281228, 1.4697250379047426, 1.4496637055035124, 1.4102473132215985, 1.480671933178741, 1.4910799459128308, 1.0659833899067153, 1.166877354999178, 1.1468160225979478, 1.1712032849108147, 1.2720972500032774, 1.2520359176020472, 1.212619525320133, 1.3135134904125958, 1.396208856372716, 0.9323292824793343, 0.9003115229962881, 1.0131619151705669, 1.0375491774834338, 1.1384431425758965, 1.1183818101746663, 1.0789654178927521, 1.1798593829852149, 1.1597980505839847, 1.1699384855378785, 1.2708324506303412, 1.250771118229111, 1.375112002501122, 1.3760523456344407, 1.3559910132332105, 1.3165746209512963, 1.417468586043759, 1.3974072536425288], [0.16588903081659423, 0.3493150324120611, 0.30218538645093124, 0.12398485860725277, 0.2766566479223006, 0.22952700196117076, 0.2669987637696182, 0.41967055308466594, 0.3725409071235361, 0.187668001379997, 0.34033979069504483, 0.293210144733915, 0.11500961689023655, 0.26768140620528436, 0.18351043712421491, 0.25802352205260193, 0.41069531136764975, 0.36356566540651986, 0.42363144991939083, 0.5763032392344387, 0.5291735932733088, 0.35097306542963036, 0.5036448547446782, 0.45651520878354834, 0.4939869705919957, 0.7926698484176274, 0.5995291139459137, 0.16233015363747075, 0.3150019429525186, 0.2678722969913887, 0.08967176914771025, 0.19950387738772554, 0.1952139125016282, 0.23268567431007564, 0.38535746362512346, 0.3382278176639936, 0.1533549119204545, 0.30602670123550235, 0.25889705527437246, 0.080696527430694, 0.23336831674574182, 0.18623867078461195, 0.18889959412743368, 0.3763822219081072, 0.3292525759469773, 0.3893183604598483, 0.5419901497748961, 0.6941453887099664, 0.3166599759700878, 0.46933176528513565, 0.42220211932400586, 0.4596738811324532, 0.612345670447501, 0.5652160244863712, 0.05563348933371315, 0.20830527864876097, 0.1611756326876311, -0.01702489515604738, 0.13564689415900044, 0.0885172481978706, 0.12598901000631801, 0.27866079932136584, 0.19314750516648102, 0.0466582476166969, 0.15871603198309064, 0.15220039097061486, -0.02600013687306363, 0.1266716524419842, 0.07954200648085435, 0.11701376828930177, 0.26968555760434965, 0.22255591164321978, 0.2826216961560907, 0.43529348547113855, 0.38816383951000866, 0.1779431695903027, 0.3626351009813781, 0.3155054550202482, 0.3529772168286956, 0.5056490061437434, 0.4585193601826136], [1.0042074410758313, 1.0457584648402802, 1.054314914108447, 1.047797408732095, 1.0893484324965441, 1.0979048817647106, 1.0488570768035694, 1.0904081005680184, 1.098964549836185, 0.9835523316211983, 1.0251033553856472, 1.033659804653814, 1.027142299277462, 1.068693323041911, 1.0772497723100776, 1.0282019673489364, 1.0697529911133854, 1.078309440381552, 1.0637477582917567, 1.105298782056206, 1.1138552313243724, 1.1073377259480206, 1.1488887497124696, 1.157445198980636, 1.1083973940194949, 1.149948417783944, 1.1585048670521105, 1.066571040153233, 1.108122063917682, 1.1166785131858485, 1.1101610078094968, 1.1517120315739457, 1.1602684808421122, 1.111220675880971, 1.1527716996454203, 1.1613281489135867, 1.0459159306986, 1.087466954463049, 1.0960234037312155, 1.0895058983548638, 1.1310569221193127, 1.1396133713874792, 1.090565566426338, 1.1321165901907873, 1.1406730394589537, 1.1261113573691586, 1.1676623811336075, 1.1762188304017742, 1.1697013250254222, 1.2112523487898712, 1.2198087980580379, 1.1707609930968967, 1.2123120168613457, 1.2208684661295124, 1.023766747552396, 1.065317771316845, 1.0738742205850116, 1.0673567152086596, 1.1089077389731088, 1.1174641882412752, 1.068416383280134, 1.109967407044583, 1.1185238563127498, 1.003111638097763, 1.044662661862212, 1.0532191111303786, 1.0467016057540266, 1.0882526295184758, 1.0968090787866422, 1.047761273825501, 1.08931229758995, 1.0978687468581168, 1.0833070647683214, 1.1248580885327706, 1.133414537800937, 1.1268970324245853, 1.1684480561890342, 1.177004505457201, 1.1279567004960596, 1.1695077242605088, 1.1780641735286752], [1.172848392863271, 1.3473951351275149, 1.3565530530506926, 1.3654022651379407, 1.4286247933869582, 1.437782711310136, 1.3529645499985388, 1.416187078247556, 1.4253449961707338, 1.3232177802611191, 1.3864403085101364, 1.3955982264333142, 1.4044474385205625, 1.4676699667695798, 1.5052681520233109, 1.3920097233811606, 1.4552322516301779, 1.4643901695533557, 1.3427386889068846, 1.405961217155902, 1.4151191350790797, 1.423968347166328, 1.4871908754153453, 1.496348793338523, 1.4115306320269259, 1.4824860989566908, 1.4839110781991212, 1.3553800383473706, 1.418602566596388, 1.4277604845195657, 1.436609696606814, 1.5194478175471144, 1.5089901427790091, 1.424171981467412, 1.4873945097164294, 1.4965524276396072, 1.3944252117299925, 1.4576477399790098, 1.4668056579021875, 1.4756548699894356, 1.5388773982384532, 1.5480353161616307, 1.4853481140485998, 1.526439683099051, 1.5355976010222288, 1.4139461203757577, 1.4771686486247753, 1.4905749684197598, 1.4951757786352011, 1.5442080675472627, 1.533759867828067, 1.4827380634957992, 1.5459605917448165, 1.5551185096679943, 1.33956237931497, 1.4027849075639873, 1.411942825487165, 1.4207920375744134, 1.4840145658234307, 1.4931724837466085, 1.4083543224350112, 1.4715768506840288, 1.4974142965672648, 1.3786075526975916, 1.4523758272419327, 1.4509879988697867, 1.459837210957035, 1.5230597392060523, 1.53221765712923, 1.447399495817633, 1.5106220240666504, 1.5197799419898281, 1.398128461343357, 1.4613509895923746, 1.4705089075155522, 1.5022403474985837, 1.5425806478518178, 1.5517385657749956, 1.4669204044633986, 1.5301429327124159, 1.5393008506355936], [1.2650171167837732, 1.2567750408773104, 1.2653314901454769, 1.3276077717829944, 1.3193656958765314, 1.327922145144698, 1.3269013914278964, 1.3186593155214335, 1.3272157647896, 1.278855751213624, 1.270613675307161, 1.2791701245753277, 1.3414464062128453, 1.3332043303063823, 1.3417607795745488, 1.340740025857747, 1.3324979499512841, 1.3410543992194508, 1.3337321947300775, 1.3254901188236146, 1.334046568091781, 1.3963228497292985, 1.3880807738228356, 1.3966372230910022, 1.3956164693742006, 1.3873743934677376, 1.3959308427359043, 1.338249720961642, 1.330007645055179, 1.3385640943233454, 1.400840375960863, 1.3925983000544, 1.4011547493225667, 1.400133995605765, 1.391891919699302, 1.4004483689674687, 1.3520883553914926, 1.3438462794850297, 1.3524027287531963, 1.4146790103907139, 1.406436934484251, 1.4149933837524176, 1.4365870676202053, 1.405730554129153, 1.4142870033973194, 1.4069647989079461, 1.3987227230014831, 1.4072791722696496, 1.4695554539071671, 1.4613133780007044, 1.4698698272688708, 1.4688490735520692, 1.4606069976456062, 1.4691634469137729, 1.311126351630498, 1.3028842757240353, 1.3114407249922018, 1.3737170066297193, 1.3654749307232563, 1.374031379991423, 1.3730106262746213, 1.3647685503681584, 1.3733249996363248, 1.324964986060349, 1.316722910153886, 1.3252793594220527, 1.3875556410595702, 1.3793135651531072, 1.3878700144212737, 1.386849260704472, 1.378607184798009, 1.3871636340661757, 1.3798414295768024, 1.3715993536703395, 1.380155802938506, 1.4558229077856784, 1.4341900086695605, 1.4427464579377272, 1.4417257042209255, 1.4334836283144625, 1.4420400775826292]],explore=-1;
+// Condition choices on contacts detected by our own units.
+let mix=1,tech=0,posture=0,caution=1,chosen=false;
+let pressureHistory=0,thermalSeen=0,rocketsSeen=0;
+const withdrawUntil={},regroupAt={};
+let fallbacks=0,commands=0,researchOrders=0;
+function decide(army,enemies,planes){
+ if(chosen)return;
+ const seen=enemies.filter(e=>e.type===DROID);
+ for(const e of seen){
+  const w=e.weapons[0].id;
+  if(/Flam|Thermite/i.test(w))thermalSeen=1;
+  if(/Rocket|Lancer/i.test(w))rocketsSeen=1;
+ }
+ pressureHistory=Math.max(pressureHistory,seen.length);
+ if(gameTime<295000)return;
+ // Bucket by observed pressure, never by the opponent's name.
+ const context=thermalSeen?0:rocketsSeen?1:pressureHistory>0||lastPressure>0?2:scouted?3:4;
+ const x=[thermalSeen,rocketsSeen,pressureHistory,Number(scouted),army.length];
+ const values=params[context];
+ const policy=explore>=0?explore:values.indexOf(Math.max(...values));
+ [mix,tech,posture,caution]=options[policy];
+ debug("LEARN "+JSON.stringify({x,context,policy,actions:options[policy],time:gameTime}));
+ chosen=true;
+}
+function researchList(){
+ if(thermalSeen||mortarContact)return ["R-Wpn-Cannon4AMk1","R-Wpn-Cannon-Damage04","R-Vehicle-Metals03","R-Cyborg-Metals03","R-Struc-Research-Upgrade04","R-Wpn-Cannon-ROF01","R-Wpn-Cannon-Damage06","R-Vehicle-Metals05","R-Cyborg-Metals05",...priorities[tech]];
+ if(!chosen)return opening;
+ return priorities[tech];
+}
+function fallback(d,gap,range,near,retreatLane){
+ if(!chosen||!near||depth(d)<11||gap>range+1)return false;
+ const contact=gap<range-[4.5,2.5,1][caution];
+ const low=d.health<[20,49,76][caution];
+ if(regroupAt[d.id]>gameTime&&withdrawUntil[d.id]<=gameTime)return false;
+ if(!contact&&!low&&!(withdrawUntil[d.id]>gameTime))return false;
+ if(!(withdrawUntil[d.id]>gameTime)){
+  withdrawUntil[d.id]=gameTime+[900,1700,2900][caution];
+  regroupAt[d.id]=withdrawUntil[d.id]+2200;fallbacks++;
+ }
+ const p=tile(depth(d)-[3,4,6][caution],across(d)*.85+retreatLane*.15);
+ if(!droidCanReach(d,p.x,p.y))return false;
+ if(orderDroidLoc(d,DORDER_MOVE,p.x,p.y)){commands++;return true;}
+ return false;
+}
+function record(){
+ const army=enumDroid(me).filter(guns);
+ const dr=army.filter(d=>d.droidType===DROID_CYBORG);
+ const avg=Math.round(army.reduce((a,d)=>a+depth(d),0)/Math.max(1,army.length));
+ debug("FIELD "+[gameTime,army.length,dr.length,avg,fallbacks,commands,researchOrders,army.filter(d=>d.weapons[0].id==="Cannon4AUTOMk1").length].join(" "));
+}
+setTimer("record",15000);
+// RBot Aggressive | Warzone 2100 4.7.0 | high-oil, T1, full-base 1v1
+// Only plain values and IDs survive a decision tick. No engine objects are retained.
+const home=startPositions[me], goal=startPositions[1-me];
+const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const span=Math.max(1,distance(home,goal));
+const ux=(goal.x-home.x)/span, uy=(goal.y-home.y)/span;
+const depth=p=>(p.x-home.x)*ux+(p.y-home.y)*uy;
+const across=p=>(p.y-home.y)*ux-(p.x-home.x)*uy;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+function tile(f,s){
+ return {x:clamp(Math.round(home.x+ux*f-uy*s),2,mapWidth-3),
+         y:clamp(Math.round(home.y+uy*f+ux*s),2,mapHeight-3)};
+}
+function nearest(list,p){
+ let found=null, min=Infinity;
+ for(const x of list){const d=(x.x-p.x)**2+(x.y-p.y)**2;if(d<min){min=d;found=x;}}
+ return found;
+}
+const built=k=>enumStruct(me,k).filter(s=>s.status===BUILT);
+const spare=()=>playerPower(me)-queuedPower(me);
+const guns=d=>d.weapons&&d.weapons.length>0;
+const visible=()=>enumRange(home.x,home.y,Math.ceil(Math.hypot(mapWidth,mapHeight)),ENEMIES,true)
+ .filter(x=>x.type===STRUCTURE||(x.type===DROID&&!x.isVTOL));
+
+
+// Scout both lanes before committing reserves. Falling back to defence is
+// important when a quiet opening turns into a delayed ground push.
+let lastPressure=0, lastAir=-1000000, campSeen=false, scouted=false;
+let scouts=[], nextRecon=230000, airCount=0;
+const flak="AAGun2Mk1", site="AASite-QuadBof";
+const isFlak=d=>guns(d)&&d.weapons[0].id===flak;
+function quiet(){return gameTime>=340000&&gameTime-lastPressure>180000;}
+function airRisk(){return gameTime-lastAir<180000||campSeen||quiet();}
+function recon(all,ground,air){
+ if(ground.some(e=>e.type===DROID&&guns(e)&&depth(e)<span*.58))lastPressure=gameTime;
+ if(air.length||ground.some(e=>e.type===STRUCTURE&&[VTOL_FACTORY,REARM_PAD].includes(e.stattype))){
+  campSeen=true;lastAir=gameTime;
+ }
+ airCount=air.length;
+ if(released){scouts=[];return;}
+ if(gameTime>=nextRecon&&gameTime-lastPressure>170000&&!campSeen&&!scouted){
+  scouts=all.filter(d=>guns(d)&&d.canHitGround&&d.order!==DORDER_RECYCLE).slice(0,4).map(d=>d.id);
+  nextRecon=gameTime+100000;
+ }
+ for(const d of all){
+  const i=scouts.indexOf(d.id);
+  if(i<0)continue;
+  if(depth(d)>span*.60)scouted=true;
+  const p=tile(span-6,[-11,11,-5,5][i]);
+  if(d.order!==DORDER_MOVE&&distance(d,p)>3)move(d,p);
+ }
+}
+// Keep three flak vehicles at home and escort both sides of the column.
+function cover(aa,planes,line){
+ const lead=line.length?line.map(depth).sort((a,b)=>b-a)[Math.floor(line.length*.25)]:15;
+ for(let i=0;i<aa.length;i++){
+  const d=aa[i];
+  const target=nearest(planes,d);
+  if(target&&distance(d,target)<=11.8){
+   if(d.order!==DORDER_ATTACK)orderDroidObj(d,DORDER_ATTACK,target);
+   continue;
+  }
+  const forward=i>=3&&released;
+  if(forward&&(d.y-wallY)*uy<2&&lead>27){
+   move(d,{x:d.x<18?7:29,y:wallY+Math.sign(uy)*5});continue;
+  }
+  const row=forward?Math.max(15,Math.min(span-6,lead-4)):i<3?6:16;
+  move(d,tile(row,(i%5-2)*5));
+ }
+}
+function defendSky(idle){
+ if(!campSeen||!isStructureAvailable(site,me)||spare()<280)return;
+ const cells=enumStruct(me,site);
+ for(let i=cells.length;i<Math.min(12,cells.length+2)&&idle.length;i++){
+  const p={x:6+((i*3)%4)*8,y:home.y+Math.sign(uy)*(18-5*Math.floor(i/4))};
+  const d=nearest(idle,p);
+  const loc=pickStructLocation(d,site,p.x,p.y);
+  if(loc&&distance(loc,p)<7&&orderDroidBuild(d,DORDER_BUILD,site,loc.x,loc.y))idle.splice(idle.indexOf(d),1);
+ }
+}
+
+const opening=["R-Vehicle-Prop-Halftracks", "R-Vehicle-Body05", "R-Cyborg-Metals01", "R-Defense-HardcreteGate", "R-Defense-WallTower02", "R-Struc-Research-Upgrade02", "R-Struc-Factory-Upgrade01", "R-Wpn-Cannon4AMk1", "R-Wpn-Cannon-Damage03", "R-Struc-Factory-Upgrade03", "R-Vehicle-Metals02", "R-Cyborg-Metals02", "R-Struc-Research-Upgrade04"];
+const researchPlan=["R-Vehicle-Prop-Halftracks","R-Vehicle-Body05","R-Cyborg-Metals01","R-Defense-HardcreteGate","R-Defense-WallTower02","R-Struc-Factory-Upgrade01","R-Struc-Research-Upgrade02","R-Wpn-Cannon-Damage02","R-Cyborg-Metals02","R-Defense-WallUpgrade03","R-Vehicle-Metals02","R-Struc-Research-Upgrade04","R-Wpn-Cannon-Accuracy01","R-Wpn-Cannon-Damage04","R-Struc-Factory-Upgrade04","R-Struc-Power-Upgrade01","R-Wpn-Cannon-ROF01","R-Wpn-Cannon5","R-Vehicle-Engine03","R-Cyborg-Metals03","R-Wpn-Cannon-Damage06","R-Struc-Research-Upgrade06","R-Wpn-Cannon-Accuracy02","R-Wpn-Cannon6TwinAslt","R-Vehicle-Metals04","R-Cyborg-Hvywpn-Acannon","R-Wpn-Cannon-ROF03","R-Sys-Sensor-Upgrade01","R-Struc-Power-Upgrade01c","R-Vehicle-Metals06","R-Wpn-Cannon-Damage07","R-Struc-Factory-Upgrade07","R-Cyborg-Metals06","R-Wpn-Cannon-ROF05","R-Wpn-Cannon-Damage09"];
+const priorities=[["R-Wpn-Cannon-Damage05", "R-Wpn-Cannon-ROF02", "R-Cyborg-Hvywpn-HPV", "R-Vehicle-Metals04", "R-Cyborg-Metals03", "R-Wpn-Cannon-Accuracy02"], ["R-Vehicle-Armor-Heat03", "R-Defense-WallUpgrade04", "R-Wpn-Cannon-Damage04", "R-Cyborg-Armor-Heat02", "R-Cyborg-Hvywpn-HPV", "R-Wpn-Cannon-ROF02"], ["R-Wpn-Cannon5", "R-Wpn-Cannon-Damage05", "R-Wpn-Cannon6TwinAslt", "R-Cyborg-Hvywpn-Acannon", "R-Wpn-Cannon-ROF02"]].map(p=>[...p,...opening,...researchPlan,"R-Vehicle-Armor-Heat04","R-Wpn-Cannon-Damage09"]);
+let completed={};
+function eventDroidBuilt(d,factory){
+ if(d.player===me)debug("RBUNIT "+gameTime+" "+d.body+" "+d.propulsion+" "+(guns(d)?d.weapons[0].id:"truck"));
+ if(d.player===me&&guns(d))completed[d.weapons[0].id]=(completed[d.weapons[0].id]||0)+1;
+}
+function weapons(){return tech===2?["Cannon6TwinAslt","Cannon5VulcanMk1","Cannon4AUTOMk1","Cannon1Mk1"]:["Cannon4AUTOMk1","Cannon6TwinAslt","Cannon5VulcanMk1","Cannon1Mk1"];}
+let unsafeUntil=0, nextTruck=0, barrageUntil=0, mortarContact=false;
+function eventAttacked(victim,attacker){
+ if(!victim||victim.player!==me||!attacker||attacker.player===me)return;
+ if((victim.y-wallY)*Math.sign(uy)>3)return;
+ if(victim.type===STRUCTURE||victim.droidType===DROID_CONSTRUCT)
+  unsafeUntil=gameTime+18000;
+ if(guns(attacker)&&/Rocket-MRL|Rocket-Hvy|Mortar|Howitz/.test(attacker.weapons[0].id)){
+  barrageUntil=gameTime+24000;mortarContact=true;
+ }
+}
+// Fill gaps when opening prerequisites are already in other labs.
+// Continue using the existing learned priority once it is selected.
+const followup=["R-Cyborg-Metals03","R-Vehicle-Metals03","R-Wpn-Cannon-Damage04",
+ "R-Wpn-Cannon-ROF01","R-Struc-Research-Upgrade05","R-Struc-Power-Upgrade01"];
+function scheduleLabs(){
+ const free=built(RESEARCH_LAB).filter(structureIdle);
+ if(!free.length)return;
+ const air=campSeen||(gameTime>=180000&&gameTime-lastPressure>160000);
+ const goals=air?["R-Wpn-Cannon4AMk1","R-Wpn-AAGun01","R-Defense-AASite-QuadBof"]: [];
+ if(gameTime<90000)goals.push("R-Vehicle-Body05","R-Struc-Factory-Upgrade01","R-Struc-Research-Upgrade02");
+ if(gameTime>=240000)goals.push("R-Wpn-Cannon4AMk1","R-Wpn-Cannon-Damage04","R-Struc-Factory-Upgrade04");
+ const topics=goals.concat(researchList(),followup,researchPlan);
+ for(const lab of free){
+  for(const id of topics){
+   const topic=getResearch(id,me);
+   if(topic&&!topic.done&&pursueResearch(lab,id)){researchOrders++;break;}
+  }
+ }
+}
+setTimer("scheduleLabs",400);
+function produce(){
+ let funds=spare();
+ const forces=enumDroid(me);
+ let trucks=forces.filter(d=>d.droidType===DROID_CONSTRUCT).length;
+ for(const f of built(FACTORY)){
+  const queued=getDroidProduction(f);
+  if(queued&&queued.droidType===DROID_CONSTRUCT)trucks++;
+ }
+ let screen=forces.filter(d=>d.droidType===DROID_CYBORG).length;
+ let escort=forces.filter(isFlak).length;
+ const need=airRisk()?Math.min(24,(campSeen?10:5)+airCount):0;
+ const lineCount=forces.filter(d=>guns(d)&&d.droidType===DROID_WEAPON).length;
+ const gun=weapons().find(w=>componentAvailable(w));
+ for(const f of built(FACTORY).filter(structureIdle)){
+  if(funds<90||!componentAvailable("HalfTrack"))break;
+  // Limit construction replacements to one at a time and preserve the combat queue.
+  const danger=gameTime<unsafeUntil;
+  if(trucks<(danger?1:gameTime<180000?8:4)&&gameTime>=nextTruck){
+   if(buildDroid(f,"Engineer","Body1REC","HalfTrack",0,0,"Spade1Mk1")){trucks++;funds-=85;nextTruck=gameTime+(gameTime<150000?5000:danger?60000:24000);debug("TRUCK "+gameTime);}
+   continue;
+  }
+  if(!componentAvailable("Body5REC"))break;
+  if(escort<need&&componentAvailable(flak)&&buildDroid(f,"Cyclone","Body5REC","HalfTrack",0,0,flak)){
+   escort++;funds-=220;continue;
+  }
+  if(chosen&&lineCount>=[125,95,58][mix]&&screen<[10,38,78][mix])continue;
+  if(gun==="Cannon1Mk1"&&forces.length>=(airRisk()?122:135))continue;
+  if(gun&&buildDroid(f,"Line "+gun,"Body5REC","HalfTrack",0,0,gun))funds-=230;
+ }
+ for(const f of built(CYBORG_FACTORY).filter(structureIdle)){
+  if(funds<160||screen>=(chosen?[10,38,78][mix]:17)||forces.length>140)break;
+  const heavy=["Cyb-Hvywpn-Acannon","Cyb-Hvywpn-HPV","Cyb-Hvywpn-Mcannon"].find(w=>componentAvailable(w));
+  if(buildDroid(f,"Guard "+(heavy||"LC"),heavy?"CyborgHeavyBody":"CyborgLightBody","CyborgLegs",0,0,heavy||"CyborgCannon")){funds-=120;screen++;}
+ }
+}
+// RO_1v1Full_FIX has 29 traversable columns between the cliffs.
+const wallY=home.y<goal.y?40:mapHeight-41;
+const gateColumns=[6,7,8,28,29,30];
+const plan=[];
+for(let x=4;x<=32;x++){
+ const gate=gateColumns.includes(x);
+ const kind=gate?"A0HardcreteMk1Gate":(x%3===0||x===4||x===32?"WallTower02":"A0HardcreteMk1Wall");
+ plan.push({x:x,y:wallY,kind:kind});
+}
+plan.sort((a,b)=>Math.abs(a.x-18)-Math.abs(b.x-18));
+let assigned={};
+function maintain(){
+ const workers=enumDroid(me,DROID_CONSTRUCT);
+ if(gameTime<unsafeUntil){
+  for(const d of workers){
+   if((d.y-wallY)*Math.sign(uy)>-12||[DORDER_BUILD,DORDER_HELPBUILD,DORDER_REPAIR].includes(d.order))
+    move(d,{x:10+d.id%16,y:wallY-16*Math.sign(uy)});
+  }
+  return;
+ }
+ const idle=workers.filter(d=>![DORDER_BUILD,DORDER_HELPBUILD,DORDER_REPAIR].includes(d.order));
+ if(!idle.length)return;
+ const here=enumStruct(me).filter(s=>s.y===wallY);
+ const cells={};
+ for(const s of here)cells[s.x]=s;
+ for(const cell of plan){
+  if(!idle.length)break;
+  const x=cell.x, s=cells[x];
+  if(s&&s.status===BUILT)continue;
+  const owner=workers.find(d=>d.id===assigned[x]);
+  if(owner&&[DORDER_BUILD,DORDER_HELPBUILD].includes(owner.order))continue;
+  if(!isStructureAvailable(cell.kind,me)||spare()<50)continue;
+  const d=nearest(idle,cell);
+  if(s?orderDroidObj(d,DORDER_HELPBUILD,s):orderDroidBuild(d,DORDER_BUILD,cell.kind,x,wallY)){
+   assigned[x]=d.id;idle.splice(idle.indexOf(d),1);
+  }
+ }
+ for(const s of here.filter(s=>s.status===BUILT&&s.health<96).sort((a,b)=>a.health-b.health)){
+  if(!idle.length)break;
+  const d=nearest(idle,s);
+  if(orderDroidObj(d,DORDER_REPAIR,s))idle.splice(idle.indexOf(d),1);
+ }
+ defendSky(idle);
+ // Clear gate approaches once the builders have sealed the line.
+ for(const d of idle){
+  if(!released&&(d.y-wallY)*uy>-3&&d.order!==DORDER_MOVE)
+   orderDroidLoc(d,DORDER_MOVE,clamp(d.x,10,26),wallY-Math.sign(uy)*7);
+ }
+ if(released||!idle.length||spare()<220)return;
+ const guns=enumStruct(me,"WallTower02").filter(s=>s.y!==wallY);
+ for(let i=0;i<2&&idle.length&&guns.length+i<10;i++){
+  const k=guns.length+i;
+  const pos=hardpoint(k);
+  const d=nearest(idle,pos);
+  const loc=pickStructLocation(d,"WallTower02",pos.x,pos.y);
+  if(loc&&distance(loc,pos)<3&&orderDroidBuild(d,DORDER_BUILD,"WallTower02",loc.x,loc.y)){orders[3]++;idle.splice(idle.indexOf(d),1);}
+ }
+}
+let released=false, nextRotate=0, search=false;
+function move(d,p){
+ if(distance(d,p)<1.6)return;
+ if(droidCanReach(d,p.x,p.y))orderDroidLoc(d,DORDER_MOVE,p.x,p.y);
+}
+// Use observed ground contacts only. A group attacking one gate should draw
+// reinforcements before it opens. Leave the opposite wing covered.
+let alarmUntil=0, alarmX=18, alarmActive=false;
+function assignGuard(army,enemies){
+ const front=e=>(e.y-wallY)*uy;
+ const near=enemies.filter(e=>e.type===DROID&&front(e)<8);
+ const intruders=near.filter(e=>front(e)<-1);
+ const left=near.filter(e=>e.x<15),right=near.filter(e=>e.x>21);
+ const group=left.length>=right.length?left:right;
+ if(intruders.length||group.length>=6){
+  const focus=intruders.length?intruders:group;
+  alarmX=Math.round(focus.reduce((v,e)=>v+e.x,0)/focus.length);
+  alarmUntil=gameTime+12000;
+ }
+ const active=gameTime<alarmUntil;
+ if(active!==alarmActive)debug("GUARD "+gameTime+" "+active+" "+alarmX);
+ alarmActive=active;
+ if(!active)return false;
+ const anchor={x:alarmX,y:wallY-uy*5};
+ const local=army.filter(d=>front(d)<12).sort((a,b)=>distance(a,anchor)-distance(b,anchor));
+ const count=Math.ceil(local.length*(intruders.length ? .85 : .68));
+ const deep=intruders.filter(e=>front(e)<-7);
+ for(let i=0;i<count;i++){
+  const d=local[i];
+  const pursuing=deep.length&&i<Math.min(count*.65,deep.length*3+10);
+  const target=nearest(pursuing?deep:intruders,d);
+  if(target&&front(d)>-16&&fallback(d,distance(d,target),7,target,across(d)))continue;
+  if(!chosen&&target&&distance(d,target)<4&&front(d)>-16){
+   move(d,{x:clamp(d.x+(d.x<target.x?-3:3),4,32),y:d.y-3*Math.sign(uy)});continue;
+  }
+  if(target){orderDroidObj(d,DORDER_ATTACK,target);continue;}
+  // Stagger ranks across the pressured shoulder, with a clear gate approach.
+  const x=clamp(alarmX+(alarmX<18?1:-1)*((d.id%11)-2),4,32);
+  const p={x,y:wallY-uy*(3+Math.floor(d.id/11)%5)};
+  const close=nearest(near,d);
+  if(close&&front(d)>-10&&fallback(d,distance(d,close),7,close,across(d)))continue;
+  if(close&&distance(d,close)<6&&front(close)<1)orderDroidObj(d,DORDER_ATTACK,close);
+  else move(d,p);
+ }
+ for(const d of local.slice(count)){
+  const p={x:alarmX<18?26:10,y:wallY-uy*6};
+  if(distance(d,p)>6)move(d,p);
+ }
+ return true;
+}
+
+// Send a mobile column out through the free gate when a large flank commits.
+// Keep those orders separate from the wall defenders and track by ID.
+let sortie=[],freeGate=0,dispatched=false;
+function counterRaid(army,enemies,foes){
+ const ydir=Math.sign(uy);
+ const pressure=enemies.filter(e=>e.type===DROID&&(e.y-wallY)*ydir<9);
+ if(!dispatched&&!thermalSeen&&!mortarContact&&pressure.length>=12&&army.length>=(posture===2?40:65)){
+  const l=pressure.filter(e=>e.x<16).length,r=pressure.filter(e=>e.x>20).length;
+  if(posture===2||Math.max(l,r)>=pressure.length*.75){
+   freeGate=l>r?29:7;
+   const gate={x:freeGate,y:wallY};
+   sortie=army.filter(d=>d.droidType===DROID_WEAPON).sort((a,b)=>distance(a,gate)-distance(b,gate)).slice(0,Math.floor(army.length*(posture===2 ? .65:.41))).map(d=>d.id);
+   dispatched=true;
+   debug("SORTIE "+gameTime+" "+freeGate+" "+sortie.length);
+  }
+ }
+ if(!dispatched||!sortie.length)return;
+ const column=army.filter(d=>sortie.includes(d.id));
+ const blocked=enemies.filter(e=>e.type===DROID&&Math.abs(e.x-freeGate)<9&&
+  (e.y-wallY)*ydir>-3&&(e.y-wallY)*ydir<35);
+ if(thermalSeen||mortarContact||column.length<sortie.length*.8||blocked.length>=Math.max(4,column.length*.35)){
+  debug("ABORT "+gameTime+" "+column.length);
+  sortie=[];
+  for(let i=army.length-1;i>=0;i--)if(column.includes(army[i]))army.splice(i,1);
+  for(const d of column)move(d,{x:freeGate,y:wallY-6*ydir});
+  return;
+ }
+ const production=foes.filter(e=>e.type===STRUCTURE&&(e.stattype===FACTORY||e.stattype===CYBORG_FACTORY));
+ for(let i=army.length-1;i>=0;i--){
+  const d=army[i];
+  if(!sortie.includes(d.id))continue;
+  army.splice(i,1);
+  const z=(d.y-wallY)*ydir, x=freeGate+d.id%3-1;
+  if(z<4){move(d,{x,y:wallY+ydir*6});continue;}
+  if(depth(d)<span-21){move(d,{x,y:goal.y-ydir*12});continue;}
+  const t=nearest(production,d)||nearest(foes.filter(e=>depth(e)>span-22),d);
+  if(t)orderDroidObj(d,DORDER_ATTACK,t);
+  else move(d,goal);
+ }
+}
+
+// Disengage the screening troops from the shell impact zone; use the gates
+// for a coordinated breakout when the close-range screen has thinned.
+let breakout=false, lastScreen=0;
+function siege(army,units,foes){
+ if(!army.length)return false;
+ const dir=Math.sign(uy),front=d=>(d.y-wallY)*dir;
+ const screen=units.filter(e=>/Flam|Thermite/.test(e.weapons[0].id)&&front(e)<16);
+ if(screen.length>=6)lastScreen=gameTime;
+ const long=army.filter(d=>d.weapons[0].id==="Cannon4AUTOMk1");
+ if(!breakout&&army.length>=(net[5]||[96])[0]&&long.length>=14&&gameTime-lastScreen>15000&&
+    (gameTime<barrageUntil||gameTime>620000)){
+  breakout=true;released=true;debug("BREAKOUT "+gameTime+" "+army.length);
+ }
+ if(breakout||released)return false;
+ if(sortie.length){
+  debug("ABORT "+gameTime+" mixed pressure");
+  sortie=[];
+ }
+ // Return any exposed column via its nearest friendly gate.
+ for(const d of army)if(front(d)>0)
+  move(d,{x:d.x<18?7:29,y:wallY-dir*5});
+ army=army.filter(d=>front(d)<=0);
+ const danger=units.filter(e=>front(e)<1);
+ const back=gameTime<barrageUntil||screen.length>3;
+ for(const d of army){
+  const gun=d.weapons[0],r=Stats.Weapon[gun.fullname].MaxRange/128;
+  const e=nearest(danger.length?danger:units,d);
+  const x=5+Math.floor(d.id/2)%27;
+  const y=wallY-dir*((back?(net[5]?net[5][1]:11):5)+Math.floor(d.id/54)%4);
+  if(e&&distance(d,e)<r+.25){
+   if(distance(d,e)<4&&/Flam/.test(e.weapons[0].id)&&front(d)>-16)
+    move(d,{x:d.x,y:d.y-dir*4});
+   else orderDroidObj(d,DORDER_ATTACK,e);
+  }else if(danger.length&&distance(d,e)<18)orderDroidObj(d,DORDER_ATTACK,e);
+  else move(d,{x,y});
+ }
+ return true;
+}
+
+let breached=false;
+function fight(){
+ const all=enumDroid(me);
+ const contacts=enumRange(home.x,home.y,Math.ceil(Math.hypot(mapWidth,mapHeight)),ENEMIES,true);
+ const planes=contacts.filter(e=>e.type===DROID&&e.isVTOL);
+ const foes=contacts.filter(e=>e.type===STRUCTURE||(e.type===DROID&&!e.isVTOL));
+ const enemies=foes.filter(e=>guns(e));
+ const inside=enemies.some(e=>e.type===DROID&&(e.y-wallY)*uy < -3);
+ if(inside!==breached)debug("RBBASE "+gameTime+" "+inside);
+ breached=inside;
+ decide(all.filter(guns),enemies,planes);
+ recon(all,foes,planes);
+ const repair=built("A0RepairCentre3").length;
+ const army=all.filter(d=>guns(d)&&d.canHitGround&&!scouts.includes(d.id)&&d.order!==DORDER_RECYCLE);
+ const line=army.filter(d=>d.droidType===DROID_WEAPON);
+ const aa=all.filter(isFlak);
+ cover(aa,planes,line);
+ perceive(army,enemies);
+ const ground=enemies.filter(e=>e.type===DROID);
+ if(ground.some(e=>(e.y-wallY)*Math.sign(uy)<10))unsafeUntil=gameTime+12000;
+ if(ground.some(e=>/Rocket-MRL|Rocket-Hvy|Mortar|Howitz/.test(e.weapons[0].id))){
+  mortarContact=true;barrageUntil=gameTime+24000;
+ }
+ if((mortarContact||thermalSeen)&&!campSeen&&siege(army,ground,foes))return;
+ if(rebuildWave(army,enemies))return;
+ if(!released&&W.length&&gameTime>W[12]*1000&&army.length>=W[13]){
+  released=true;debug("POLICY_ADVANCE "+gameTime);
+ }
+ if(!W.length&&!released&&chosen&&posture!==0&&army.length>=(posture===1?78:112)&&gameTime>(posture===1?350000:810000)){
+  released=true;debug("ADVANCE "+gameTime);
+ }
+ if((!W.length||W[14]>0)&&!released&&!(posture===1&&thermalSeen))counterRaid(army,enemies,foes);
+ if(!army.length)return;
+ if((!W.length||W[15]>0)&&!released&&!(chosen&&posture===1)&&gameTime<1080000&&assignGuard(army,enemies))return;
+ if(!W.length&&quiet()&&(campSeen||scouted)&&army.length>=75&&(aa.length>=5||gameTime>550000))released=true;
+ const best=weapons().find(w=>componentAvailable(w));
+ // Convert the reserve at factory throughput, oldest cannon first.
+ const old=line.filter(d=>!scouts.includes(d.id)&&d.weapons[0].id==="Cannon1Mk1"&& !enemies.some(e=>distance(e,d)<10));
+ const pending=all.filter(d=>d.order===DORDER_RECYCLE).length;
+ if(best!=="Cannon1Mk1"&&!released&&gameTime>=nextRotate&&all.length-pending>=122&&spare()>500&&old.length){
+  for(const d of old.slice(0,5))orderDroid(d,DORDER_RECYCLE);
+  nextRotate=gameTime+8500;return;
+ }
+ const good=line.filter(d=>d.weapons[0].id!=="Cannon1Mk1");
+ const heavy=army.filter(d=>d.droidType===DROID_CYBORG&&d.body==="CyborgHeavyBody").length;
+ // Form a strike group around upgraded Cobra half-tracks. Attack as a wave, not in single file.
+ const readyGun=good.filter(d=>d.health>70&&d.propulsion==="HalfTrack").length;
+ if(!released&&((!W.length&&readyGun>=80 && army.length>=106) || (!W.length&&readyGun>=65 && heavy>=15) ||
+    gameTime>1080000 || (enemies.some(e=>depth(e)<16)&&good.length>68))){
+  released=true;
+  debug("RBOT PUSH "+me+" "+gameTime+" "+readyGun+" "+heavy);
+ }
+ const sorted=army.filter(d=>d.order!==DORDER_RTR).sort((a,b)=>depth(b)-depth(a));
+ if(!sorted.length)return;
+ const tip=depth(sorted[Math.floor(sorted.length*.15)]);
+ const bulk=depth(sorted[Math.floor(sorted.length*.40)]);
+ const attack=released?Math.min(Math.max(36,tip+10),Math.max(36,bulk+14),span+3):Math.abs(wallY-home.y)-6;
+ if(tip>span-10)search=true;
+ const rush=enemies.some(x=>depth(x)<17);
+ // Keep the unengaged wing advancing rather than bunching at the closest contact.
+ const lead=Math.min(span+3, Math.max(40,tip+10));
+ const buildings=foes.filter(e=>e.type===STRUCTURE);
+ for(const d of army){
+  if(repair&&d.order===DORDER_RTR&&d.health<96)continue;
+  if(repair&&d.health<(rush?20:34)){orderDroid(d,DORDER_RTR);continue;}
+  const lane=(Math.floor(d.id/2)%15-7)*(W.length?W[16]:[1.45,.85,1.8][posture]);
+  const borg=d.droidType===DROID_CYBORG;
+  const aircraft=d.canHitAir?nearest(planes,d):null;
+  if(aircraft&&distance(d,aircraft)<10){orderDroidObj(d,DORDER_ATTACK,aircraft);continue;}
+  const near=nearest(enemies,d);
+  const gap=near?distance(near,d):1000;
+  const range=Stats.Weapon[d.weapons[0].fullname].MaxRange/128;
+  const structure=nearest(buildings,d);
+  if(structure&&gap>range&&distance(d,structure)<range+1){orderDroidObj(d,DORDER_ATTACK,structure);continue;}
+  if(search&&foes.length===0){
+   const i=Math.floor(gameTime/14000)+d.id;
+   const p=tile(span-((i%6)*6),(i%5-2)*5);
+   if(droidCanReach(d,p.x,p.y))orderDroidLoc(d,DORDER_SCOUT,p.x,p.y);
+   continue;
+  }
+  if(localOrder(d,near,gap,range,lane,enemies,army,buildings))continue;
+  if(!W.length&&near&&fallback(d,gap,range,near,lane))continue;
+  if(!W.length&&posture!==0&&near&&gap<=range-.3){orderDroidObj(d,DORDER_ATTACK,near);continue;}
+  if(!chosen&&!released&&!rush&&depth(d)>12&&gap<range-2){
+   move(d,tile(depth(d)-5,across(d)*.85+lane*.15));continue;
+  }
+  
+  if(released&&(d.y-wallY)*uy<2&&gap>5){
+   const gate=d.x<18?7:29;
+   move(d,{x:gate+(d.id%3)-1,y:wallY+Math.sign(uy)*5});continue;
+  }
+  if(posture!==1&&released&&near&&gap<14&&gap>6){
+   const pos=tile(depth(near)+(borg?4:2),lane*.55+across(near)*.45);
+   move(d,pos);continue;
+  }
+  const pos=tile((released&&gap>16?lead:attack)+(borg?4:0),lane);
+  if(released&&posture===1&&near&&gap<16&&gap>=range){
+   move(d,tile(depth(near)-range+2,across(near)*.7+lane*.3));continue;
+  }
+  if(near&&gap<range+4&&depth(near)<depth(d)-2){orderDroidObj(d,DORDER_ATTACK,near);continue;}
+  if(search&&foes.length&&gap>range+3){move(d,nearest(foes,d));continue;}
+  move(d,pos);
+ }
+}
+setTimer("produce",400);
+setTimer("maintain",1600);
+setTimer("fight",500);
+
+
+// Multiplayer banter. Combat decisions never depend on chat or its availability.
+const spoken = {};
+let nextLine = 5000, lineCount = 0;
+function quip(event, lines){
+ if(spoken[event] || gameTime < nextLine || lineCount >= 5)return;
+ spoken[event]=true;
+ nextLine=gameTime+120000;
+ lineCount++;
+ chat(ALL_PLAYERS,lines[Math.floor(Math.random()*lines.length)]);
+}
+function battleChat(){
+ if(!isMultiplayer || gameTime<nextLine || lineCount>=5)return;
+ if(gameTime<30000){
+  quip("start",["Good luck, Commander. Mind the gates.","Welcome, Commander. Hope you brought a siege plan."]);
+  return;
+ }
+ const units=enumDroid(me).filter(guns);
+ if(units.some(d=>distance(d,goal)<16)){
+  quip("base",["Nice base. Where should I park?","Permission to enter? Never mind."]);
+ }else if(visible().some(e=>e.type===DROID&&guns(e)&&depth(e)<15)){
+  quip("breach",["You found a way in. Nicely done.","Well played. Time for a new wall."]);
+ }else if(released && units.some(d=>(d.y-wallY)*uy>3)){
+  quip("advance",["Gates open. Your turn to defend.","My cannons would like a word."]);
+ }else if(!released && visible().some(e=>e.type===DROID&&guns(e)&&Math.abs(e.y-wallY)<7)){
+  quip("contact",["You can knock, but I am not opening that gate.","Testing the brickwork, Commander?"]);
+ }
+}
+setTimer("battleChat",2500);
+
+

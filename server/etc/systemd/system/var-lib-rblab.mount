@@ -1,0 +1,7 @@
+[Unit]
+Description=Bounded RBot profiles and learning trials
+[Mount]
+What=/var/lib/rblab.img
+Where=/var/lib/rblab
+Type=ext4
+Options=loop,nodev,nosuid,noexec

@@ -1,0 +1,36 @@
+[Unit]
+Description=Warzone 2100 two-slot lobby manager
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=opa-3v3
+Group=opa-3v3
+StateDirectory=opa-3v3
+StateDirectoryMode=0700
+RuntimeDirectory=opa-3v3
+RuntimeDirectoryMode=0755
+WorkingDirectory=/opt/opa-3v3
+Environment=HOME=/var/lib/opa-3v3
+ExecStart=/usr/bin/python3 -Bu /opt/opa-3v3/host.py
+Restart=on-failure
+RestartSec=45
+KillMode=mixed
+TimeoutStopSec=25
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+CapabilityBoundingSet=
+MemoryHigh=260M
+MemoryMax=340M
+CPUQuota=80%
+TasksMax=96
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target

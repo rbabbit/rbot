@@ -1,0 +1,16 @@
+[Unit]
+Description=Private RBot PC control
+After=network.target
+[Service]
+DynamicUser=yes
+LoadCredential=key:/etc/rbot-pilot/key
+Environment=PILOT_KEY=%d/key
+ExecStart=/usr/bin/python3 -B /opt/rbot-pilot/relay.py
+Restart=on-failure
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+MemoryMax=55M
+[Install]
+WantedBy=multi-user.target

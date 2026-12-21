@@ -1,0 +1,17 @@
+[Unit]
+Description=RBot replay compression, publication and 60 day retention
+RequiresMountsFor=/var/lib/rbarchive /var/lib/rblab
+[Service]
+Type=oneshot
+User=opa-3v3
+ExecStart=/usr/bin/python3 -B /opt/opa-3v3/auto/rbarchive.py
+CPUQuota=15%
+Nice=15
+MemoryMax=144M
+PrivateNetwork=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/rbarchive /var/lib/rblab /var/lib/opa-3v3
+TimeoutStartSec=180

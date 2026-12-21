@@ -1,0 +1,205 @@
+{
+  "table": [
+    4,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "details": [
+    [
+      {
+        "score": 0.23656,
+        "games": 7,
+        "samples": 10,
+        "orders": 0
+      },
+      {
+        "score": -0.00268,
+        "games": 6,
+        "samples": 9,
+        "orders": 3012
+      },
+      {
+        "score": 0.05942,
+        "games": 6,
+        "samples": 9,
+        "orders": 2640
+      },
+      {
+        "score": 0.26143,
+        "games": 5,
+        "samples": 8,
+        "orders": 1098
+      },
+      {
+        "score": 0.26241,
+        "games": 7,
+        "samples": 15,
+        "orders": 2681
+      }
+    ],
+    [
+      {
+        "score": 0.11824,
+        "games": 12,
+        "samples": 17,
+        "orders": 0
+      },
+      {
+        "score": 0.04383,
+        "games": 12,
+        "samples": 17,
+        "orders": 8200
+      },
+      {
+        "score": 0.12604,
+        "games": 12,
+        "samples": 38,
+        "orders": 12880
+      },
+      {
+        "score": 0.06888,
+        "games": 10,
+        "samples": 17,
+        "orders": 4607
+      },
+      {
+        "score": 0.05127,
+        "games": 11,
+        "samples": 16,
+        "orders": 3425
+      }
+    ],
+    [
+      {
+        "score": 0.06587,
+        "games": 12,
+        "samples": 89,
+        "orders": 0
+      },
+      {
+        "score": 0.05313,
+        "games": 12,
+        "samples": 41,
+        "orders": 20661
+      },
+      {
+        "score": 0.06022,
+        "games": 12,
+        "samples": 43,
+        "orders": 10083
+      },
+      {
+        "score": 0.04776,
+        "games": 12,
+        "samples": 43,
+        "orders": 17678
+      },
+      {
+        "score": 0.07728,
+        "games": 12,
+        "samples": 41,
+        "orders": 10806
+      }
+    ],
+    [
+      {
+        "score": -0.13675,
+        "games": 2,
+        "samples": 3,
+        "orders": 0
+      },
+      {
+        "score": -0.0925,
+        "games": 1,
+        "samples": 1,
+        "orders": 48
+      },
+      {
+        "score": -0.02763,
+        "games": 1,
+        "samples": 2,
+        "orders": 211
+      },
+      {
+        "score": -0.06338,
+        "games": 1,
+        "samples": 2,
+        "orders": 101
+      },
+      {
+        "score": -0.06763,
+        "games": 1,
+        "samples": 2,
+        "orders": 49
+      }
+    ],
+    [
+      {
+        "score": 0.0181,
+        "games": 1,
+        "samples": 1,
+        "orders": 0
+      },
+      {
+        "score": -0.037,
+        "games": 1,
+        "samples": 1,
+        "orders": 226
+      },
+      {
+        "score": 0.0,
+        "games": 0,
+        "samples": 0,
+        "orders": 0
+      },
+      {
+        "score": 0.0,
+        "games": 0,
+        "samples": 0,
+        "orders": 0
+      },
+      {
+        "score": -0.047,
+        "games": 1,
+        "samples": 1,
+        "orders": 201
+      }
+    ],
+    [
+      {
+        "score": 0.03089,
+        "games": 3,
+        "samples": 3,
+        "orders": 0
+      },
+      {
+        "score": 0.03227,
+        "games": 2,
+        "samples": 2,
+        "orders": 625
+      },
+      {
+        "score": -0.1634,
+        "games": 2,
+        "samples": 2,
+        "orders": 74
+      },
+      {
+        "score": 0.0,
+        "games": 0,
+        "samples": 0,
+        "orders": 0
+      },
+      {
+        "score": -0.00773,
+        "games": 1,
+        "samples": 1,
+        "orders": 491
+      }
+    ]
+  ],
+  "games": 12
+}

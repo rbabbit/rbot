@@ -1,0 +1,33 @@
+[Unit]
+Description=Isolated RBot challenger trial
+RequiresMountsFor=/var/lib/rblab
+[Service]
+Type=oneshot
+User=opa-3v3
+WorkingDirectory=/opt/opa-3v3/auto
+ExecStartPre=/usr/bin/python3 -Bu weekly.py
+ExecStart=/usr/bin/python3 -Bu worker.py
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+ProtectControlGroups=yes
+ProtectKernelTunables=yes
+ReadWritePaths=/var/lib/rblab
+ReadWritePaths=/var/lib/opa-3v3/2181/rbot /var/lib/opa-3v3/2182/rbot
+TemporaryFileSystem=/tmp:size=16M,mode=1777,nosuid,nodev,noexec
+CapabilityBoundingSet=
+UMask=0077
+LimitCORE=0
+LimitFSIZE=8M
+Nice=19
+IOWeight=5
+CPUQuota=18%
+MemoryHigh=216M
+MemoryMax=244M
+MemorySwapMax=0
+TasksMax=40
+TimeoutStartSec=12min
+TimeoutStopSec=4s

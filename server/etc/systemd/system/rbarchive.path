@@ -1,0 +1,7 @@
+[Unit]
+Description=Publish RBot match files after closing a game
+RequiresMountsFor=/var/lib/rbarchive
+[Path]
+PathChanged=/var/lib/rbarchive/refresh
+[Install]
+WantedBy=multi-user.target

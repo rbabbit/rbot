@@ -1,0 +1,38 @@
+{
+  "locked": {
+    "power": true,
+    "alliances": true,
+    "teams": true,
+    "difficulty": true,
+    "ai": true,
+    "scavengers": true,
+    "position": true,
+    "bases": true,
+    "readybeforefull": false
+  },
+  "challenge": {
+    "map": "RO_1v1Full_FIX",
+    "maxPlayers": 2,
+    "scavengers": 0,
+    "alliances": 0,
+    "powerLevel": 2,
+    "bases": 3,
+    "name": "RBot 1v1",
+    "techLevel": 1,
+    "spectatorHost": true,
+    "openSpectatorSlots": 9,
+    "blindMode": "none",
+    "allowPositionChange": false
+  },
+  "player_0": {
+    "position": 0,
+    "team": 0,
+    "ai": "multiplay/skirmish/rbot3.js",
+    "difficulty": "Medium",
+    "name": "RBot"
+  },
+  "player_1": {
+    "position": 1,
+    "team": 1
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "AI": {
+    "name": "rbot 2",
+    "js": "rbot2.js",
+    "tip": "High-oil 1v1, RO_1v1Full_FIX. Cannon tanks and cyborgs with replay-trained movement."
+  }
+}

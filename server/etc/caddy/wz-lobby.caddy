@@ -1,0 +1,71 @@
+@warzoneLobby path /lobby /lobby/*
+route @warzoneLobby {
+	header {
+		Cache-Control "private, no-store"
+		X-Robots-Tag "noindex, nofollow, noarchive"
+	}
+	basicauth bcrypt "Warzone lobby" {
+		import /etc/caddy/wz-lobby.users
+	}
+	reverse_proxy /lobby/pilot 127.0.0.1:16878 {
+  header_up -Authorization
+  header_up -Cookie
+ }
+ reverse_proxy unix//run/opa-3v3/panel.sock {
+		header_up -Authorization
+		header_up -Cookie
+	}
+}
+@botPage path /bot /bot/
+route @botPage {
+ root * /srv/wz2100/public
+ rewrite * /bot/index.html
+ header Cache-Control "no-cache"
+ file_server
+}
+@botAssets path /bot/board.js /bot/board.css
+route @botAssets {
+ root * /srv/wz2100/public
+ header Cache-Control "no-cache"
+ file_server
+}
+@botResults path /bot/results.json
+route @botResults {
+ root * /run/opa-3v3
+ rewrite * /results.json
+ header Cache-Control "no-store"
+ file_server
+}
+
+reverse_proxy /_rbot-sync 127.0.0.1:16878
+@rbStats path_regexp rbStats ^/bot/archive/[0-9]+\.json\.gz$
+route @rbStats {
+ root * /var/lib/rbarchive/public
+ uri strip_prefix /bot/archive
+ header {
+  Content-Type application/json
+  Content-Encoding gzip
+  Cache-Control no-store
+  X-Content-Type-Options nosniff
+ }
+ file_server
+}
+@rbReplay path_regexp rbReplay ^/bot/archive/[0-9]+\.zip$
+route @rbReplay {
+ root * /var/lib/rbarchive/public
+ uri strip_prefix /bot/archive
+ header {
+  Content-Type application/zip
+  Content-Disposition attachment
+  Cache-Control no-store
+  X-Content-Type-Options nosniff
+ }
+ file_server
+}
+@rbList path /bot/archive/index.json /bot/archive/tech.json
+route @rbList {
+ root * /var/lib/rbarchive/public
+ uri strip_prefix /bot/archive
+ header Cache-Control no-store
+ file_server
+}

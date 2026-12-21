@@ -1,0 +1,8 @@
+[Unit]
+Description=Check RBot match files and expire replay downloads
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=5min
+AccuracySec=10s
+[Install]
+WantedBy=timers.target

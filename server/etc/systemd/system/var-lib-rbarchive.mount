@@ -1,0 +1,9 @@
+[Unit]
+Description=RBot bounded match archive
+[Mount]
+What=/var/lib/rbarchive.img
+Where=/var/lib/rbarchive
+Type=ext4
+Options=loop,nodev,nosuid,noexec
+[Install]
+WantedBy=local-fs.target

@@ -1,0 +1,42 @@
+{
+  "locked": {
+    "power": false,
+    "alliances": true,
+    "teams": true,
+    "difficulty": false,
+    "ai": true,
+    "scavengers": false,
+    "position": false,
+    "bases": false,
+    "readybeforefull": false
+  },
+  "challenge": {
+    "map": "RB_Usefull",
+    "maxPlayers": 4,
+    "scavengers": 0,
+    "alliances": 0,
+    "powerLevel": 2,
+    "bases": 3,
+    "name": "RB Useful FFA",
+    "techLevel": 1,
+    "spectatorHost": true,
+    "openSpectatorSlots": 9,
+    "blindMode": "none"
+  },
+  "player_0": {
+    "position": 0,
+    "team": 0
+  },
+  "player_1": {
+    "position": 1,
+    "team": 1
+  },
+  "player_2": {
+    "position": 2,
+    "team": 2
+  },
+  "player_3": {
+    "position": 3,
+    "team": 3
+  }
+}

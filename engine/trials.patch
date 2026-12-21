@@ -1,0 +1,28 @@
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -1888,7 +1888,7 @@
+ 
+ 	// Initialize random number generators
+ 	srand((unsigned int)time(NULL));
+-	gameSRand((uint32_t)rand());
++	gameSRand(getenv("RB_TRIAL_SEED") ? (uint32_t)strtoul(getenv("RB_TRIAL_SEED"), nullptr, 10) : (uint32_t)rand());
+ 
+ 	// NOTE: it is now safe to use debug() calls to make sure output gets captured.
+ 	check_Physfs();
+--- a/src/multiint.cpp
++++ b/src/multiint.cpp
+@@ -589,7 +589,13 @@
+                 debug(LOG_INFO, "RBot loaded in multiplayer slot %u", i);
+                 continue;
+             }
+-			// Skip human players. Do not skip local player for autogames
++			if (i==0 && getHostLaunch()==HostLaunch::Skirmish && headlessGameMode() && autogame_enabled() && getenv("RB_TRIAL_SEED"))
++            {
++                if (!loadPlayerScript("multiplay/skirmish/north.js", i, AIDifficulty::MEDIUM)) { wzQuit(1); return; }
++                debug(LOG_INFO, "Offline north ready");
++                continue;
++            }
++            // Skip human players. Do not skip local player for autogames
+ 			const bool bIsLocalPlayer = i == selectedPlayer;
+ 			const bool bShouldSkipThisPlayer = !bIsLocalPlayer || !autogame_enabled();
+ 			if (NetPlay.players[i].allocated && bShouldSkipThisPlayer)
