@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RBot · 4D Replay</title>
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/bot/v5/six/watch.css?v=61">
+<link rel="stylesheet" href="/bot/v5/audio1/mix.css"><link rel="stylesheet" href="/bot/v5/replay6/style.css"><header><div><b class="team a">RBot</b> <small> / NORTH</small><br><small id="north"></small></div><div class="mid"><div class="replayHeading"><b id="gameid">4D REPLAY</b><a class="getReplay" hidden><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 1v12M5 8l5 5 5-5M2 13v5h16v-5"/></svg> Download replay</a></div><small>RO_1v1Full_FIX &nbsp; • &nbsp; WARZONE 2100</small></div><div class="right"><small>SOUTH / </small><b class="team b" id="rival">Opponent</b><br><small id="south"></small></div></header>
+<main id="view"><canvas id="world"></canvas><nav><a href="/bot">‹ Matches</a><button class="on" id="follow">Follow battle</button><button id="wide">Overview</button><button id="reset">Reset view</button><button id="techToggle" class="on">Research</button><button id="cinema" title="Cinema mode (C)">▶ Cinema</button><a class="getReplay" hidden><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 1v12M5 8l5 5 5-5M2 13v5h16v-5"/></svg> Download replay</a></nav><button hidden id="exitFilm">Exit cinema · Esc</button><aside id="research"><div id="techHead"><b>Research</b><button id="closeTech" aria-label="Close research">×</button></div><div id="table78"></div><div id="techFoot">Newest first · Select an upgrade to jump to its completion</div></aside><div id="read"></div><div id="hint">Drag or WASD to move &nbsp; · &nbsp; Right-drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Click to inspect &middot; Double-click to follow</div><div id="mapWrap"><div><b class="a">NORTH</b><span>Drag to move</span><b class="b">SOUTH</b></div><canvas aria-label="Battle map" id="map" width="390" height="100"></canvas></div><div id="err">Loading replay and models…</div><div id="mix" hidden>
+<div class="mixTop"><b>Sound mixer</b><button id="mixClose" aria-label="Close mixer">×</button></div>
+<div class="album"><svg viewBox="0 0 42 42" width="38" height="38" fill="none" stroke="#59ead5" stroke-width="3" stroke-linecap="round"><path d="M5 18v6m6-12v18m6-24v30m6-20v10m6-16v22m6-14v6"/></svg><div><small>WARZONE 2100</small><div id="song">Original soundtrack · 01</div></div><button id="skipSong" disabled title="Next track" aria-label="Next track">▸▸</button></div>
+<label>Music<input id="musicVol" type="range" value="28"><output>28%</output></label>
+<label>Tank tracks<input id="engineVol" type="range" value="42"><output>42%</output></label>
+<label>Weapons<input id="gunVol" type="range" value="55"><output>55%</output></label>
+<button id="listen">Enable sound</button><div id="audioInfo">Battle sounds reconstructed from replay events</div>
+</div>
+</main>
+<footer><div class="row"><span class="tag">FIRING ACTIVITY</span><div id="marks"></div></div>
+<div id="rail" role="slider" aria-label="Replay position" tabindex="0" aria-valuemin="0" aria-valuemax="0"><canvas id="activity" height="96" width="1800"></canvas><i id="cursor"></i></div>
+<div class="control"><button id="play">▶ Play</button><button id="prev">−10s</button><button id="next">+10s</button><select id="speed" aria-label="Playback speed"><option>0.5×</option><option selected>1×</option><option>2×</option><option>4×</option><option>8×</option><option>16×</option></select><time id="clock"></time><small id="duration"></small><button id="audioBtn" aria-expanded="false" aria-controls="mix">♫ Sound off</button><b id="outcome"></b></div></footer>
+<script src="/bot/three.min.js"></script><script src="/bot/fflate.js"></script><script src="/bot/v5/replay6/watch2.js"></script></html><!--The MIT License
+
+Copyright © 2010-2023 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+MIT License
+
+Copyright (c) 2026 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.-->

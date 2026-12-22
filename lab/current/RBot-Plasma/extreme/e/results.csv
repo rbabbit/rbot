@@ -1,0 +1,3 @@
+game,seed,spawn,result,duration,trucksLost,lostInFirst10,lostDuringFortress,bunkers,lastBunker,plasma,fortresses,inside,outside,firstFortress,lastFortress,conversion,vtolFactories,pads,launch100,baseOrders
+1,914000,North,Win,109:30,56,0,54,27,14:14,30,50,17,33,24:27,83:29,83:31,5,50,103:59,104:21
+2,914001,South,Unresolved,84:30,57,0,54,33,15:00,30,50,12,38,24:44,55:16,55:16,5,50,75:41,76:03

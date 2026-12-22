@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>RBot 1v1 · Battle log</title>
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/bot/v5/battle1/board.css"><script defer src="/bot/v5/replay6/board.js"></script>
+<body><nav><a href="https://wz2100.uk/"><svg viewBox="0 0 35 32" width="32" height="30" aria-hidden="true"><path fill="currentColor" d="M0 4h7l6 14 2-5-4-9h7l6 14 2-5-4-9h7l-10 24-5-12-5 12Z"/></svg>WARZONE 2100</a><a href="https://wz2100.uk/">wz2100.uk ↗</a></nav>
+<header><div class="cover"><div class="art"><svg viewBox="0 0 560 280" xmlns="http://www.w3.org/2000/svg" fill="#14191d" stroke="#14191d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" stroke="none"/></pattern>
+<g id="wheel"><circle r="22" fill="#67747a"/><circle r="15" fill="#24313a" stroke-width="3"/><circle r="6" fill="#ffe7ad" stroke-width="3"/></g>
+</defs>
+<path d="M150 241L24 248l96-20 47-3 13-9 161 4 131 25-138 11z" stroke="none"/>
+<path d="M49 201l87 3m-41 13 57-6m-84 10 10-1M119 80l32 17m-29-34 26 24m-45 4 28 8" fill="none" stroke-width="3"/>
+<g transform="rotate(-5 300 180)">
+<path d="M240 167L85 102 80 83l39-14 157 63z" fill="#4c5c63"/>
+<path d="M102 85l144 58" stroke="#fff0c8" stroke-width="6"/>
+<path d="M88 106l-32-8 10-36 32-3 36 15-17 43z" fill="#374048"/><path d="M70 66l24-2 31 13-11 6-27-11z" fill="#fff1cf" stroke="none"/>
+<ellipse cx="68" cy="80" rx="13" ry="21" transform="rotate(20 68 80)" fill="#10151b"/>
+<path d="M88 87l8-18m5 23 7-18m50 51 13-32m-2 36 13-32" stroke-width="6"/>
+<path d="M231 157l-26-6 14-52 51-9 112 11 42 42-25 41z" fill="#4c5960"/>
+<path d="M221 106l100 9 42 9 35-12-25-12-102-10z" fill="#fff1d0"/>
+<path d="M301 65l-21-40" stroke-width="4"/><circle cx="278" cy="22" r="8" fill="#ff5c43"/>
+<path d="M254 106l2-44q2-23 29-25h54q38 2 39 31v43z" fill="#879197"/>
+<path d="M250 89v-24q1-24 23-25h53q25 0 25 27v30z" fill="#f9efe1"/>
+<rect x="241" y="60" width="109" height="53" rx="19" fill="#222c35"/>
+<rect x="249" y="69" width="92" height="35" rx="14" fill="#0b1317" stroke="none"/>
+<path d="M261 79l20 6-2 10-17-2zm65 0-20 6 2 10 17-2z" fill="#61ffdb" stroke="none"/>
+<rect x="364" y="66" rx="7" width="19" height="32" fill="#ffbd3c"/>
+<path d="M275 45h33" stroke="#fff" stroke-width="5"/>
+<path d="M265 117l-33 44 160 7-27-46z" fill="#ffa82b"/>
+<path d="M258 115l107 5-7 10-108-3z" fill="#fff1c9"/>
+<path d="M317 149l18-10 16 9m25-17 22 18" stroke-width="4" fill="none"/>
+<path d="M198 175h196q53 0 48 36t-55 37l-182-1-35-17z" fill="#222c33"/>
+<path d="M365 189l62 3m-53 16 61 3m-54 13 53 3m-70 10 57 2" stroke="#809097" stroke-width="5"/>
+<path d="M130 197q-1-26 32-26h199q37 0 35 34l-19 25q-8 13-32 13H192q-24 0-36-14Z" fill="#38454c"/>
+<use href="#wheel" x="188" y="207"/><use href="#wheel" x="240" y="207"/><use href="#wheel" x="292" y="207"/><use href="#wheel" x="344" y="207"/>
+<path d="M122 185l45-44 168 6 60-10 57 27 4 25-66 8-37-16-210 1z" fill="#ffac21"/>
+<path d="M122 185l48-44 166 5 41 26-217-3z" fill="#fff0c6"/>
+<path d="M170 156l175 4m-47-16 20 26m-125-27-27 26" stroke-width="4"/>
+<path d="M392 178l53-6v15l-50 7z" fill="url(#dots)" stroke="none"/>
+<path d="M197 157h74" stroke-width="10"/><path d="M212 157h44" stroke="#73ffe1" stroke-width="4"/>
+<path d="M389 145l23 20m-9-21 20 17m-6-11 15 10" stroke-width="4"/>
+</g>
+<path d="M445 210q45-46 60-20 28-16 28 6 32 0 16 17l-102 11" fill="#fff1cf" stroke-width="3"/>
+<path d="M10 41l35 32-36-7 27 20-28 17 38-7-19 28 30-23" fill="#fff9d7" stroke-width="3"/>
+</svg>
+</div><div class="bubble">I meant to do that.</div><div class="eyebrow">MULTIPLAYER &nbsp; / &nbsp; RO_1v1Full_FIX</div><h1>RBOT <em>1v1</em></h1><div class="score" id="score"></div></div></header>
+<main><div class="heading"><h2>Battle log</h2><div class="filter"><button class="active" value="">All battles</button><button value="win">Wins</button><button value="loss">Losses</button></div></div>
+<div id="status" role="status">Loading battles…</div><div id="feed"></div><footer><span id="count"></span><div><button disabled id="prev">← Prev</button><button disabled id="next">Next →</button></div></footer><p>Unit kills show RBot first, then the opponent. Open Watch 4D to download the original replay.</p></main>
+</body></html>

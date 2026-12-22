@@ -1,11 +1,10 @@
 """Archive closed, locally hosted RBot 1v1 matches only."""
 from pathlib import Path
-import datetime, gzip, json, os, shutil, sqlite3, time, zipfile, re, fcntl, hashlib
+import zlib, datetime, gzip, json, os, shutil, sqlite3, time, zipfile, re, fcntl, hashlib
 ROOT=Path('/var/lib/rbarchive')
 PUBLIC=ROOT/'public'
 LAB=Path('/var/lib/rblab')
 HOME=Path('/var/lib/opa-3v3')
-AGE=60*86400
 M=1024**2
 FIELDS='kills droidsBuilt droidsLost structureKills structuresBuilt structuresLost recentPowerWon recentPowerLost researchComplete recentResearchPerformance recentResearchPotential'.split()
 def atomic(path,data):
@@ -18,6 +17,7 @@ def encode(x):
  return json.dumps(x,separators=(',',':'),ensure_ascii=False).encode()
 def save(i,report,source):
  if not ROOT.is_mount():raise OSError('Missing archive mount')
+ if 0<=int(report['gameTime'])<600000:return
  target=PUBLIC/f'{i}.json.gz'
  if target.exists():return
  ps=sorted(report['playerData'],key=lambda p:p['index'])
@@ -31,11 +31,31 @@ def capture(db,lobby,report):
   i=db.execute("select id from games where lobby=? and map='rbot'",(lobby,)).fetchone()[0]
   save(i,report,'host')
  except Exception as e:print('RBot archive report failed',type(e).__name__)
+def verified():
+ f=ROOT/'verified.json'
+ return json.loads(f.read_bytes()) if f.exists() else {}
+def matches(p,db):
+ v=db.get(p.name)
+ if not v or not p.is_file() or p.is_symlink() or v['size']!=p.stat().st_size:return False
+ with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()==v['sha']
+def evict(p,db):
+ view=p.with_suffix('.r4')
+ if not matches(p,db):return False
+ if view.name not in db and (view.exists() or not short_replay(p)):return False
+ if view.exists():
+  if not matches(view,db):return False
+  view.unlink()
+ p.unlink()
+ return True
 def cleanup(now,need=0):
- # Reserve 12 MiB of the dedicated volume for stats and atomic writes.
+ # Caller holds the archive lock. Retain space for the next conversion.
  files=sorted(PUBLIC.glob('*.zip'),key=lambda p:p.stat().st_mtime)
+ db=verified()
  for p in files:
-  if now-p.stat().st_mtime>=AGE or shutil.disk_usage(ROOT).free<12*M+need:p.unlink()
+  if shutil.disk_usage(ROOT).free>=42*M+need:break
+  evict(p,db)
+ for p in ROOT.glob('*.failed4'):
+  if not (PUBLIC/(p.stem+'.zip')).is_file():p.unlink()
 def inspect(raw):
  if raw[:4]!=b'WZrp':raise ValueError('missing header')
  h=int.from_bytes(raw[4:8],'big');n=int.from_bytes(raw[-4:],'big')
@@ -46,13 +66,18 @@ def inspect(raw):
 def archive(path,row,now,recover):
  i,port,start,closed,names,mask=row
  dest=PUBLIC/f'{i}.zip'
- if now-closed>=AGE:
-  path.unlink();return
  if path.stat().st_size>32*M:raise ValueError('oversized')
  raw=path.read_bytes()
  opponent,elapsed=inspect(raw)
  if opponent!=json.loads(names)[1]:raise ValueError('opponent mismatch')
  stats=PUBLIC/f'{i}.json.gz'
+ if type(elapsed) is not int or elapsed<0:raise ValueError('invalid replay clock')
+ if elapsed<MIN_SECONDS*1000:
+  if stats.exists() and not short_replay(dest):raise ValueError('duration conflict')
+  if not closed or path.is_symlink() or path.read_bytes()!=raw:return
+  path.unlink()
+  stats.unlink(missing_ok=True)
+  return
  if recover and not stats.exists():
   src=recover/(path.stem+'.json')
   if src.exists():
@@ -74,6 +99,68 @@ def archive(path,row,now,recover):
  if stats.exists():
   with zipfile.ZipFile(dest) as z:
    if z.read(path.name)==raw:path.unlink()
+MIN_SECONDS=600
+def qualifies(seconds):
+ return type(seconds) is int and seconds>=MIN_SECONDS
+
+def short_replay(z):
+ # Prefer the game clock used for the public match list.
+ report=z.with_suffix('.json.gz')
+ try:
+  with gzip.open(report,'rb') as f:seconds=json.loads(f.read(4194304))['duration']
+  if type(seconds) is int:return 0<=seconds<MIN_SECONDS
+ except (OSError,ValueError,TypeError,KeyError,EOFError,zlib.error):pass
+ try:
+  with zipfile.ZipFile(z) as f:
+   files=f.infolist()
+   if len(files)!=1 or files[0].file_size>32*M:return False
+   return inspect(f.read(files[0]))[1]<MIN_SECONDS*1000
+ except Exception:return False # retain the converter's normal error handling
+
+def publish_listed(index, rows):
+ from public_matches import listed
+ allowed={i for i,port,start,closed,names,mask in rows if listed(json.loads(names),mask,'Finished')}
+ visible={k:v for k,v in index.items() if v['id'] in allowed}
+ target=PUBLIC/'listed.json'
+ try: previous=json.loads(target.read_bytes())
+ except (OSError,ValueError): previous={}
+ for key,item in visible.items():
+  if not item.get('stats'):continue
+  try:
+   report=PUBLIC/f"{item['id']}.json.gz"
+   info=report.stat()
+   rev=f"{item['id']}-{info.st_mtime_ns}-{info.st_size}"
+   old=previous.get(key,{})
+   if old.get('rev')==rev:
+    duration,kills=old['duration'],old['kills']
+   else:
+    with gzip.open(report,'rb') as stream:data=json.loads(stream.read(4194304))
+    duration=data['duration']
+    kills=[p['kills'] for p in data['players'][:2]]
+   if len(kills)==2 and all(type(n)==int and n>=0 for n in [duration,*kills]):
+    visible[key]=dict(item,duration=duration,kills=kills,rev=rev)
+  except (zlib.error,OSError,EOFError,ValueError,KeyError,IndexError,TypeError,AttributeError):continue
+
+ visible={k:v for k,v in visible.items() if qualifies(v.get('duration'))}
+ allowed={v['id'] for v in visible.values()}
+ results=[dict(date=start,opponent=json.loads(names)[1],outcome='win' if mask==1 else 'loss')
+          for i,port,start,closed,names,mask in sorted(rows,key=lambda row:(row[2],row[0]),reverse=True)
+          if i in allowed]
+ markers=ROOT/'listed'
+ markers.mkdir(mode=0o755,exist_ok=True)
+ markers.chmod(0o755)
+ for path in markers.iterdir():
+  if path.name.isdigit() and int(path.name) not in allowed:path.unlink()
+ for i in allowed:
+  path=markers/str(i)
+  if not path.exists():atomic(path,b'')
+ content=encode(visible)
+ if not target.exists() or target.read_bytes()!=content:atomic(target,content)
+
+ feed=PUBLIC/'results.json'
+ data=encode(results)
+ if not feed.exists() or feed.read_bytes()!=data:atomic(feed,data)
+
 def maintain(recover=None):
  if not ROOT.is_mount():raise OSError('No dedicated volume')
  now=time.time()
@@ -92,11 +179,21 @@ def maintain(recover=None):
       matches=[r for r in rows if r[1]==port and -3<=r[2]-ts<=120]
       if matches:archive(path,min(matches,key=lambda r:abs(r[2]-ts)),now,recover)
      except Exception as e:print('Archive skipped',path.name,type(e).__name__,str(e)[:55])
-  index={}
+  index={};db4=verified()
+  cleanup(now)
   for i,port,start,closed,names,mask in rows:
    z=PUBLIC/f'{i}.zip';s=PUBLIC/f'{i}.json.gz'
-   if not (s.exists() or z.exists()):continue
-   index[str(start)]=dict(id=i,stats=s.exists(),bytes=z.stat().st_size if z.exists() else 0,expires=closed+AGE)
+   v=z.with_suffix('.r4')
+   # The running host may have saved its report using the older module.
+   if s.is_file() and not s.is_symlink() and not z.exists() and not v.exists() and z.name not in db4 and v.name not in db4:
+    if short_replay(z):
+     s.unlink()
+     continue
+   nz=z.stat().st_size if z.exists() else db4.get(z.name,{}).get('size',0)
+   nv=v.stat().st_size if v.exists() else db4.get(v.name,{}).get('size',0)
+   if not (s.exists() or nz):continue
+   index[str(start)]=dict(id=i,stats=s.exists(),view=nv if nz else 0,bytes=nz,closed=closed)
+  publish_listed(index,rows)
   content=encode(index);target=PUBLIC/'index.json'
   if not target.exists() or target.read_bytes()!=content:atomic(target,content)
   if not (PUBLIC/'tech.json').exists():

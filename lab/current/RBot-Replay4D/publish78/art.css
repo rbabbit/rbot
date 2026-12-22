@@ -1,0 +1,2 @@
+.feed{height:78px;margin-top:3px}.feed button{height:26px;gap:8px}.art{width:31px;height:24px;object-fit:contain;flex:none}.feed button:first-child{font-size:14px}.logRows button{align-items:center;gap:6px}.logRows span{min-width:0;overflow-wrap:anywhere}
+@media(max-width:650px){.feed button{gap:3px;font-size:11px}.art{width:24px;height:19px}.feed{height:66px}.feed button{height:22px}.logRows button{flex-wrap:wrap}}

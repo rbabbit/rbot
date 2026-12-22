@@ -75,12 +75,13 @@ class History:
             FROM games JOIN rosters ON games.id=game
             WHERE map='rbot' AND played IS NOT NULL AND closed IS NOT NULL
             ORDER BY played DESC,id DESC""")
+        from auto.public_matches import listed
         matches = []
         for played, names, mask, result in rows:
             players = json.loads(names)
-            if len(players)!=2 or players[0] not in ('RBot','rbot 3'):
+            if not listed(players, mask, result):
                 continue
-            outcome = {1:'win',2:'loss'}.get(mask) if result=='Finished' else None
+            outcome = {1:'win',2:'loss'}[mask]
             matches.append(dict(date=played,opponent=players[1],outcome=outcome))
         return matches
 

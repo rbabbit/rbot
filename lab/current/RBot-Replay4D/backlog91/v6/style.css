@@ -1,0 +1,3 @@
+#arty,#bomb{color:#ffcb7d;background:#32291e;border-color:#675339}
+nav{flex-wrap:wrap;max-width:calc(100% - 30px)} #world{touch-action:none}
+@media(max-width:850px){main nav{height:auto;display:flex;gap:2px;left:6px;top:6px;max-width:calc(100% - 12px);padding:4px}main nav>*{font-size:11px;padding:6px 7px}#research,#read{top:82px}#marks{display:grid;grid-template-columns:repeat(3,1fr);gap:1px}#marks button{font-size:10px;padding:2px}footer .row .tag{display:none}footer .row{height:auto}#hint{display:none}}

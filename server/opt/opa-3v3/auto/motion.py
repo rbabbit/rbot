@@ -21,7 +21,7 @@ def code(style,table):
  return src.replace(marker,b'"table": '+json.dumps(list(map(int,digit(table)))).encode())
 def path(style):
  assert style in FILES
- if style==five.STYLE:return policy.ROOT/'motion-front1.json'
+ if style==five.STYLE:return policy.ROOT/'motion-counter-e592af.json'
  return policy.ROOT/('motion-'+style+'.json')
 def state(style):
  f=path(style)

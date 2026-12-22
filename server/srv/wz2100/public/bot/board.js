@@ -59,7 +59,7 @@ function render(){
   tr.className=g.outcome||'unknown'
   const when=tr.insertCell();when.append(el('div',date.slice(0,10)),el('time',date.slice(11,16)))
   const rival=tr.insertCell();rival.textContent=g.opponent;rival.dir='auto'
-  const result=tr.insertCell();result.append(el('strong',g.outcome==='win'?'RBot':g.outcome==='loss'?g.opponent:'Undecided'))
+  const result=tr.insertCell();result.append(el('strong',g.outcome==='win'?'RBot':g.opponent))
   const tools=tr.insertCell();tools.className='tools'
   if(f?.stats){
    const btn=el('button','Stats');tools.append(btn);btn.setAttribute('aria-expanded','false')
@@ -69,12 +69,17 @@ function render(){
     opened={row,btn};btn.setAttribute('aria-expanded','true');btn.textContent='Close';show(box,g,f)
    }
   }
-  if(f?.bytes&&f.expires*1000>Date.now()){
+  if(f?.bytes){
+   if(f.view){
+    const watch=el('a','▶ Watch 4D','watch');watch.href='/bot/watch?game='+f.id
+    watch.title='Watch RBot vs '+g.opponent+' in 3D · '+fmt(Math.ceil(f.view/1024))+' KB'
+    tools.append(watch)
+   }
    const link=el('a','↓ Replay','download');link.href='/bot/archive/'+f.id+'.zip'
    link.download='RBot-'+f.id+'.zip';link.title='ZIP · '+fmt(Math.ceil(f.bytes/1024))+' KB · Unzip to play in Warzone 2100'
    tools.append(link)
   }
-  if(!tools.children.length)tools.append(el('small','Unavailable'))
+
  }
  get('status').textContent=games.length?(i+1)+'–'+(i+data.length)+' of '+games.length:'No matches yet'
  get('back').disabled=page===0;get('next').disabled=i+12>=games.length
@@ -83,7 +88,10 @@ async function update(){
  try{
   const [matches,index]=await Promise.all([read('results.json'),read('archive/index.json').catch(()=>null)])
   if(opened)return
-  games=matches;if(index)files=index;render()
+  games=matches.filter(g=>g.outcome==='win'||g.outcome==='loss')
+  if(index)files=index
+  page=Math.min(page,Math.max(0,Math.ceil(games.length/12)-1))
+  render()
   if(!index)get('status').textContent='Match archive temporarily unavailable'
  }catch{get('status').textContent='Results unavailable. Retrying…'}
 }

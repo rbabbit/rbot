@@ -1,0 +1,12 @@
+#research{width:min(495px,45vw);padding:12px 14px;overflow:hidden;display:flex;flex-direction:column;max-height:none;height:min(480px,calc(100% - clamp(67px,5.9vw,99px) - 64px));background:#08141ef5}
+#research[hidden]{display:none}#techHead{font-size:17px;margin-bottom:7px}#techHead b:after{content:"  /  Completed";color:#98aec1;font-size:13px;font-weight:400}
+#table78{display:grid;grid-template-columns:1fr 1fr;min-height:0;flex:1;gap:12px}
+.logCol{display:flex;flex-direction:column;min-height:0;min-width:0;--tint:#53f4dc}
+.logCol+div{--tint:#ff965c;border-left:1px solid #304150;padding-left:12px}
+.logTitle{display:flex;justify-content:space-between;align-items:center;color:var(--tint);padding-bottom:7px;font-size:15px}
+.logTitle span{font:12px Consolas;padding:2px 6px;background:#213240;border-radius:5px}
+.logRows{overflow:auto;scrollbar-width:thin;scrollbar-color:#3a5265 transparent}
+.logRows button{font:13px/1.3 "Segoe UI",sans-serif;font-weight:500;display:flex;align-items:baseline;gap:9px;width:100%;text-align:left;padding:8px 4px 8px 0;border:0;border-top:1px solid #20303c;border-radius:0;color:#e9f1fa}
+.logRows time{margin:0;font:12px Consolas;color:var(--tint)}
+.logRows p,#techFoot{font-size:12px;color:#98aec1}#techFoot{display:block;padding:8px 0 0}
+@media(max-width:950px){#research{width:min(475px,96vw);height:calc(100% - 195px);top:58px}}

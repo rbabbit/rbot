@@ -1,3 +1,4 @@
+import banter, tempfile, logging
 import motion
 import rbarchive
 import policy,cycle
@@ -41,7 +42,7 @@ def welcome_commands(identity, key="opa"):
     # Literal backslash-n for chat rows, real newlines between commands.
     rows_by_message = WELCOME
     if key == "rbot":
-        rows_by_message = (("RBot 1v1  |  Human vs AI", "Stats  |  https://wz2100.uk/bot", *WELCOME[0][2:]), *WELCOME[1:])
+        rows_by_message = (("RBot 1v1", "Stats  |  https://wz2100.uk/bot", *WELCOME[0][2:]), *WELCOME[1:])
     if key == "rb":
         rows_by_message = (("RB Useful FFA  |  4 Players  |  Free for all", *WELCOME[0][1:]), *WELCOME[1:])
     return '\n'.join('chat direct ' + identity + ' ' + r'\n'.join(rows) for rows in rows_by_message)
@@ -134,21 +135,85 @@ def launch(port, events, key='opa', style='original-repair'):
         learner=motion.Learner(style)
         choose_script(home,style,learner.table)
     else:learner=None
-    humans = 1 if key == 'rbot' else MODES[key][4]
+    paired = key=='rbot' and style=='original-repair'
+    config=key
+    if paired:
+        config='sweep-seat'
+        cfg=json.loads((APP/'rbot.json').read_bytes())
+        cfg['player_0']={'position':0,'team':0}
+        (home/'autohost/sweep-seat.json').write_text(json.dumps(cfg))
+    humans = 1 if key == 'rbot' and not paired else MODES[key][4]
     p = subprocess.Popen([str(APP / 'wz'), f'--datadir={APP}/data', f'--configdir={home}',
-                          f'--autohost={key}.json', f'--gameport={port}', f'--startplayers={humans}',
+                          f'--autohost={config}.json', f'--gameport={port}', f'--startplayers={humans}',
+                          *(['--gametimelimit=90'] if key == 'rbot' else []),
                           '--gamelog-output=cmdinterface', '--portmapping=false', '--enablecmdinterface=stdin', '--headless', '--nosound'],
                          cwd=home, env=dict(os.environ, HOME=str(home), LD_LIBRARY_PATH=str(APP / 'lib')),
                          stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                          text=True, errors='replace', bufsize=1)
 
 
+    p.paired=paired
+    p.client=None
+    p.seat_ok=False
+    p.loaded=False
+    def companion():
+        with tempfile.TemporaryDirectory(prefix='seat-',dir=policy.ROOT) as folder:
+            base=Path(folder)
+            (base/'maps').mkdir()
+            filename=MODES['rbot'][2]
+            shutil.copyfile(APP/filename,base/'maps'/filename)
+            (base/'config').write_text('[General]\nplayerName=RBot\nportMapping=0\nlobbyserver=http://127.0.0.1:19999\n')
+            engine=motion.APP/motion.FILES[style][1]
+            cmd=[str(engine),'--join=127.0.0.1:'+str(port),'--headless','--nosound','--portmapping=false',
+                 '--datadir='+str(APP/'data'),'--configdir='+folder,'--gamelog-output=cmdinterface']
+            voice=banter.Session()
+            c=subprocess.Popen(cmd,cwd=folder,env=dict(os.environ,HOME=folder,RB_MOTION=learner.table,
+                LD_LIBRARY_PATH='/opt/rbot-player47/lib:'+str(APP/'lib')),stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,errors='replace')
+            p.client=c
+            def listen():
+                with c.stdout:
+                    for line in c.stdout:
+                        voice.feed(line)
+                        if line.startswith('MOVE5 '):learner.feed(line)
+                        if 'RBot ready request in slot 0' in line:
+                            print('Sweep client requested ready in seat 0')
+                        if 'RBot loaded in multiplayer slot 0' in line:
+                            p.loaded=True
+                            print('Sweep client loaded into seat 0')
+                        if 'RBot ready request in slot 1' in line or 'Failed to join with error:' in line:
+                            c.terminate()
+            thread=threading.Thread(target=listen,daemon=True)
+            thread.start()
+            try:
+                with p.stdout:
+                    consume()
+            finally:
+                if c.poll() is None:
+                    c.terminate()
+                    try:c.wait(timeout=3)
+                    except subprocess.TimeoutExpired:c.kill()
+                c.wait()
+                thread.join(2)
+    def consume():
+        for line in p.stdout:
+            if learner and (not paired or (p.loaded and line.startswith('__REPORTextended__'))):
+                learner.feed(line)
+            if line.startswith(('WZEVENT:', '__REPORTextended__', '__WZROOMSTATUS__', 'WZCMD: stdinReadReady')):
+                events.put((p,line.strip()))
     def read():
-        with p.stdout:
-            for line in p.stdout:
-                if learner:learner.feed(line)
-                if line.startswith(('WZEVENT:', '__REPORTextended__', '__WZROOMSTATUS__', 'WZCMD: stdinReadReady')):
-                    events.put((p, line.strip()))
+        try:
+            if paired:
+                for line in p.stdout:
+                    if line.startswith(('WZEVENT:', 'WZCMD: stdinReadReady')):events.put((p,line.strip()))
+                    if 'Opening listening socket' in line:
+                        companion()
+                        break
+            else:
+                with p.stdout:consume()
+        except Exception:
+            logging.exception('Room reader failed')
+            p.terminate()
         p.wait()
         events.put((p, None))
     threading.Thread(target=read, daemon=True).start()
@@ -171,12 +236,30 @@ class Room:
         self.next_poll = self.created + 5
         self.welcomed = set()
 
+        self.commands_closed = False
+
+    def close_commands(self):
+        if self.commands_closed:
+            return
+        self.commands_closed = True
+        try:
+            # TextIOWrapper.close retries buffered writes even after a failed flush.
+            self.proc.stdin.close()
+        except BrokenPipeError:
+            pass
+        except OSError:
+            logging.exception("Room %s command pipe close failed", self.port)
+
     def send(self, command):
+        if self.commands_closed or self.proc.poll() is not None:
+            return
         try:
             self.proc.stdin.write(command + '\n')
             self.proc.stdin.flush()
+        except BrokenPipeError:
+            self.close_commands()
         except (OSError, ValueError):
-            pass
+            logging.exception("Room %s command failed", self.port)
 
     def stop(self):
         if self.stop_at is None:
@@ -303,7 +386,9 @@ class Pool:
             if not all(names):
                 return
             if r.key == 'rbot':
-                if (players[0].get('ai') or {}).get('scriptName') != 'rbot3.js' or players[1].get('ai'):
+                if getattr(r.proc,'paired',False):
+                    if not r.proc.loaded or names[0]!='RBot' or any(x.get('ai') for x in players):return
+                elif (players[0].get('ai') or {}).get('scriptName') != 'rbot3.js' or players[1].get('ai'):
                     return
                 names[0] = 'RBot'
             winners = [x for x in players if x.get('usertype')=='winner']
@@ -325,7 +410,7 @@ class Pool:
         if not r:
             return
         if line is None:
-            proc.stdin.close()
+            r.close_commands()
             self.history.close(r)
             if r.key == "rbot" and r.started:
                 self.history.publish(self.public_file)
@@ -392,6 +477,19 @@ class Pool:
             elif state == 'ended':
                 r.finished = r.finished or now
             players = status.get('players')
+            if getattr(proc,'paired',False) and isinstance(players,list) and len(players)==2:
+                # Only normalize the managed local seat in the manager's copy.
+                # The game, replay and network retain two real player slots.
+                first=players[0]
+                if first.get('type') in ('player','human') and first.get('name')=='RBot':
+                    if not proc.seat_ok:print('Sweep seat verified: RBot player 0',r.port)
+                    proc.seat_ok=True
+                    players[0]=dict(first,type='bot')
+                elif state=='lobby' and (first.get('type')!='open' or proc.seat_ok):
+                    r.reason='Local seat unavailable'
+                    self.defer(60)
+                    r.stop()
+                    return
             if isinstance(players, list) and len(players) == MODES[r.key][4]:
                 if state in ('starting','started') and not r.logged_start:
                     names = [x['name'].strip().encode('utf-8', 'ignore')[:64].decode('utf-8','ignore')
@@ -428,6 +526,16 @@ class Pool:
                 print(r.port, 'No lobby ID after 150s')
                 self.defer(300)
                 r.stop()
+            if getattr(r.proc,'paired',False) and not r.stop_at and not r.finished:
+                c=r.proc.client
+                if r.phase!='playing' and ((c and c.poll() is not None) or
+                                           (not r.proc.seat_ok and now-r.created>35)):
+                    print('Sweep connection lost, closing lobby')
+                    self.defer(90)
+                    r.stop()
+                elif r.phase=='playing' and c and c.poll() is not None:
+                    r.client_exit=getattr(r,'client_exit',now)
+                    if now-r.client_exit>90:r.stop()
             r.tick(now)
         for port in PORTS:
             if port not in self.rooms and now >= self.next_prune[port]:

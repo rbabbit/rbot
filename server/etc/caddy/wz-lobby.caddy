@@ -1,3 +1,9 @@
+@replayFive path /bot/v5/*
+route @replayFive {
+ root * /srv/wz2100/public
+ header Cache-Control "public, max-age=3600"
+ file_server
+}
 @warzoneLobby path /lobby /lobby/*
 route @warzoneLobby {
 	header {
@@ -31,15 +37,20 @@ route @botAssets {
 }
 @botResults path /bot/results.json
 route @botResults {
- root * /run/opa-3v3
+ root * /var/lib/rbarchive/public
  rewrite * /results.json
  header Cache-Control "no-store"
  file_server
 }
 
 reverse_proxy /_rbot-sync 127.0.0.1:16878
-@rbStats path_regexp rbStats ^/bot/archive/[0-9]+\.json\.gz$
+@rbStats path_regexp rbStats ^/bot/archive/([0-9]+)\.json\.gz$
 route @rbStats {
+ @hiddenStats not file {
+  root /var/lib/rbarchive/listed
+  try_files /{re.rbStats.1}
+ }
+ respond @hiddenStats 404
  root * /var/lib/rbarchive/public
  uri strip_prefix /bot/archive
  header {
@@ -50,8 +61,13 @@ route @rbStats {
  }
  file_server
 }
-@rbReplay path_regexp rbReplay ^/bot/archive/[0-9]+\.zip$
+@rbReplay path_regexp rbReplay ^/bot/archive/([0-9]+)\.zip$
 route @rbReplay {
+ @hiddenReplay not file {
+  root /var/lib/rbarchive/listed
+  try_files /{re.rbReplay.1}
+ }
+ respond @hiddenReplay 404
  root * /var/lib/rbarchive/public
  uri strip_prefix /bot/archive
  header {
@@ -60,12 +76,53 @@ route @rbReplay {
   Cache-Control no-store
   X-Content-Type-Options nosniff
  }
+ @zipMissing not file
+ reverse_proxy @zipMissing 127.0.0.1:17386 {
+  header_up -Authorization
+  header_up -Cookie
+ }
  file_server
 }
 @rbList path /bot/archive/index.json /bot/archive/tech.json
 route @rbList {
+ rewrite /bot/archive/index.json /bot/archive/listed.json
  root * /var/lib/rbarchive/public
  uri strip_prefix /bot/archive
  header Cache-Control no-store
+ file_server
+}
+
+@rbViewer path /bot/watch /bot/watch/
+route @rbViewer {
+ root * /srv/wz2100/public
+ rewrite * /bot/watch.html
+ header Cache-Control no-cache
+ file_server
+}
+@rbViewerLib path /bot/watch.js /bot/watch.css /bot/fflate.js /bot/three.min.js
+route @rbViewerLib {
+ root * /srv/wz2100/public
+ header Cache-Control "public, max-age=86400"
+ file_server
+}
+@rb4d path_regexp rb4d ^/bot/archive/([0-9]+)\.r4$
+route @rb4d {
+ @hidden4d not file {
+  root /var/lib/rbarchive/listed
+  try_files /{re.rb4d.1}
+ }
+ respond @hidden4d 404
+ root * /var/lib/rbarchive/public
+ uri strip_prefix /bot/archive
+ header {
+  Content-Type application/octet-stream
+  Cache-Control no-store
+  X-Content-Type-Options nosniff
+ }
+ @fourMissing not file
+ reverse_proxy @fourMissing 127.0.0.1:17386 {
+  header_up -Authorization
+  header_up -Cookie
+ }
  file_server
 }

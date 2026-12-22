@@ -1,0 +1,90 @@
+# Restore RBot on a new machine
+
+Use Ubuntu 26.04 x86-64 with systemd. The player needs GLIBC_2.43. Ubuntu 24.04 alone failed the binary check. No LFS or external downloads are needed for the packaged RBot runtime after cloning. A source build still needs the upstream checkout and build packages.
+
+## Verify before installation
+
+From the repository root, use Python 3.12 or newer without optimisation. Allow at least 2 GB free for the checkout, staging and first start. The files.json manifest stores SHA-256, numeric mode and a packed flag. Large files are stored by digest in ordered gzip parts. The installer refuses an existing staging directory.
+
+    python3 verify.py
+    python3 recovery/results.py
+    python3 -B recovery/smoke.py
+    python3 recovery/restore.py /tmp/rbot-stage
+
+For an isolated smoke test, build with docker build -t rbot-check recovery and run docker run --rm --network none -v "$PWD:/repo:ro" rbot-check. The smoke test uses a disposable path, creates the map profiles, exercises synthetic host and join events with factory policy, checks the saved champion separately and starts binaries with --version. It never opens a lobby.
+
+## Clean installation only
+
+Review the staged files before copying. Run these commands as root on a fresh machine only. Keep networking restricted until authentication, hosting preferences and storage are checked. If recovering old results, first follow the data section below.
+
+    apt-get update
+    apt-get install -y python3 curl openssh-client ca-certificates caddy e2fsprogs libcurl3t64-gnutls libsodium23 libsqlite3-0 libfribidi0 libfreetype6 libatomic1 libxkbcommon0 libdrm2 libglib2.0-0t64 libstdc++6 libpng16-16t64
+    set -eu
+    S=/tmp/rbot-stage
+    useradd --system --user-group --home-dir /var/lib/opa-3v3 --shell /usr/sbin/nologin opa-3v3
+    cp -a "$S/opt/." /opt/
+    cp -a "$S/srv/." /srv/
+    cp -a "$S/etc/systemd/system/." /etc/systemd/system/
+    cp "$S/etc/caddy/wz-lobby.caddy" /etc/caddy/
+    systemctl daemon-reload
+    test ! -e /var/lib/rblab.img
+    test ! -e /var/lib/rbarchive.img
+    truncate -s 128M /var/lib/rblab.img
+    truncate -s 152M /var/lib/rbarchive.img
+    chmod 600 /var/lib/rblab.img /var/lib/rbarchive.img
+    mkfs.ext4 -q -F /var/lib/rblab.img
+    mkfs.ext4 -q -F /var/lib/rbarchive.img
+    systemctl start var-lib-rblab.mount var-lib-rbarchive.mount
+    mountpoint /var/lib/rblab
+    mountpoint /var/lib/rbarchive
+    install -d -o opa-3v3 -g opa-3v3 -m 700 /var/lib/opa-3v3 /var/lib/rblab /var/lib/opa-3v3/2181/rbot /var/lib/opa-3v3/2182/rbot
+    install -d -o opa-3v3 -g opa-3v3 -m 755 /var/lib/rbarchive /var/lib/rbarchive/public /var/lib/rbarchive/listed
+    install -m 600 -o opa-3v3 -g opa-3v3 "$S/var/lib/rblab/motion-counter-e592af.json" /var/lib/rblab/
+    runuser -u opa-3v3 -- python3 -B - < recovery/hosting_off.py
+
+Always run hosting_off.py with the manager stopped after restoring a database and before first startup. The historical schema enables OPA by default. This helper sets RBot disabled and preserves match rows. The service dependencies mount both volumes automatically.
+
+## Web and services
+
+Create a fresh bcrypt user with caddy hash-password interactively. Store one username and hash per line in /etc/caddy/wz-lobby.users with root ownership, caddy group and mode 0640. Never put this file in Git. Use this standalone Caddy site block or merge its import into the appropriate existing domain. Never expose the entire archive or staging directory.
+
+    wz2100.uk {
+        import /etc/caddy/wz-lobby.caddy
+        handle /assets/* {
+            root * /srv/wz2100/public
+            file_server
+        }
+    }
+
+Check DNS, TLS and firewall settings. Only expose the web ports and required game ports 2181 and 2182. Keep pilot and archive fallback ports local. Provision /etc/rbot-pilot/key as a fresh private random token, mode 0600, shared with the authorised PC pilot. Omit the pilot service if unused.
+
+    caddy validate --config /etc/caddy/Caddyfile
+    systemctl enable --now opa-3v3.service
+    systemctl start rbarchive.service
+    systemctl enable --now rbarchive.timer rbarchive.path rb4.timer rbot-eval.timer rbot-eval.path
+    systemctl reload caddy
+    systemctl enable --now rbot-pilot.service
+
+Confirm /lobby requires authentication, both rooms are off, /bot and /bot/results.json load, and the service logs have no errors. Check the 3h timeout with systemctl cat rb4.service. Use a known qualifying match to check /bot/watch?game=ID, the download, Cinema, research artwork, audio and archive fallback before reopening hosting.
+
+## Private data and Hetzner
+
+This snapshot restores the application and aggregate movement state. It excludes private keys, passwords, live profiles, chats, match databases, logs, replays and private player records. The full non-RBot site and unrelated VPS services are outside this snapshot.
+
+For continuity, maintain a separate encrypted, consistent backup of /var/lib/opa-3v3/lobby.sqlite3 (use SQLite backup), /var/lib/rbarchive/verified.json, public/*.json.gz, any eligible unsynced .zip and .r4 files, and newer learning state. Restore these together under the corresponding paths after mounting and before starting services. Preserve ownership, file permissions and match IDs. The publisher rebuilds public indexes and listed markers. The Storage Box alone cannot recover the database, timestamps and result associations. If history is lost, start with a separate empty archive namespace to avoid reusing match IDs against an old ledger.
+
+Use a dedicated SSH key at /root/.ssh/rbot_storage mode 0600. Authorise its public half on the replay-only subaccount. Check the HOST in auto/rbbox.py and independently confirm the SSH host key in auto/box.host for port 23. Verify access before enabling rbbox.timer and rbfetch.socket with systemctl enable --now. The uploader checks SHA-256, uses archive/ under that account and runs every 15 minutes subject to idle checks. Verify journalctl -u rbbox -u rb4 -u rbarchive and an archived download. Do not import games under ten minutes.
+
+## Rebuilding the current player from source
+
+Keep the packaged executables as the fallback. In a separate build directory with REPO set to the absolute path to this repository, use the build dependencies listed in recovery/Dockerfile.
+
+    git clone https://github.com/Warzone2100/warzone2100.git src
+    git -C src checkout "$(cat "$REPO/engine/revision")"
+    git -C src submodule update --init --recursive
+    git -C src apply "$REPO/engine/current/player.patch"
+    cp "$REPO"/engine/current/mobile-room*.inc src/src/
+    cp /tmp/rbot-stage/rbot-controller.inc src/src/
+    bash "$REPO/engine/configure.sh"
+
+The controller include is generated byte-for-byte from the deployed JavaScript. Changes to the controller require recomputing offsets in the current patch and updating the digest in auto/five_policy.py. Never run the historical verify.py with a target checkout for this build. The V6 capture sources and camera builder are in lab/current/RBot-Replay4D/backlog91/v6. The packaged capture6 is the recovery binary. Historical player and evaluation patches are documented in BASELINE.md. Revalidate any rebuilt binaries independently before deployment.

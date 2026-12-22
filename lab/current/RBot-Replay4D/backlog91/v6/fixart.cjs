@@ -1,0 +1,7 @@
+const fs=require('fs');process.chdir(__dirname)
+const read=f=>fs.readFileSync(f,'utf8')
+const s=read('prod/watch.js').replace(/data:image\/png;base64,[a-zA-Z0-9+/=]+/,'/bot/v5/replay6/fx20.png')
+if(s.includes('data:image')||!s.includes('replay6/fx20.png'))throw Error()
+fs.writeFileSync('prod/watch2.js',s)
+fs.writeFileSync('watch2.prod',read('watch.prod').replace('data:,','/assets/favicon.png').replace('replay6/watch.js','replay6/watch2.js'))
+fs.copyFileSync('fx20.png','prod/fx20.png')

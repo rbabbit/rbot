@@ -1,0 +1,48 @@
+camp 4 winner 1002 213 77
+camp 3 winner 990 207 74
+camp 1 winner 990 222 66
+camp 2 winner 1053 224 93
+camp 5 winner 1053 215 89
+camp 6 winner 1074 224 101
+camp 7 winner 999 216 67
+rox 1 loser 1557 286 272
+rox 4 check
+rox 2 check
+camp 8 winner 1056 226 100
+camp 9 winner 996 210 75
+rox 6 loser 1683 218 275
+rox 3 loser 1917 227 301
+camp 10 winner 1035 221 86
+camp 11 winner 1002 213 70
+rox 8 check
+camp 12 winner 981 206 66
+rox 5 check
+camp 13 winner 1044 220 94
+rox 10 check
+camp 14 winner 1116 237 99
+rox 13 winner 1107 250 117
+rox 9 loser 2064 233 328
+camp 15 winner 1014 218 78
+rox 12 check
+camp 16 winner 1098 233 100
+camp 17 winner 1002 208 65
+rox 11 loser 2196 237 296
+camp 18 winner 1038 218 79
+rox 14 check
+camp 19 winner 1044 222 79
+rox 16 check
+camp 20 winner 1047 227 86
+rox 15 loser 1980 219 283
+rox 17 loser 1677 253 273
+camp 21 winner 1008 223 72
+rox 18 check
+camp 22 winner 1152 229 112
+camp 23 winner 1005 215 79
+rox 20 check
+rox 21 winner 1140 239 106
+camp 24 winner 1038 218 93
+rox 22 check
+rox 24 check
+rox 19 check
+rox 7 check
+rox 23 check

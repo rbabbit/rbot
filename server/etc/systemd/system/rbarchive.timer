@@ -1,5 +1,5 @@
 [Unit]
-Description=Check RBot match files and expire replay downloads
+Description=Check RBot match files and manage replay storage
 [Timer]
 OnBootSec=1min
 OnUnitActiveSec=5min

@@ -1,0 +1,25 @@
+mix 3 winner 1023 248 56
+mix 7 check
+mix 1 check
+mix 0 loser 1092 89 211
+mix 4 loser 1314 130 268
+mix 6 loser 1335 132 269
+mix 12 loser 1323 129 271
+mix 2 check
+mix 5 check
+mix 8 check
+mix 10 check
+mix 9 check
+mix 11 check
+mix 13 check
+mix 16 loser 1035 65 211
+mix 18 loser 1524 170 327
+mix 14 check
+mix 20 loser 1332 124 269
+mix 21 loser 1311 136 262
+mix 15 check
+mix 23 check
+mix 17 check
+mix 19 check
+mix 22 check
+mix 24 check

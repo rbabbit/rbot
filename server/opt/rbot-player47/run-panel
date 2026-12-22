@@ -1,0 +1,6 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+if pgrep -x wz >/dev/null || pgrep -x rbot-player >/dev/null;then echo 'Game already running';exit 1;fi
+awk '/MemAvailable:/ {exit ($2 < 280000)}' /proc/meminfo || { echo 'Low free memory';exit 1; }
+systemd-run --unit=rbot47-check --working-directory="$PWD" -p DynamicUser=yes -p PrivateTmp=yes -p PrivateNetwork=yes -p ProtectSystem=strict -p ProtectHome=yes -p NoNewPrivileges=yes -p LimitCORE=0 -p RuntimeMaxSec=85 -p CPUQuota=75% -p MemoryMax=290M -p MemorySwapMax=100M -p Nice=15 -p IOWeight=5 -E HOME=/tmp /bin/bash "$PWD/test-panel"

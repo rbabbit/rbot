@@ -1,0 +1,6 @@
+.score{display:flex;gap:18px;color:#afc1d2;align-items:center;font:12px "Segoe UI";margin:2px 0 5px;font-variant-numeric:tabular-nums}
+.score b{color:white;font-size:14px}.score small{font-size:11px;color:#95a8ba}
+.right .score{flex-direction:row-reverse}
+.gap{flex:none;font:11px "Segoe UI";color:#c1ccda;background:#1b2a38;border-radius:4px;padding:2px 6px}.gap.early{color:#68efda;background:#103330}.right .gap.early{color:#ffac79;background:#39271e}
+.logRows button{flex-wrap:wrap;row-gap:2px}.logRows span{flex:1;min-width:90px}.logRows .gap{margin-left:auto}
+@media(max-width:740px){.score{gap:6px;font-size:10px}.score small{display:none}.score b{font-size:11px}.gap{font-size:10px;padding:1px 2px}}

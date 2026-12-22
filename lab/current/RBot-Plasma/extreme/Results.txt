@@ -1,0 +1,25 @@
+RBot Extreme • local Warzone 2100 4.7 tests
+RO_1v1Full_FIX, full base, T1, high power, no alliances, no scavengers.
+e/0 and e/1 are scripted Brandox3-style opposition, seeds 914000 and 914001, mirrored RBot starts.
+holdE/0 uses the same opening with a defensive opponent after 18:20 to test the extended build.
+airE/0 uses a VTOL rush opponent. No player replay is scored as an AI match.
+The local harness adds truck loss logging. Counts for plasma and fortresses include destroyed buildings.
+Peak counts are snapshots every 30 simulated seconds. AIR100 records the actual launch, BOMB records the first building orders.
+No verdict means a partial test. A replay stopped by the test harness may terminate without a result.
+The Python harness expects the existing local WSL environment and arena helper.
+e/1 was stopped after eight minutes following the first base attacks. It had no verdict.
+The holdE aircraft trace is a native replay playback. SHOT captures lastFired changes and the associated target ID.
+The 85 observed shots all had structure targets. The replay includes a total of 105 planes, including replacements.
+The air test ended before plasma. The two Brandox3 simulations logged 27 and 33 flamer bunkers before the plasma transition.
+SHA256 bf495199681ce760eafdef03c83028c8c60d43d405810b9f93659b2795b31853
+e/0.log 109:00 phase 2 LAUNCH25 19:14 STATION 30@22:23 CASTLE 50@83:29 in/out 17/33 CONVERT 83:31 AIR100 103:59 BOMB 104:21 peak plasma/fort/airFactories/pads/planes/armed/AA 30/42/5/50/100/100/0 errors 0 winner
+e/1.log 84:30 phase 2 LAUNCH25 19:08 STATION 30@22:32 CASTLE 50@55:16 in/out 12/38 CONVERT 55:16 AIR100 75:41 BOMB 76:03 peak plasma/fort/airFactories/pads/planes/armed/AA 30/44/5/50/100/100/0 errors 0 no verdict
+holdE/0.log 65:00 phase 2 LAUNCH25 19:14 STATION 30@22:26 CASTLE 50@38:43 in/out 12/38 CONVERT 38:44 AIR100 59:14 BOMB 59:35 peak plasma/fort/airFactories/pads/planes/armed/AA 30/50/5/50/100/100/0 errors 0 winner
+airE/0.log 14:30 phase 0 peak plasma/fort/airFactories/pads/planes/armed/AA 0/0/0/0/0/0/12 errors 0 winner
+holdE/0.log trucks lost by 10 min / overall 0 2 bunkers logged 27 AA units 0
+time 3909 seconds [('winner', 226, 79, 40), ('loser', 79, 226, 0)]
+airE/0.log trucks lost by 10 min / overall 0 0 bunkers logged 37 AA units 0
+time 873 seconds [('winner', 166, 59, 40), ('loser', 59, 166, 35)]
+e/0.log trucks lost by 10 min / overall 0 56 bunkers logged 27 AA units 0
+time 6570 seconds [('winner', 895, 511, 40), ('loser', 511, 895, 0)]
+e/1.log trucks lost by 10 min / overall 0 57 bunkers logged 33 AA units 0

@@ -1,0 +1,78 @@
+RBot Extreme • local Warzone 2100 4.7.0
+Both batches use scripted Brandox3 opposition with repair facilities, mobile repair and return-for-repair logic. These are simulated games, not results against the human.
+Map RO_1v1Full_FIX. Full bases, T1, high power, no alliances or scavengers, Medium. Same seeds 914000–914009 alternating north and south. File indices are zero-based. All times are game minutes and seconds.
+guard is the first construction safety revision. reserved additionally keeps the bunker slot reserved while a delayed truck is building.
+Fortress losses count all trucks lost between the first fortress order and conversion. They include other jobs during that period. Counts are cumulative completions, not surviving buildings. Enemy healing includes mobile and automatic repairs.
+Unresolved means no engine verdict. Stop conditions are 15 minutes after the first base orders, 141m40s game time or a 900s wall-clock safety timeout.
+reserved/5.wzrp is the recommended replay for the corrected build. guard/1.wzrp is the original example shared in Downloads. guard/1.trace records repair and aircraft target observations. The VTOL code explicitly orders attacks on structures but some later shots hit tanks. prior-repair.trace covers early repairs in the previous e/0 replay.
+Python test scripts rely on the existing PC's WSL Warzone arena and local paths.
+
+guard c1a9e146260888b3b472792be62ac50b3aa11cfb12474acd03c9c8f46a7b5259
+{
+  "lostInFirst10": 0,
+  "lostDuringFortress": 6,
+  "trucksLost": 57,
+  "Win": 10,
+  "Loss": 0,
+  "Unresolved": 0,
+  "bunkers": [
+    50,
+    50,
+    50,
+    50,
+    51,
+    50,
+    50,
+    50,
+    50,
+    50
+  ],
+  "fortresses": [
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50
+  ],
+  "VTOL launches": 10
+}
+
+reserved ee9ecef04daea31c832008ddd6056b8389576bb1adb0335bd5e35bb1abd2b73d
+{
+  "lostInFirst10": 0,
+  "lostDuringFortress": 5,
+  "trucksLost": 55,
+  "Win": 10,
+  "Loss": 0,
+  "Unresolved": 0,
+  "bunkers": [
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50
+  ],
+  "fortresses": [
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50
+  ],
+  "VTOL launches": 10
+}

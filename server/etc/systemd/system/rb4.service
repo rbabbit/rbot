@@ -1,0 +1,30 @@
+[Unit]
+Description=RBot offline 4D conversion
+RequiresMountsFor=/var/lib/rbarchive /var/lib/rblab
+[Service]
+Type=oneshot
+User=opa-3v3
+WorkingDirectory=/opt/opa-3v3/auto
+ExecStart=/usr/bin/python3 -Bu render5.py
+ExecStopPost=/usr/bin/rm -f /var/lib/rbarchive/render.part
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+TemporaryFileSystem=/tmp:size=40M,mode=1777,nosuid,nodev,noexec
+ReadWritePaths=/var/lib/rbarchive
+CapabilityBoundingSet=
+UMask=0077
+LimitCORE=0
+LimitFSIZE=34M
+Nice=19
+IOWeight=5
+CPUQuota=14%
+MemoryHigh=192M
+MemoryMax=238M
+MemorySwapMax=0
+TasksMax=48
+TimeoutStartSec=30min
+TimeoutStopSec=4s

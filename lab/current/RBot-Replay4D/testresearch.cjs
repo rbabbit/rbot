@@ -1,0 +1,4 @@
+(async()=>{let b=await require('playwright').chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']});try{
+let p=await b.newPage({viewport:{width:1280,height:760}});p.setDefaultTimeout(4500);p.on('pageerror',e=>console.log(e.message));await p.goto('file:///C:/timerApp/RBot-Replay4D/Research78.html');await p.waitForFunction(()=>loaded===terrainReady&&!dirty);console.log(await p.innerText('#research'));await p.screenshot({path:'research78.png'});
+await p.locator('#table78 button').filter({hasText:'13:41'}).click();await p.waitForFunction(()=>!dirty);console.log(await p.innerText('#clock'),await p.locator('.tr').nth(6).innerText());await p.click('#closeTech');await p.click('#techToggle');await p.click('#play');await p.waitForFunction(()=>time>822);await p.click('#play');console.log(await p.evaluate(()=>[selected,shown,document.getElementById('read').style.display]))
+}finally{await b.close()}})()

@@ -2,13 +2,13 @@
 import hashlib,json,re,statistics,time
 from pathlib import Path
 from collections import defaultdict
-APP=Path('/opt/opa-3v3/front-1cc57ee8')
+APP=Path('/opt/opa-3v3/counter-e592af')
 STYLE='original-repair'
 PRIOR=json.loads((APP/'prior.json').read_bytes())
 KEYS=PRIOR['keys']
 DEFAULT=PRIOR['bits']
 SOURCE=(APP/'controller.js').read_bytes()
-DIGEST='1cc57ee8ee45c303741986c434364e3122a19305f6cb3a26b6eeaac4b16344e2'
+DIGEST='e592af620aab8a48d913cb42905b1f0dc8d4c36a075868ad6ae364f9a8b97b29'
 if hashlib.sha256(SOURCE).hexdigest()!=DIGEST:raise ValueError('invalid controller')
 def validate(bits):
  if not isinstance(bits,str) or not re.fullmatch('[01]{27}',bits):raise ValueError('bad movement policy')

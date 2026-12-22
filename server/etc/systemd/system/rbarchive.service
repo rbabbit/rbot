@@ -1,5 +1,5 @@
 [Unit]
-Description=RBot replay compression, publication and 60 day retention
+Description=RBot replay compression, publication and storage management
 RequiresMountsFor=/var/lib/rbarchive /var/lib/rblab
 [Service]
 Type=oneshot

@@ -1,0 +1,16 @@
+#!/bin/bash
+set -eu
+if [[ ! /proc/$$/fd/9 -ef /opt/rbot-player47/mode.lock ]]; then exec 9</opt/rbot-player47/mode.lock; fi
+flock -n 9 || { echo "Lobby manager active. Use the lobby page.";exit 1; }
+cd "$(dirname "$0")"
+base=/opt/opa-3v3
+profile=${1:?profile directory}
+addr=${2:?host:port}
+[[ $profile == /* && $addr != -* ]] || exit 2
+mkdir -p "$profile"/{maps,multiplay/skirmish}
+cp "$base/2c-RO_1v1Full_FIX.wz" "$profile/maps/"
+if [[ ! -f "$profile/config" ]];then
+printf '[General]\nplayerName=RBot\nportMapping=0\n' > "$profile/config"
+fi
+export LD_LIBRARY_PATH="$PWD/lib:$base/lib"
+exec ./rbot-player --headless --nosound --portmapping=false --datadir="$base/data" --configdir="$profile" --join="$addr"

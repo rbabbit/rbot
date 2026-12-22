@@ -1,3 +1,4 @@
+import banter
 import motion
 import policy
 import json, os, re, shutil, subprocess, tempfile, threading, time
@@ -131,8 +132,10 @@ class Player:
         return True
 
     def read(self,p,learner=None):
+        voice=banter.Session() if learner and learner.style=="original-repair" else None
         for raw in p.stdout:
             line=raw.decode('utf8','replace')
+            if voice:voice.feed(line)
             if learner:learner.feed(line)
             with self.lock:
                 if p is not self.proc or self.ending:continue

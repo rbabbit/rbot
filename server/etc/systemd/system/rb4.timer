@@ -1,0 +1,8 @@
+[Unit]
+Description=Check for RBot replays awaiting 4D conversion
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=2min
+AccuracySec=10s
+[Install]
+WantedBy=timers.target

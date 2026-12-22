@@ -1,0 +1,66 @@
+"""One replay per idle run. No match commands or public connections."""
+import fcntl,os,json,sqlite3,subprocess,tempfile,time,zipfile,shutil,signal
+from pathlib import Path
+import rbarchive as a
+from pack5 import encode
+GAME=Path('/opt/opa-3v3')
+def quiet(start=False):
+ mem=int(Path('/proc/meminfo').read_text().split('MemAvailable:')[1].split()[0])
+ if mem<(245000 if start else 100000) or (start and os.getloadavg()[0]>.85):return False
+ with sqlite3.connect('file:'+str(a.HOME/'lobby.sqlite3')+'?mode=ro',uri=True,timeout=.25) as db:
+  if db.execute("select 1 from games where closed is null and played is not null").fetchone():return False
+ for cmd in Path('/proc').glob('[0-9]*/cmdline'):
+  try:
+   if cmd.stat().st_uid!=os.getuid():continue
+   args=cmd.read_bytes().split(b'\0')
+   if any(v.startswith((b'--lobbyjoin=',b'--skirmish=')) for v in args):return False
+  except OSError:pass
+ return True
+def convert(z,dest,check):
+ with zipfile.ZipFile(z) as f:
+  files=f.infolist()
+  if len(files)!=1 or files[0].file_size>32*a.M:raise ValueError('archive')
+  raw=f.read(files[0])
+ elapsed=a.inspect(raw)[1]/1000
+ if not 0<elapsed<=7200:raise ValueError('duration')
+ with tempfile.TemporaryDirectory(dir='/tmp') as td:
+  d=Path(td);(d/'maps').mkdir();(d/'replay/multiplay').mkdir(parents=True)
+  name='2c-RO_1v1Full_FIX.wz'
+  shutil.copyfile(GAME/name,d/'maps'/name)
+  (d/'replay/multiplay/duel.wzrp').write_bytes(raw);del raw
+  rd,wr=os.pipe()
+  (d/'world.txt').symlink_to('/proc/self/fd/'+str(wr))
+  cmd=[str(GAME/'auto/trace5'),'--datadir='+str(GAME/'data'),'--configdir='+td,'--loadreplay=multiplay/duel.wzrp','--headless','--autogame','--nosound','--portmapping=false','--gamelog-output=log']
+  proc=subprocess.Popen(cmd,pass_fds=(wr,),cwd=td,env=dict(HOME=td,LANG='C.UTF-8',LD_LIBRARY_PATH='/opt/rbot-player47/lib:'+str(GAME/'lib')),stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+  os.close(wr)
+  try:
+   with os.fdopen(rd,'rb',buffering=65536) as stream:
+    count=encode(stream,dest,elapsed,check)
+   if proc.wait(timeout=90)!=0:raise ValueError('playback')
+   return count
+  finally:
+   if proc.poll() is None:proc.kill();proc.wait()
+def main():
+ if not a.ROOT.is_mount() or not a.LAB.is_mount():raise RuntimeError('mount')
+ tmp=a.ROOT/'render.part';tmp.unlink(missing_ok=True)
+ index=json.loads((a.PUBLIC/'index.json').read_bytes())
+ for row in sorted(index.values(),key=lambda r:-r.get('closed',0)):
+  i=int(row['id']);z=a.PUBLIC/f'{i}.zip';v=z.with_suffix('.r4');fail=a.ROOT/f'{i}.failed4'
+  if not row['bytes'] or v.exists() or not z.is_file():continue
+  if fail.exists() and time.time()-fail.stat().st_mtime<86400:continue
+  if not quiet(True) or shutil.disk_usage(a.ROOT).free<34*a.M:return
+  try:
+   n=convert(z,tmp,lambda:quiet() and z.exists() and shutil.disk_usage(a.ROOT).free>5*a.M)
+   with (a.ROOT/'lock').open('a') as lock:
+    fcntl.flock(lock,fcntl.LOCK_EX)
+    if z.is_file():
+     closed=z.stat().st_mtime
+     os.utime(tmp,(closed,closed));tmp.chmod(0o644);tmp.replace(v)
+     fail.unlink(missing_ok=True);(a.ROOT/'refresh').touch()
+     print('Published replay',i,n)
+  except InterruptedError:print('Deferred',i)
+  except Exception as e:fail.touch();print('Deferred',i,type(e).__name__,str(e)[:75])
+  finally:tmp.unlink(missing_ok=True)
+  return
+if __name__=='__main__':main()
+

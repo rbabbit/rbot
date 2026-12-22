@@ -1,0 +1,236 @@
+diff --git a/src/clparse.cpp b/src/clparse.cpp
+index 80c470a..d67de36 100644
+--- a/src/clparse.cpp
++++ b/src/clparse.cpp
+@@ -800,6 +800,7 @@ bool ParseCommandLine(int argc, const char * const *argv)
+ 			sstrcpy(iptoconnect, token);
+ 			// also set spectate flag
+ 			cliConnectAsSpectator = (option == CLI_CONNECTTOIP_SPECTATE);
++			setHeadlessGameMode(wz_cli_headless);
+ 			break;
+ 		case CLI_CONNECTTOLOBBYGAME:
+ 		case CLI_CONNECTTOLOBBYGAME_SPECTATE:
+@@ -811,6 +812,7 @@ bool ParseCommandLine(int argc, const char * const *argv)
+ 			wz_lobby_game_to_connect_str = token;
+ 			// also set spectate flag
+ 			cliConnectAsSpectator = (option == CLI_CONNECTTOLOBBYGAME_SPECTATE);
++			setHeadlessGameMode(wz_cli_headless);
+ 			break;
+ 		case CLI_HOSTLAUNCH:
+ 			// go directly to host screen, bypass all others.
+diff --git a/src/gamehistorylogger.cpp b/src/gamehistorylogger.cpp
+index 1b69059..e092117 100644
+--- a/src/gamehistorylogger.cpp
++++ b/src/gamehistorylogger.cpp
+@@ -428,7 +428,7 @@ void GameStoryLogger::logGameFrame()
+ 		// output frame
+ 		auto reportJSON = genFrameReport(gameFrames.back(), outputKey, outputNaming);
+ 		std::string reportJSONStr = std::string("__REPORT__") + reportJSON.dump(-1, ' ', false, nlohmann::ordered_json::error_handler_t::replace) + "__ENDREPORT__";
+-		outputLine(std::move(reportJSONStr));
++		fprintf(stderr, "RBEND %s\n", reportJSONStr.c_str()); fflush(stderr);
+ 	}
+ }
+ 
+@@ -463,7 +463,7 @@ void GameStoryLogger::logDebugModeChange(bool enabled)
+ 	if (outputModes.anyEnabled())
+ 	{
+ 		std::string reportJSONStr = std::string("__DEBUGMODE__") + ((enabled) ? "true" : "false") + "__ENDDEBUGMODE__";
+-		outputLine(std::move(reportJSONStr));
++		fprintf(stderr, "RBEND %s\n", reportJSONStr.c_str()); fflush(stderr);
+ 	}
+ }
+ 
+@@ -485,7 +485,7 @@ void GameStoryLogger::logGameOver()
+ 		bool hitTimeout = (game.gameTimeLimitMinutes > 0) ? (gameTime >= (game.gameTimeLimitMinutes * 60 * 1000)) : false;
+ 		auto reportJSON = genEndOfGameReport(outputKey, outputNaming, hitTimeout);
+ 		std::string reportJSONStr = std::string("__REPORTextended__") + reportJSON.dump(-1, ' ', false, nlohmann::ordered_json::error_handler_t::replace) + "__ENDREPORTextended__";
+-		outputLine(std::move(reportJSONStr));
++		fprintf(stderr, "RBEND %s\n", reportJSONStr.c_str()); fflush(stderr);
+ 	}
+ 
+ 	if (fileHandle)
+diff --git a/src/loop.cpp b/src/loop.cpp
+index 824d518..e0883b8 100644
+--- a/src/loop.cpp
++++ b/src/loop.cpp
+@@ -736,7 +736,7 @@ GAMECODE gameLoop()
+ #endif
+ 	previousUpdateWasRender = true;
+ 
+-	if (headlessGameMode() && autogame_enabled())
++	if (headlessGameMode() && (autogame_enabled() || (!NetPlay.isHost && NetPlay.bComms)))
+ 	{
+ 		// Output occasional stats to stdout
+ 		stdOutGameSummary();
+diff --git a/src/multiint.cpp b/src/multiint.cpp
+index bf8e186..cbddbcd 100644
+--- a/src/multiint.cpp
++++ b/src/multiint.cpp
+@@ -576,6 +576,19 @@ void loadMultiScripts()
+ 	{
+ 		for (unsigned i = 0; i < game.maxPlayers; i++)
+ 		{
++			// RBot controls only our allocated 1v1 slot, using the normal script lifecycle.
++            if (headlessGameMode() && !NetPlay.isHost && NetPlay.bComms && i == selectedPlayer
++                && NetPlay.players[i].allocated && !NetPlay.players[i].isSpectator && game.maxPlayers == 2)
++            {
++                if (!loadPlayerScript("builtin/rbot-controller.js", i, AIDifficulty::MEDIUM))
++                {
++                    debug(LOG_ERROR, "RBot script failed to load");
++                    wzQuit(1);
++                    return;
++                }
++                debug(LOG_INFO, "RBot loaded in multiplayer slot %u", i);
++                continue;
++            }
+ 			// Skip human players. Do not skip local player for autogames
+ 			const bool bIsLocalPlayer = i == selectedPlayer;
+ 			const bool bShouldSkipThisPlayer = !bIsLocalPlayer || !autogame_enabled();
+@@ -6489,6 +6502,19 @@ TITLECODE WzMultiplayerOptionsTitleUI::run()
+ 	{
+ 		sendScoreCheck();
+ 		sendPing();
++        if (isHeadless && !NetPlay.isHost && selectedPlayer < MAX_PLAYERS && game.maxPlayers == 2
++            && NetPlay.players[selectedPlayer].allocated && !NetPlay.players[selectedPlayer].isSpectator
++            && !NetPlay.players[selectedPlayer].ready && NET_getDownloadingWzFiles().empty()
++            && multiplayPlayersCanCheckReady())
++        {
++            static UDWORD lastReady = 0;
++            if (realTime - lastReady >= 3000)
++            {
++                lastReady = realTime;
++                debug(LOG_INFO, "RBot ready request in slot %u", selectedPlayer);
++                sendReadyRequest(selectedPlayer, true);
++            }
++        }
+ 	}
+ 
+ 	// if we don't have the focus, then autoclick in the chatbox.
+diff --git a/src/quickjs_backend.cpp b/src/quickjs_backend.cpp
+index 3681404..62e118f 100644
+--- a/src/quickjs_backend.cpp
++++ b/src/quickjs_backend.cpp
+@@ -71,6 +71,9 @@
+ #include "advvis.h"
+ #include "loadsave.h"
+ #include "wzapi.h"
++#include "multistat.h"
++#include <chrono>
++#include <fstream>
+ #include "qtscript.h"
+ #include "featuredef.h"
+ #include "data.h"
+@@ -2769,20 +2772,73 @@ static const JSCFunctionListEntry js_builtin_funcs[] = {
+ 
+ bool quickjs_scripting_instance::loadScript(const WzString& path, int player, int difficulty)
+ {
+-	UDWORD size;
+-	char *bytes = nullptr;
+-	if (!loadFile(path.toUtf8().c_str(), &bytes, &size))
+-	{
+-		debug(LOG_ERROR, "Failed to read script file \"%s\"", path.toUtf8().c_str());
+-		return false;
++	// The player controller is part of this executable. It cannot load a
++	// replacement from a remote map or a downloaded mod.
++	if (path.toUtf8() == "builtin/rbot-controller.js" && headlessGameMode()
++	    && !NetPlay.isHost && NetPlay.bComms && player == static_cast<int>(selectedPlayer))
++	{
++		static const char controller[] =
++#include "rbot-controller.inc"
++		;
++		m_path = path.toUtf8();
++		std::string selected(controller);
++        if (const char *motion = getenv("RB_MOTION"))
++        {
++            std::string digits(motion);
++            static constexpr size_t offsets[] = {53673,53706,53741,53774,53811,53846,53871,53898,53923,53950,53977,54006,54032,54058,54086,54111,54136,54161,54186,54213,54240,54266,54290,54316,54340,54368,54394};
++            if (digits.size()!=27 || digits.find_first_not_of("01")!=std::string::npos) return false;
++            for (size_t j=0;j<digits.size();++j) selected.at(offsets[j])=digits[j];
++            fprintf(stderr, "RBMOVEMENT %s\n", motion);
++        }
++        // Read the opponent's bounded, numeric history only for the builtin 1v1 player.
++        // Never expose a public key, old name, or other players' records to scripts.
++        std::string prior = "N";
++        if (game.maxPlayers == 2 && (player == 0 || player == 1) &&
++            game.blindMode == BLIND_MODE::NONE && NetPlay.players[1-player].allocated)
++        {
++            auto id = getOutputPlayerIdentity(1-player).publicHashString();
++            if (id.size()==64)
++            {
++                fprintf(stderr,"RBCHATID %s\n",id.c_str());
++                std::ifstream history("/var/lib/rblab/banter.db");
++                std::string key, value;
++                for (unsigned i=0; i<18000 && history>>key>>value; ++i)
++                {
++                    if (key!=id) continue;
++                    if (value.size()<=61 && value.size()%2==1 &&
++                        std::string("RLW").find(value[0])!=std::string::npos &&
++                        value.find_first_not_of("0123456789abcdef",1)==std::string::npos)
++                        prior=value;
++                    break;
++                }
++            }
++        }
++        auto marker=selected.find("RBCHATMEM");
++        if (marker==std::string::npos) return false;
++        selected.replace(marker,9,prior);
++        auto seedMarker=selected.find("RBCHATSEED");
++        if (seedMarker==std::string::npos) return false;
++        selected.replace(seedMarker,10,std::to_string(static_cast<unsigned>(std::chrono::steady_clock::now().time_since_epoch().count())));
++        compiledScriptObj = JS_Eval_BypassLimitedContext(ctx, selected.c_str(), selected.size(),
++		    m_path.c_str(), JS_EVAL_TYPE_GLOBAL | JS_EVAL_FLAG_COMPILE_ONLY);
+ 	}
+-	if (!isHostAI())
++	else
+ 	{
+-		calcDataHash(reinterpret_cast<const uint8_t *>(bytes), size, DATA_SCRIPT);
++		UDWORD size;
++		char *bytes = nullptr;
++		if (!loadFile(path.toUtf8().c_str(), &bytes, &size))
++		{
++			debug(LOG_ERROR, "Failed to read script file \"%s\"", path.toUtf8().c_str());
++			return false;
++		}
++		if (!isHostAI())
++		{
++			calcDataHash(reinterpret_cast<const uint8_t *>(bytes), size, DATA_SCRIPT);
++		}
++		m_path = path.toUtf8();
++		compiledScriptObj = JS_Eval_BypassLimitedContext(ctx, bytes, size, path.toUtf8().c_str(), JS_EVAL_TYPE_GLOBAL | JS_EVAL_FLAG_COMPILE_ONLY);
++		free(bytes);
+ 	}
+-	m_path = path.toUtf8();
+-	compiledScriptObj = JS_Eval_BypassLimitedContext(ctx, bytes, size, path.toUtf8().c_str(), JS_EVAL_TYPE_GLOBAL | JS_EVAL_FLAG_COMPILE_ONLY);
+-	free(bytes);
+ 	if (JS_IsException(compiledScriptObj))
+ 	{
+ 		// compilation error / syntax error
+diff --git a/src/scores.cpp b/src/scores.cpp
+index 70ea916..9bfcc8a 100644
+--- a/src/scores.cpp
++++ b/src/scores.cpp
+@@ -618,7 +618,7 @@ void stdOutGameSummary(UDWORD realTimeThrottleSeconds, bool flush_output /* = tr
+ 		fprintf(stdout, "-- | ----------- | ---------- | ------------ | ------------- | ----------- | ------- |\n");
+ 		for (unsigned n = 0; n < std::min<unsigned>(MAX_PLAYERS, (unsigned)game.maxPlayers); ++n)
+ 		{
+-			if (NetPlay.players[n].ai < 0)
++			if (NetPlay.players[n].ai < 0 && n != selectedPlayer)
+ 			{
+ 				// skip closed slots / open / empty slots
+ 				continue;
+diff --git a/src/wrappers.cpp b/src/wrappers.cpp
+index 3abe747..488dcf6 100644
+--- a/src/wrappers.cpp
++++ b/src/wrappers.cpp
+@@ -119,9 +119,9 @@ static void setupLoadingScreen()
+ 
+ bool recalculateEffectiveHeadlessValue()
+ {
+-	if (hostlaunch == HostLaunch::Skirmish || hostlaunch == HostLaunch::Autohost || hostlaunch == HostLaunch::LoadReplay || autogame_enabled())
++	if (strlen(iptoconnect) || !cli_lobby_game_to_connect_str().empty() || hostlaunch == HostLaunch::Skirmish || hostlaunch == HostLaunch::Autohost || hostlaunch == HostLaunch::LoadReplay || autogame_enabled())
+ 	{
+-		// only support headless mode if hostlaunch is --skirmish or --autogame
++		// Headless clients also support direct and lobby joins.
+ 		return bHeadlessAutoGameModeCLIOption;
+ 	}
+ 	return false;

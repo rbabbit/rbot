@@ -1,0 +1,19 @@
+header{display:grid;grid-template-columns:1fr auto 1fr;padding:9px 2vw;gap:8px}
+header>div{min-width:0}header br{display:none}header small{letter-spacing:.3px}
+#north,#south{margin-left:12px;color:#a0b6c6}
+header .team{vertical-align:middle;font-size:19px}
+.feed{height:57px;margin-top:5px;--accent:#53f4dc;overflow:hidden}
+.right .feed{--accent:#ff9660}
+.feed button{display:flex;gap:10px;align-items:center;min-width:0;max-width:100%;font:12px/19px "Segoe UI",sans-serif;color:#9eb2c4;padding:0;border:0;white-space:nowrap}
+.feed time{flex:none;color:#839aac;font:11px Consolas,monospace;margin:0}
+.feed span{overflow:hidden;text-overflow:ellipsis}
+.feed button:first-child{font-weight:600;color:white;font-size:13px}
+.feed button:first-child time{color:var(--accent)}
+.right .feed button{margin-left:auto;flex-direction:row-reverse}
+.feed .new{animation:slide .26s ease-out}
+.feed .new:first-child{animation:slide .26s ease-out,glow 2.3s ease-out}
+@keyframes slide{from{transform:translateY(-14px);opacity:.2}}
+@keyframes glow{from{color:var(--accent);text-shadow:0 0 9px var(--accent)}to{color:white}}
+@media(max-width:960px){header{grid-template-columns:1fr 1fr}header .mid{display:none}#north,#south{display:block;margin:0}}
+@media(max-width:650px){.feed button{gap:4px}.feed button:first-child{font-size:12px}header .team{max-width:80%}}
+@media(prefers-reduced-motion:reduce){.feed .new,.feed .new:first-child{animation:none}}

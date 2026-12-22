@@ -36,3 +36,8 @@ summary{color:#ffbf60;cursor:pointer;padding:14px 0 4px}
 .events time{min-width:55px;font-variant-numeric:tabular-nums}
 @media(max-width:650px){thead th:first-child{width:26%}.tools button,.tools a.download,.tools small{font-size:12px}.tools a.download{margin:0;display:block}td.tools{padding-right:9px}.compare td,.compare th{font-size:12px;padding:6px 3px}.detail{padding:12px}.caption{gap:5px}#rows>tr>td:first-child:not(.detail){font-size:11px}}
 
+
+.tools a.watch{display:inline-block;color:#71f0dc;background:#153831;border:1px solid #2b655d;padding:8px 11px;margin-left:12px;font:600 14px system-ui;border-radius:5px;white-space:nowrap}
+.tools a.watch:hover,.tools a.watch:focus{background:#236153;color:white}
+@media(min-width:801px){#rows td.tools{width:332px}#rows td:nth-child(2),#rows td:nth-child(3){max-width:180px}}
+@media(max-width:800px){.tools a.watch,.tools a.download{display:block;margin:5px 0 0;width:max-content;font-size:12px}.tools a.watch{padding:6px 7px}td.tools{width:112px}#rows td{overflow-wrap:anywhere}}

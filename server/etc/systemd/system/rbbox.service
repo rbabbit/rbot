@@ -1,0 +1,24 @@
+[Unit]
+Description=RBot verified Storage Box archive
+RequiresMountsFor=/var/lib/rbarchive
+[Service]
+Type=oneshot
+User=opa-3v3
+WorkingDirectory=/opt/opa-3v3/auto
+RuntimeDirectory=rbbox
+RuntimeDirectoryMode=0700
+LoadCredential=key:/root/.ssh/rbot_storage
+ExecStart=/usr/bin/python3 -Bu rbbox.py sync
+TimeoutStartSec=14min
+TimeoutStopSec=4
+ProtectSystem=strict
+ReadWritePaths=/var/lib/rbarchive
+ProtectHome=yes
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+Nice=18
+CPUQuota=12%
+MemoryMax=80M
+IOWeight=10
+UMask=0077

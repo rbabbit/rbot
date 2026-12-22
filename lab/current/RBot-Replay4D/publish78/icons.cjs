@@ -1,0 +1,7 @@
+const fs=require('fs'),icons=require('./iconMap.json')
+let build=fs.readFileSync('ticker.cjs','utf8')
+.replace("read('logpanel.js')","'const researchArt='+JSON.stringify(icons)+';'+read('logpanel.js')")
+.replace("read('ticker.css')","read('ticker.css')+read('art.css')")
+.replace("html=html.replace", "js=js.replaceAll(\"</time><span>'+esc(techNames[n]||n)\",\"</time>'+(researchArt[n]?'<img class=art alt=\\\"\\\" src=\\\"'+researchArt[n]+'\\\">':'')+'<span>'+esc(techNames[n]||n)\");html=html.replace")
+.replace("'Ticker'","'TickerIcons'")
+eval(build)
