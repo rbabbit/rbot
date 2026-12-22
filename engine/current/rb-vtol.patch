@@ -1,0 +1,37 @@
+diff --git a/src/multiint.cpp b/src/multiint.cpp
+index bf8e186..3183f4b 100644
+--- a/src/multiint.cpp
++++ b/src/multiint.cpp
+@@ -6933,8 +6933,31 @@ void WzMultiplayerOptionsTitleUI::start()
+ 	{
+ 		resetLimits();
+ 		ingame.flags &= ~MPFLAGS_FORCELIMITS;
+-		createLimitSet(); // should effectively just free it
++		if (getHostLaunch() == HostLaunch::Autohost && wz_skirmish_test() == "rb.json")
++		{
++			if (!bLimiterLoaded || !asStructureStats)
++			{
++				if (!resLoad("wrf/limiter_data.wrf", 503))
++				{
++					debug(LOG_FATAL, "RB Useful: cannot load structure limits");
++					return;
++				}
++				bLimiterLoaded = true;
++			}
++			const int idx = getStructStatFromName("A0VTolFactory1");
++			if (idx < 0)
++			{
++				debug(LOG_FATAL, "RB Useful: missing VTOL factory");
++				return;
++			}
++			asStructureStats[idx].upgrade[0].limit = 0;
++		}
++		createLimitSet();
+ 		updateStructureDisabledFlags();
++		if (getHostLaunch() == HostLaunch::Autohost && wz_skirmish_test() == "rb.json")
++		{
++			debug(LOG_WARNING, "RB Useful VTOL limit=%u flags=%u", (unsigned)asStructureStats[getStructStatFromName("A0VTolFactory1")].upgrade[0].limit, (unsigned)ingame.flags);
++		}
+ 		updateGameOptions();
+ 	}
+ 

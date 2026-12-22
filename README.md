@@ -4,6 +4,9 @@ This private recovery snapshot covers RBot and the wz2100.uk lobby, battle log a
 
 ## Current release
 
+* [flamer+cannon winning bot](server/opt/opa-3v3/gatehold-810e8d3a/controller.js) is a separate fixed strategy for hosting and joining. Select it as `gatehold` in the lobby. RBot Learning remains the default. The script requests two gate rows. The reported wall appearance in multiplayer remains unverified.
+* RB Useful FFA uses a separate VTOL-disabled host. Both new executables are included in offline recovery.
+
 * [counter-e592af](server/opt/opa-3v3/counter-e592af/controller.js) runs under the internal style `original-repair`. [Hosting and joining](server/opt/opa-3v3/auto) use the same 27 movement parameters. The RBot host limit is 90 minutes.
 * The [movement checkpoint](checkpoints/motion-counter-e592af.json) has 21 recorded games and 11 learning updates. These are counters, not 11 promotions. The snapshot preserves the champion, aggregate evidence and attempt counts. Pending trial work, match identifiers, player memories and credentials are excluded.
 * [Local evaluation](lab/current/RBot-Plasma/extreme/camp91/coin/repair/versus/revised) recorded 25 wins against the scripted camp opponent and 24 against BFC rockets. These scores describe the local test opponents only. Run `python3 recovery/results.py` to recount the saved CSV files.

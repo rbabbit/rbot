@@ -165,7 +165,7 @@
   false
  ],
  "opt/opa-3v3/auto/host.py": [
-  "0e2388aff3b051daf8fa7d0940e8408c787ed7decb6829ab1a2e01f940a07554",
+  "0e6b33b0c558cf2d69239c75cd8899f743527271d0f3bee3491e07986813ff6c",
   420,
   false
  ],
@@ -260,7 +260,7 @@
   false
  ],
  "opt/opa-3v3/auto/vps_player.py": [
-  "b9fd1bd5f764877df2973d777d1688c8474f7dc7479943bc408e5db31f504c0a",
+  "04bf5598795985880bcc32e7f525e7a9ea173baf0064749130f61be0b253081e",
   420,
   false
  ],
@@ -350,7 +350,7 @@
   false
  ],
  "opt/opa-3v3/counter-e592af/validate.py": [
-  "d99c42f9460127289af6da20b48036df7b38c767d2f4c1e472a367c05a8d4e82",
+  "dc3bf8016a9838ce7d4cabf306a92fb6a689361bc8c3b5f69386ef42a397097f",
   420,
   false
  ],
@@ -393,6 +393,16 @@
   "0810e9b21450139c385964b7f78546e786b323583a6824a41785f2d3eae33905",
   420,
   false
+ ],
+ "opt/opa-3v3/gatehold-810e8d3a/controller.js": [
+  "810e8d3ad22d53469d6301a45d22f3f50eed0079505c7a88c55195b7e9c2b2f3",
+  420,
+  false
+ ],
+ "opt/opa-3v3/gatehold-810e8d3a/engine": [
+  "527aea691a2bef596c06956005a9989ac87c3c9bea186b855d09944b9da766b2",
+  493,
+  true
  ],
  "opt/opa-3v3/guard-ee9ece/bfc_trainer.js": [
   "d11a678a63e3fe4902adc76ebee0905c86d2f7091ef76f3c2386fd292ab87380",
@@ -595,12 +605,12 @@
   true
  ],
  "opt/opa-3v3/panel/app.js": [
-  "074c11862173eb09cc3881d2cf59c3a1b3356699bfa518261cdd1b582c8ad333",
+  "3dc9368d270370df18d16543bfd2ee3ea02d5c15b4ded67ac5ccb2b9b111d4ca",
   420,
   false
  ],
  "opt/opa-3v3/panel/index.html": [
-  "fe775ce167355502a6e95d999e4b8b3e12062c8f12ab2e18a0cd499896e2368f",
+  "4fc0a374d700ff67f5f13f579d61670f31aa6663fdcddca34bb6e9123d009ea8",
   420,
   false
  ],
@@ -615,9 +625,134 @@
   false
  ],
  "opt/opa-3v3/panel_server.py": [
-  "3f45600e7312d7f1583187bdc457301bbe2f75afab7cb810ae9f01859c60e6d3",
+  "53e068374dd46dc3948e9095215c8ad7ae8595344005917e0618e0e42ab7d0c7",
   420,
   false
+ ],
+ "opt/opa-3v3/rb-off/lib/libFLAC.so.14": [
+  "575e74dd5c9f2c3e6acfe7d3647f7dc10eb9c37f106d588c66aba8d7648aae5d",
+  420,
+  true
+ ],
+ "opt/opa-3v3/rb-off/lib/libSDL3.so.0": [
+  "6c68aecb2057c78c02cb694edc691a81f92bda2b186e6e8ad156d79638c19048",
+  420,
+  true
+ ],
+ "opt/opa-3v3/rb-off/lib/libX11-xcb.so.1": [
+  "6a9047ac83e4e1afb8032e62332aa449e7c6307c731f621054c9c0573a460899",
+  420,
+  true
+ ],
+ "opt/opa-3v3/rb-off/lib/libXcursor.so.1": [
+  "0d8321ceafa73ca8f3921221055051be4e4a2ad75aa59f946578182e1ca45832",
+  420,
+  true
+ ],
+ "opt/opa-3v3/rb-off/lib/libXfixes.so.3": [
+  "04f371370ab65d552b214c9d57ac8b05c8fd9127b1bd55e29bd297f417241de0",
+  420,
+  true
+ ],
+ "opt/opa-3v3/rb-off/lib/libXi.so.6": [
+  "dcdf108f016691e5c524a3a994525cc5d1ebbad6c074641a5af10a2b14dd5ccf",
+  420,
+  true
+ ],
+ "opt/opa-3v3/rb-off/lib/libXrandr.so.2": [
+  "de834ac7818cdfd326ddea6859781780a20397ff5877508c203eb07b694a412c",
+  420,
+  true
+ ],
+ "opt/opa-3v3/rb-off/lib/libXss.so.1": [
+  "04e9f6b5706ffc0397fecce4aed3c23875346b9f770a029ecac575254219b312",
+  420,
+  true
+ ],
+ "opt/opa-3v3/rb-off/lib/libXtst.so.6": [
+  "4494cd499423eeae05077943a3c0e0adc6f6b68ce524d3b4d3c9a8c052eb52d5",
+  420,
+  true
+ ],
+ "opt/opa-3v3/rb-off/lib/libasyncns.so.0": [
+  "3ac7affcdca7e7e71934378bd988de033dea97644b9e6c15454d746dda948670",
+  420,
+  true
+ ],
+ "opt/opa-3v3/rb-off/lib/libdecor-0.so.0": [
+  "78665b57f55f602c782c01f4d7e92066a79b1418ba2ea338c3aafe7bcc348365",
+  420,
+  true
+ ],
+ "opt/opa-3v3/rb-off/lib/libgbm.so.1": [
+  "6feae1f9e249660e75003633c1a47b4fdd63a014b363bfa05ac3e977a2340d5d",
+  420,
+  true
+ ],
+ "opt/opa-3v3/rb-off/lib/libmp3lame.so.0": [
+  "250a2c40cd76bd3019f00685f5cf4f5d638bd6698eb419d08560a2810a8e944a",
+  420,
+  true
+ ],
+ "opt/opa-3v3/rb-off/lib/libmpg123.so.0": [
+  "97c50f2bc117d0edd3721d7886809a76e92a96c9572b84549d4c34fea4fe11e0",
+  420,
+  true
+ ],
+ "opt/opa-3v3/rb-off/lib/libpulse.so.0": [
+  "07882f385f01f6c8ef0beb151521a3276f6305fa1917bdb7d9008bbfefc4789e",
+  420,
+  true
+ ],
+ "opt/opa-3v3/rb-off/lib/libpulsecommon-17.0.so": [
+  "6a374d51a541e98f124434cd9de2cae76208a82113fd94574c4314dad4f4d104",
+  420,
+  true
+ ],
+ "opt/opa-3v3/rb-off/lib/libsndfile.so.1": [
+  "06288e83eb30e2f15803191de98312656a3697ba90a426fc936584ced1d50ed6",
+  420,
+  true
+ ],
+ "opt/opa-3v3/rb-off/lib/libtheoradec.so.2": [
+  "58e951561d86f99bb31948f4e0940f75968e1da22fef9d11f80c017ba9462a15",
+  420,
+  true
+ ],
+ "opt/opa-3v3/rb-off/lib/libturbojpeg.so.0": [
+  "eeda5447094344236bb5761955a11aca471a7ecd14eb16f517adf4ef5ca28f74",
+  420,
+  true
+ ],
+ "opt/opa-3v3/rb-off/lib/libvorbisenc.so.2": [
+  "66a7009084fa7eef7a21321fd5462b9e7dd355bcfcf35ddcc39852a65e600501",
+  420,
+  true
+ ],
+ "opt/opa-3v3/rb-off/lib/libwayland-client.so.0": [
+  "f27b9eecd96d76ae49ec9f7d4da17dcc43df3411ef3d432ce56d710c8b62930c",
+  420,
+  true
+ ],
+ "opt/opa-3v3/rb-off/lib/libwayland-cursor.so.0": [
+  "22ea2b5f2c5290a356bb73b3c1dab09535cd2126f1227a89cca148ccfc71422d",
+  420,
+  true
+ ],
+ "opt/opa-3v3/rb-off/lib/libwayland-egl.so.1": [
+  "876d46c04d35fde63a9ebf9ab7bf1f39b6d1c7f5c7bbc21c74c711fccc173ad0",
+  420,
+  true
+ ],
+ "opt/opa-3v3/rb-off/lib/libzip.so.5": [
+  "114e92f32053a3b226fd75efde2223338272d7d43fc3fa609d0981b1206dd266",
+  420,
+  true
+ ],
+ "opt/opa-3v3/rb-off/rbot-player": [
+  "e6d1b1efbeb6893a28f9e6f1b479c1233cf7bc72cccc57537864bbd22e927ae7",
+  493,
+  true
  ],
  "opt/opa-3v3/rb.json": [
   "3281dbe2a231622635110d74d04fdff74c42b461a5ed431dbc11edcc8ddaa392",

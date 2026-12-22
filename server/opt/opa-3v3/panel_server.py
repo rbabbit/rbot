@@ -80,7 +80,7 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError()
             data = json.loads(self.rfile.read(length))
             if (not isinstance(data, dict) or (data.get('action')!='join' and data.get('key') not in ('opa','rb','rbot')) or not isinstance(data.get('key'),str)
-                    or data.get('style','original-repair') not in ('original','original-repair')
+                    or data.get('style','original-repair') not in ('original','original-repair','gatehold')
                     or data.get('action') not in ('host','stop','kill','join','leave','scan')
                     or not isinstance(data.get('version'), str)
                     or (data['action']=='kill' and data.get('confirm') is not True)):

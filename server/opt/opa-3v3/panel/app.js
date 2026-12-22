@@ -3,19 +3,19 @@ const $ = id => document.getElementById(id)
 const names = {opa:'Opa 3v3',rb:'RB Useful FFA',rbot:'RBot 1v1'}, seats = {opa:6,rb:4,rbot:1}
 const modal=document.querySelector('dialog')
 let maps, state, busy=false, online=false, page=0, pending
-const labelFor = style => style==='original'?'Original':'RBot Learning'
+const labelFor = style => style==='gatehold'?'flamer+cannon winning bot':style==='original'?'Original':'RBot Learning'
 function styleLabel(){return labelFor($('style').value)}
 function displayStatus(text){return text||''}
 function showStyle(){
  $('styleName').textContent=styleLabel()
  showLearning(state)
- $('styleHelp').textContent=$('style').value==='original-repair'?'Learns attack timing, force allocation, retreat, flanking and base defence.':'Original with separate movement learning. The original files stay protected.'
+ $('styleHelp').textContent=$('style').value==='gatehold'?'Flamer cyborgs and light cannons. Two gate rows and a massed left flank attack. Fixed strategy.':$('style').value==='original-repair'?'Learns attack timing, force allocation, retreat, flanking and base defence.':'Original with separate movement learning. The original files stay protected.'
  preview()
 }
 $('style').onchange=showStyle
 function preview(){
   const key=$('map').value
-  $('detail').textContent=key==='rbot'?'Slot 1 · '+styleLabel()+'   /   Slot 2 · Human   /   RO_1v1Full_FIX':key==='opa'?'6 players · Fixed teams · 3 vs 3':'4 players · Free for all · VTOLs on'
+  $('detail').textContent=key==='rbot'?'Slot 1 · '+styleLabel()+'   /   Slot 2 · Human   /   RO_1v1Full_FIX':key==='opa'?'6 players · Fixed teams · 3 vs 3':'4 players · Free for all · VTOLs off'
   if(!maps)return
   const {w,h,bases,terrain:t}=maps[key], canvas=$('terrain'), c=canvas.getContext('2d')
   const ratio=canvas.clientWidth/canvas.clientHeight
@@ -72,7 +72,7 @@ function render(s){
   const reset=!occupied&&(!state||state.enabled||state.rooms.length||state.player.active)
   if(reset)$('style').value='original-repair'
   if((s.enabled&&s.selected==='rbot')||s.rooms.some(r=>r.key==='rbot'))$('style').value=s.style
-  if(s.player.active&&s.player.target)$('style').value=s.player.target.startsWith('Original')?'original':'original-repair'
+  if(s.player.active&&s.player.target)$('style').value=s.player.target.startsWith(labelFor('gatehold'))?'gatehold':s.player.target.startsWith('Original')?'original':'original-repair'
   if(!state||occupied||reset)showStyle()
   state=s;online=true;showLearning(s)
   $('link').textContent='VPS connected';$('link').className='live'

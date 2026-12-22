@@ -1,4 +1,4 @@
-import banter
+import banter, hashlib
 import motion
 import policy
 import json, os, re, shutil, subprocess, tempfile, threading, time
@@ -6,6 +6,21 @@ from pathlib import Path
 
 APP = Path('/opt/rbot-player47')
 GAME = Path('/opt/opa-3v3')
+GATE = GAME/'gatehold-810e8d3a'
+def gate_source():
+    source=(GATE/'controller.js').read_bytes()
+    if hashlib.sha256(source).hexdigest()!='810e8d3ad22d53469d6301a45d22f3f50eed0079505c7a88c55195b7e9c2b2f3':
+        raise ValueError('GateHold controller mismatch')
+    return source
+
+def player_engine(style):
+    if style!='gatehold':
+        return motion.APP/motion.FILES[style][1]
+    binary=GATE/'engine'
+    if hashlib.sha256(binary.read_bytes()).hexdigest()!='527aea691a2bef596c06956005a9989ac87c3c9bea186b855d09944b9da766b2':
+        raise ValueError('GateHold client mismatch')
+    return binary
+
 ID = re.compile('[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}')
 URL = 'https://wzlobby.wz2100.net/lobby/api/v1/games'
 
@@ -94,7 +109,7 @@ class Player:
         threading.Thread(target=worker,daemon=True).start()
 
     def start(self,game_id,style='original-repair'):
-        if style not in ('original','original-repair'):return False
+        if style not in ('original','original-repair','gatehold'):return False
         with self.lock:
             if self.proc or self.scanning or time.time()-self.checked>60:return False
             row=next((r for r in self.rows if r['id']==game_id and not r['reason']),None)
@@ -108,12 +123,12 @@ class Player:
             (home/'maps').mkdir()
             shutil.copyfile(GAME/'2c-RO_1v1Full_FIX.wz',home/'maps/2c-RO_1v1Full_FIX.wz')
             (home/'config').write_text('[General]\nplayerName=RBot\nportMapping=0\nlobbyserver=https://wzlobby.wz2100.net/lobby\n')
-            learner=motion.Learner(style,True)
-            binary=motion.APP/motion.FILES[style][1]
+            learner=None if style=='gatehold' else motion.Learner(style,True)
+            binary=player_engine(style)
             cmd=[str(binary),'--headless','--nosound','--portmapping=false',
                  '--datadir='+str(GAME/'data'),'--configdir='+str(home),'--lobbyjoin='+game_id]
             cmd.append("--gamelog-output=cmdinterface")
-            self.proc=subprocess.Popen(cmd,cwd=home,env=dict(os.environ,HOME=str(home),RB_MOTION=learner.table,
+            self.proc=subprocess.Popen(cmd,cwd=home,env=dict(os.environ,HOME=str(home),RB_MOTION=learner.table if learner else '',
                 LD_LIBRARY_PATH=str(APP/'lib')+':'+str(GAME/'lib')),stdin=subprocess.DEVNULL,
                 stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
         except Exception:
@@ -123,7 +138,7 @@ class Player:
         except OSError:pass
         self.game_id=game_id
         self.phase='Joining'
-        self.target=('RBot Learning' if style=='original-repair' else 'Original')+' · '+row['name']+' · '+row['map']
+        self.target=('flamer+cannon winning bot' if style=='gatehold' else 'RBot Learning' if style=='original-repair' else 'Original')+' · '+row['name']+' · '+row['map']
         self.note='Connecting to the host…'
         self.since=time.monotonic()
         self.last=self.since

@@ -32,7 +32,8 @@ for i in range(27):
 print('27 parameters OK, join engine and exact host script OK')
 assert 'host.py' in host.__file__
 assert '--gametimelimit=90' in inspect.getsource(host.launch)
-assert all('motion.FILES[style][1]' in inspect.getsource(x) and 'RB_MOTION=learner.table' in inspect.getsource(x) for x in (host.launch,vps_player.Player))
+assert vps_player.player_engine(f.STYLE)==motion.APP/motion.FILES[f.STYLE][1]
+assert all('player_engine(style)' in inspect.getsource(x) and 'RB_MOTION=learner.table' in inspect.getsource(x) for x in (host.launch,vps_player.Player))
 import json
 with tempfile.TemporaryDirectory() as tmp:
  motion.policy.ROOT=Path(tmp)

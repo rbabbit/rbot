@@ -17,7 +17,7 @@ import threading
 import time
 import zipfile
 from history import History
-from vps_player import Player
+from vps_player import Player, gate_source, player_engine
 from maintenance import prune
 
 APP = Path(__file__).resolve().parent.parent
@@ -121,21 +121,21 @@ def configure(profile):
 
 
 def choose_script(home,style,table=None):
-    if style not in ('original','original-repair'):
+    if style not in ('original','original-repair','gatehold'):
         raise ValueError('Unknown RBot style')
     dest=home/'multiplay/skirmish/rbot3.js'
     stage=dest.with_suffix('.next')
-    stage.write_bytes(motion.code(style,table or motion.state(style)['champ']))
+    stage.write_bytes(gate_source() if style=="gatehold" else motion.code(style,table or motion.state(style)['champ']))
     stage.replace(dest)
 
 def launch(port, events, key='opa', style='original-repair'):
     home = profile_dir(port,key)
     if key=='rbot':
         policy.trim(home)
-        learner=motion.Learner(style)
-        choose_script(home,style,learner.table)
+        learner=None if style=='gatehold' else motion.Learner(style)
+        choose_script(home,style,learner.table if learner else None)
     else:learner=None
-    paired = key=='rbot' and style=='original-repair'
+    paired = key=='rbot' and style in ('original-repair','gatehold')
     config=key
     if paired:
         config='sweep-seat'
@@ -143,11 +143,16 @@ def launch(port, events, key='opa', style='original-repair'):
         cfg['player_0']={'position':0,'team':0}
         (home/'autohost/sweep-seat.json').write_text(json.dumps(cfg))
     humans = 1 if key == 'rbot' and not paired else MODES[key][4]
-    p = subprocess.Popen([str(APP / 'wz'), f'--datadir={APP}/data', f'--configdir={home}',
+    engine = APP / 'wz'
+    libs = str(APP / 'lib')
+    if key == 'rb':
+        engine = APP / 'rb-off/rbot-player'
+        libs = str(APP / 'rb-off/lib') + ':' + libs
+    p = subprocess.Popen([str(engine), f'--datadir={APP}/data', f'--configdir={home}',
                           f'--autohost={config}.json', f'--gameport={port}', f'--startplayers={humans}',
                           *(['--gametimelimit=90'] if key == 'rbot' else []),
                           '--gamelog-output=cmdinterface', '--portmapping=false', '--enablecmdinterface=stdin', '--headless', '--nosound'],
-                         cwd=home, env=dict(os.environ, HOME=str(home), LD_LIBRARY_PATH=str(APP / 'lib')),
+                         cwd=home, env=dict(os.environ, HOME=str(home), LD_LIBRARY_PATH=libs),
                          stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                          text=True, errors='replace', bufsize=1)
 
@@ -163,11 +168,11 @@ def launch(port, events, key='opa', style='original-repair'):
             filename=MODES['rbot'][2]
             shutil.copyfile(APP/filename,base/'maps'/filename)
             (base/'config').write_text('[General]\nplayerName=RBot\nportMapping=0\nlobbyserver=http://127.0.0.1:19999\n')
-            engine=motion.APP/motion.FILES[style][1]
+            engine=player_engine(style)
             cmd=[str(engine),'--join=127.0.0.1:'+str(port),'--headless','--nosound','--portmapping=false',
                  '--datadir='+str(APP/'data'),'--configdir='+folder,'--gamelog-output=cmdinterface']
             voice=banter.Session()
-            c=subprocess.Popen(cmd,cwd=folder,env=dict(os.environ,HOME=folder,RB_MOTION=learner.table,
+            c=subprocess.Popen(cmd,cwd=folder,env=dict(os.environ,HOME=folder,RB_MOTION=learner.table if learner else '',
                 LD_LIBRARY_PATH='/opt/rbot-player47/lib:'+str(APP/'lib')),stdin=subprocess.DEVNULL,
                 stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,errors='replace')
             p.client=c
@@ -175,7 +180,7 @@ def launch(port, events, key='opa', style='original-repair'):
                 with c.stdout:
                     for line in c.stdout:
                         voice.feed(line)
-                        if line.startswith('MOVE5 '):learner.feed(line)
+                        if learner and line.startswith('MOVE5 '):learner.feed(line)
                         if 'RBot ready request in slot 0' in line:
                             print('Sweep client requested ready in seat 0')
                         if 'RBot loaded in multiplayer slot 0' in line:
@@ -288,7 +293,7 @@ class Pool:
         self.player = Player()
         self.style_file=ROOT/'rbot-style'
         self.style=self.style_file.read_text().strip() if self.style_file.exists() else 'original-repair'
-        if self.style not in ('original','original-repair'):self.style='original-repair'
+        if self.style not in ('original','original-repair','gatehold'):self.style='original-repair'
         self.stopping = False
         self.delay = ROOT / 'retry-after'
         self.retry = float(self.delay.read_text()) if self.delay.exists() else 0
@@ -301,7 +306,7 @@ class Pool:
         self.revision = os.urandom(12).hex()
 
     def control(self, action, key=None, style='original-repair'):
-        if style not in ('original','original-repair'):raise ValueError('Unknown style')
+        if style not in ('original','original-repair','gatehold'):raise ValueError('Unknown style')
         if action=='scan':
             self.player.scan()
             return

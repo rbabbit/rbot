@@ -51,6 +51,12 @@ def stage(root):
     for k,v,pos in zip(prior['keys'],prior['bits'],offsets):
         token=('"'+k+'": '+v).encode()
         require(src.count(token)==1 and src.index(token)+len(token)-1==int(pos),k)
+    gate = app/'gatehold-810e8d3a'
+    fixed = (gate/'controller.js').read_bytes().replace(b'\r\n',b'\n')
+    require(fixed in (gate/'engine').read_bytes(),'GateHold controller mismatch')
+    include = b'R"RB47('+fixed+b')RB47"\n'
+    require(digest(include)=='da3ddde350e439ae99327b4eea8b210b5c15e444900126bb7c724461dfa086b3','GateHold include mismatch')
+    (root/'gatehold-controller.inc').write_bytes(include)
     site = root/'srv/wz2100/public'
     icons = set(re.findall(r'art-[a-z0-9]+\.webp',(site/'bot/v5/six/catalog.json').read_text()))
     require(icons and all((site/'assets/library/tech'/p).is_file() for p in icons),'missing icons')
