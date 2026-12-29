@@ -1,7 +1,5 @@
-import banter, tempfile, logging
-import motion
-import rbarchive
-import policy,cycle
+import live5, logging, tempfile
+import rbarchive, policy
 """Two independent Warzone processes, at most one in the waiting room."""
 import fcntl
 import hashlib
@@ -17,15 +15,12 @@ import threading
 import time
 import zipfile
 from history import History
-from rematch import Rematch
-from vps_player import vtol_source, Player, gate_source, player_engine
+from vps_player import Player
 from maintenance import prune
 
 APP = Path(__file__).resolve().parent.parent
 import sys
 sys.path.insert(0, str(APP))
-import bot_versions
-VERSION_STORE = APP / 'bot-versions'
 ROOT = Path('/var/lib/opa-3v3')
 PORTS = (2181, 2182)
 # Each decoded chat payload must fit in 255 UTF-8 bytes.
@@ -47,7 +42,7 @@ def welcome_commands(identity, key="opa"):
     # Literal backslash-n for chat rows, real newlines between commands.
     rows_by_message = WELCOME
     if key == "rbot":
-        rows_by_message = (("RBot 1v1", "Stats  |  https://wz2100.uk/bot", *WELCOME[0][2:]), *WELCOME[1:])
+        rows_by_message = (("RO 1v1", "Stats  |  https://wz2100.uk/bot", *WELCOME[0][2:]), *WELCOME[1:])
     if key == "rb":
         rows_by_message = (("RB Useful FFA  |  4 Players  |  Free for all", *WELCOME[0][1:]), *WELCOME[1:])
     return '\n'.join('chat direct ' + identity + ' ' + r'\n'.join(rows) for rows in rows_by_message)
@@ -59,7 +54,7 @@ DIGEST = '930c682d29d5b6d7d7e9f608a97aa7ad2662886dc52a9e21e2b2fd07191d10a2'
 
 
 MODES = {
-    'rbot': ('RBot 1v1', 'RO_1v1Full_FIX', '2c-RO_1v1Full_FIX.wz',
+    'rbot': ('RO 1v1', 'RO_1v1Full_FIX', '2c-RO_1v1Full_FIX.wz',
              '549144b487905dd39435ff44a76413e0ab62f5f04235c90379b2fb9eec390c40', 2),
     'opa': ('Opa 3v3', MAP, WZ, DIGEST, 6),
     'rb': ('RB Useful FFA', 'RB_Usefull', '4p-RB_Usefull.wz',
@@ -93,8 +88,6 @@ def prepare():
             raise ValueError('Unexpected team settings')
         for i in range(count):
             expected = dict(position=i, team=i // 3 if key == 'opa' else i)
-            if key == 'rbot' and i == 0:
-                expected.update(ai='multiplay/skirmish/rbot3.js', difficulty='Medium', name='RBot')
             if config[f'player_{i}'] != expected:
                 raise ValueError('Invalid teams')
         for port in PORTS:
@@ -104,10 +97,6 @@ def prepare():
                 shutil.copyfile(APP / item, dest / item)
     for port in PORTS:
         bot = profile_dir(port,'rbot')
-        scripts = bot / 'multiplay/skirmish'
-        scripts.mkdir(parents=True,exist_ok=True)
-        for filename in ('rbot3.js','rbot3.json'):
-            shutil.copyfile(APP / filename, scripts / filename)
         # Warzone stores the spectator host's name separately from the game title.
         for profile in [ROOT / str(port) / 'config', bot / 'config']:
             configure(profile)
@@ -125,51 +114,14 @@ def configure(profile):
     tmp.replace(profile)
 
 
-def choose_script(home,style,table=None):
-    if style not in ('original','original-repair','gatehold','vtol'):
-        raise ValueError('Unknown RBot style')
-    dest=home/'multiplay/skirmish/rbot3.js'
-    stage=dest.with_suffix('.next')
-    stage.write_bytes(vtol_source() if style=="vtol" else gate_source() if style=="gatehold" else motion.code(style,table or motion.state(style)['champ']))
-    stage.replace(dest)
-
-def version_profile(port, version):
-    if not version or not bot_versions.exists(version, VERSION_STORE):
-        raise ValueError('Unknown bot version')
-    home = profile_dir(port, 'rbot') / 'versions' / version
-    home.mkdir(parents=True, exist_ok=True)
-    for folder, filename in [('autohost', 'rbot.json'), ('maps', MODES['rbot'][2])]:
-        dest = home / folder
-        dest.mkdir(exist_ok=True)
-        shutil.copyfile(APP / filename, dest / filename)
-    manifest = json.loads((VERSION_STORE / version / 'manifest.json').read_text())
-    challenge = home / 'autohost/rbot.json'
-    config = json.loads(challenge.read_text())
-    config['challenge']['name'] = 'RBot 1v1 - ' + manifest['name']
-    challenge.write_text(json.dumps(config))
-    scripts = home / 'multiplay/skirmish'
-    scripts.mkdir(parents=True, exist_ok=True)
-    for filename in ('rbot3.js', 'rbot3.json'):
-        shutil.copyfile(VERSION_STORE / version / filename, scripts / filename)
-    configure(home / 'config')
-    return home
-
-
-def launch(port, events, key='opa', style='original-repair', version=''):
-    home = version_profile(port, version) if key=='rbot' and version else profile_dir(port,key)
-    if key=='rbot' and not version:
-        policy.trim(home)
-        learner=None if style=='vtol' else Rematch() if style=='gatehold' else motion.Learner(style)
-        choose_script(home,style,learner.table if learner else None)
-    else:learner=None
-    paired = key=='rbot' and not version and style in ('original-repair','gatehold','vtol')
-    config=key
+def launch(port, events, key='opa'):
+    home = profile_dir(port,key)
+    paired = key=='rbot'
     if paired:
-        config='sweep-seat'
-        cfg=json.loads((APP/'rbot.json').read_bytes())
-        cfg['player_0']={'position':0,'team':0}
-        (home/'autohost/sweep-seat.json').write_text(json.dumps(cfg))
-    humans = 1 if key == 'rbot' and not paired else MODES[key][4]
+        policy.trim(home)
+        client_engine = live5.engine()
+    config = key
+    humans = MODES[key][4]
     engine = APP / 'wz'
     libs = str(APP / 'lib')
     if key == 'rb':
@@ -186,6 +138,7 @@ def launch(port, events, key='opa', style='original-repair', version=''):
 
     p.paired=paired
     p.client=None
+    p.learner=None
     p.seat_ok=False
     p.loaded=False
     def companion():
@@ -195,19 +148,20 @@ def launch(port, events, key='opa', style='original-repair', version=''):
             filename=MODES['rbot'][2]
             shutil.copyfile(APP/filename,base/'maps'/filename)
             (base/'config').write_text('[General]\nplayerName=RBot\nportMapping=0\nlobbyserver=http://127.0.0.1:19999\n')
-            engine=player_engine(style)
+            engine=client_engine
             cmd=[str(engine),'--join=127.0.0.1:'+str(port),'--headless','--nosound','--portmapping=false',
                  '--datadir='+str(APP/'data'),'--configdir='+folder,'--gamelog-output=cmdinterface']
-            voice=banter.Session()
-            c=subprocess.Popen(cmd,cwd=folder,env=dict(os.environ,HOME=folder,RB_MOTION=learner.table if learner else '',
-                LD_LIBRARY_PATH='/opt/rbot-player47/lib:'+str(APP/'lib')),stdin=subprocess.DEVNULL,
+            c=subprocess.Popen(cmd,cwd=folder,env=dict(os.environ,HOME=folder,
+                LD_LIBRARY_PATH='/opt/rbot-player47/lib:'+str(APP/'lib')),stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,errors='replace')
             p.client=c
             def listen():
                 with c.stdout:
                     for line in c.stdout:
-                        voice.feed(line)
-                        if learner and line.startswith(('MOVE5 ','RBPLAN ')):learner.feed(line)
+                        if line.rstrip()=='LIVE5_BOOT' and p.learner is None:
+                            p.learner=live5.boot(c)
+                        elif p.learner and line.startswith('LIVE5/'):
+                            p.learner.feed(line)
                         if 'RBot ready request in slot 0' in line:
                             print('Sweep client requested ready in seat 0')
                         if 'RBot loaded in multiplayer slot 0' in line:
@@ -229,8 +183,6 @@ def launch(port, events, key='opa', style='original-repair', version=''):
                 thread.join(2)
     def consume():
         for line in p.stdout:
-            if learner and (not paired or (p.loaded and line.startswith('__REPORTextended__'))):
-                learner.feed(line)
             if line.startswith(('WZEVENT:', '__REPORTextended__', '__WZROOMSTATUS__', 'WZCMD: stdinReadReady')):
                 events.put((p,line.strip()))
     def read():
@@ -253,9 +205,8 @@ def launch(port, events, key='opa', style='original-repair', version=''):
 
 
 class Room:
-    def __init__(self, port, proc, key='opa', bot_version=''):
+    def __init__(self, port, proc, key='opa'):
         self.key = key
-        self.bot_version = bot_version
         self.registered = self.logged_start = False
         self.started = self.reason = None
         self.names = []
@@ -316,15 +267,8 @@ class Pool:
     def __init__(self, public_file=None):
         self.public_file = public_file
         self.events = queue.Queue()
-        self.cycle=cycle.Cycle()
         self.rooms = {}
         self.player = Player()
-        self.version_file = ROOT / 'bot-version'
-        saved = self.version_file.read_text().strip() if self.version_file.exists() else ''
-        self.bot_version = saved if bot_versions.exists(saved, VERSION_STORE) else ''
-        self.style_file=ROOT/'rbot-style'
-        self.style=self.style_file.read_text().strip() if self.style_file.exists() else 'original-repair'
-        if self.style not in ('original','original-repair','gatehold','vtol'):self.style='original-repair'
         self.stopping = False
         self.delay = ROOT / 'retry-after'
         self.retry = float(self.delay.read_text()) if self.delay.exists() else 0
@@ -336,14 +280,13 @@ class Pool:
         self.history.publish(self.public_file)
         self.revision = os.urandom(12).hex()
 
-    def control(self, action, key=None, style='original-repair', bot_version=None):
-        if style not in ('original','original-repair','gatehold','vtol'):raise ValueError('Unknown style')
+    def control(self, action, key=None):
         if action=='scan':
             self.player.scan()
             return
         if action=='host' or (action=='join' and not self.enabled):policy.busy(True)
         if action=='join':
-            if self.stopping or self.enabled or self.rooms or not self.player.start(key,style):
+            if self.stopping or self.enabled or self.rooms or not self.player.start(key):
                 raise BlockingIOError()
             self.revision=os.urandom(12).hex()
             return
@@ -358,19 +301,6 @@ class Pool:
         enabled = action == 'host'
         if not enabled:
             key = self.key
-        if enabled and key=='rbot':
-            selected = self.bot_version if bot_version is None else bot_version
-            if not bot_versions.exists(selected, VERSION_STORE):raise ValueError('Unknown bot version')
-            if self.rooms and (style!=self.style or selected!=self.bot_version):raise BlockingIOError()
-            version_tmp = self.version_file.with_suffix('.next')
-            version_tmp.write_text(selected)
-            version_tmp.replace(self.version_file)
-            self.bot_version = selected
-            tmp=self.style_file.with_suffix('.next')
-            tmp.write_text(style)
-            tmp.replace(self.style_file)
-            self.style=style
-        if self.cycle.phase:self.cycle.cancel()
         self.history.select(key, enabled)
         self.key, self.enabled = key, enabled
         for r in self.rooms.values():
@@ -385,9 +315,9 @@ class Pool:
         self.tick()
 
     def dashboard(self, page=0):
-        return dict(self.history.page(page), evaluation=self.cycle.phase, movement=motion.summary(), style=self.style, botVersion=self.bot_version, versions=bot_versions.catalog(VERSION_STORE), player=self.player.snapshot(), enabled=self.enabled, selected=self.key,
+        return dict(self.history.page(page), learning=live5.summary(), player=self.player.snapshot(), enabled=self.enabled, selected=self.key,
                     version=self.revision, retry=self.retry if time.time()<self.retry else None,
-                    rooms=[dict(port=r.port, key=r.key, botVersion=r.bot_version, phase='closing' if r.stop_at else
+                    rooms=[dict(port=r.port, key=r.key, phase='closing' if r.stop_at else
                                 'loading' if r.phase=='playing' and not r.started else r.phase,
                                 players=r.players, ready=r.ready, spectators=r.spectators,
                                 registered=bool(r.lobby)) for r in self.rooms.values()])
@@ -406,9 +336,8 @@ class Pool:
             return
         port = next(p for p in PORTS if p not in self.rooms)
         try:
-            version = self.bot_version if self.key == 'rbot' else ''
-            self.rooms[port] = Room(port, launch(port, self.events, self.key, self.style, version), self.key, version)
-        except OSError as exc:
+            self.rooms[port] = Room(port, launch(port,self.events,self.key), self.key)
+        except (OSError,ValueError) as exc:
             print('Launch failed', exc)
             self.defer(60)
 
@@ -429,10 +358,7 @@ class Pool:
             if not all(names):
                 return
             if r.key == 'rbot':
-                if getattr(r.proc,'paired',False):
-                    if not r.proc.loaded or names[0]!='RBot' or any(x.get('ai') for x in players):return
-                elif (players[0].get('ai') or {}).get('scriptName') != 'rbot3.js' or players[1].get('ai'):
-                    return
+                if not r.proc.loaded or names[0]!='RBot' or any(x.get('ai') for x in players):return
                 names[0] = 'RBot'
             winners = [x for x in players if x.get('usertype')=='winner']
             valid = (not game.get('timeout') and not game.get('cheated')
@@ -446,7 +372,10 @@ class Pool:
         r.finished = time.monotonic()
         self.history.record(r)
         self.history.result(r, names, mask)
-        if r.key=="rbot":rbarchive.capture(self.history.db,r.lobby,report)
+        if r.key=="rbot":
+            rbarchive.capture(self.history.db,r.lobby,report)
+            if mask and r.proc.learner:
+                r.proc.learner.finish(report)
 
     def handle(self, proc, line):
         r = next((r for r in self.rooms.values() if r.proc is proc), None)
@@ -477,7 +406,6 @@ class Pool:
             if r.phase != 'playing':
                 r.stop()
         elif line.startswith('WZEVENT: player join: ') and r.phase != 'playing':
-            self.cycle.reset()
             fields = line.split()
             if len(fields) >= 6 and re.fullmatch('[0-9a-fA-F]{64}', fields[5]):
                 identity = fields[5]
@@ -554,7 +482,6 @@ class Pool:
                         r.stop()
                 else:
                     r.empty = None
-            self.cycle.observe(self,r,status,now)
 
         self.history.record(r)
 
@@ -585,9 +512,8 @@ class Pool:
                 prune(ROOT / str(port))
                 prune(profile_dir(port,"rbot"))
                 self.next_prune[port] = now + 86400
-        if not self.cycle.wait(self,now):
-            policy.busy(bool(self.enabled or self.rooms or self.player.proc or self.stopping))
-            self.reconcile()
+        policy.busy(bool(self.enabled or self.rooms or self.player.proc or self.stopping))
+        self.reconcile()
         state = dict(rooms={r.port: dict(phase='closing' if r.stop_at else r.phase,
                                          lobby=r.lobby, players=r.players, pid=r.proc.pid)
                             for r in self.rooms.values()},
@@ -628,7 +554,8 @@ if __name__ == '__main__':
         mode_lock=Path('/opt/rbot-player47/mode.lock').open('rb')
         fcntl.flock(mode_lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         policy.busy(True)
-        (policy.ROOT/'ticket.json').unlink(missing_ok=True)
+        live5.engine()
+        live5.read()
         prepare()
         from panel_server import serve
         pool = Pool(Path("/run/opa-3v3/results.json"))

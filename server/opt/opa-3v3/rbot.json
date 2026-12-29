@@ -17,7 +17,7 @@
     "alliances": 0,
     "powerLevel": 2,
     "bases": 3,
-    "name": "RBot 1v1",
+    "name": "RO 1v1",
     "techLevel": 1,
     "spectatorHost": true,
     "openSpectatorSlots": 9,
@@ -26,10 +26,7 @@
   },
   "player_0": {
     "position": 0,
-    "team": 0,
-    "ai": "multiplay/skirmish/rbot3.js",
-    "difficulty": "Medium",
-    "name": "RBot"
+    "team": 0
   },
   "player_1": {
     "position": 1,

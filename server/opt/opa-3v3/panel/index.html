@@ -7,16 +7,12 @@
 <header><div><svg width="35" height="32" viewBox="0 0 35 32" fill="currentColor" aria-hidden="true"><path d="M0 4h7l6 14 2-5-4-9h7l6 14 5-14h6L24 30l-6-12-5 12Z"/></svg> WARZONE 2100 <small> / &nbsp; WZ2100.UK</small><strong id="link">Connecting</strong></div></header>
 <main>
 <h1>Lobby control</h1>
-<section class="doctrine" aria-label="RBot play style">
-<div><label for="style">RBot style</label><h2 id="styleName">RBot Learning</h2><p id="styleHelp"></p><p id="learning"></p></div>
-<select id="style"><option value="original-repair" selected>RBot Learning</option><option value="original">Original</option><option value="gatehold">flamer+cannon winning bot</option><option value="vtol">vtol</option></select>
-</section>
 <section class="controls">
 <div class="map"><canvas id="terrain" width="720" height="340" aria-label="Selected map starting positions"></canvas></div>
 <div class="setup"><label for="map">Map to host</label>
-<select id="map"><option value="opa">Opa 3v3</option><option value="rb">RB Useful FFA</option><option value="rbot">RBot 1v1</option></select>
-<div id="versionField" hidden><label for="botVersion">Bot version</label><select id="botVersion"><option value="">Original RBot</option></select></div>
+<select id="map"><option value="opa">Opa 3v3</option><option value="rb">RB Useful FFA</option><option value="rbot">RO 1v1</option></select>
 <p id="detail"></p>
+<p id="learning" hidden></p>
 <div class="actions">
 <button id="host" disabled>▶ &nbsp; Host</button>
 <button id="stop" disabled>■ &nbsp; Stop hosting</button>
@@ -29,7 +25,7 @@
 <div class="pilotbar"><div><b id="target">Join as RBot</b><p id="pilotNote" role="status"></p></div>
 <div class="actions"><button disabled id="scan">Refresh games</button><button disabled id="leave">Stop RBot</button></div></div>
 <div id="pcRows"></div>
-<div class="pilotbar"><p>RBot readies up and plays on the VPS. Choose a 1v1 room that allows bots. Best on RO_1v1Full_FIX.</p><small id="listTime"></small></div>
+<div class="pilotbar"><p>RBot readies up and plays on the VPS. Choose a 1v1 room that allows bots. Learning uses full-base T1 games on RO_1v1Full_FIX.</p><small id="listTime"></small></div>
 </section>
 <div class="line"><h2>Game history</h2><div class="counts"><b id="hosted">–</b> Hosted &nbsp; <b id="played">–</b> Played</div></div>
 <p><a href="/bot">RBot multiplayer results ↗</a></p>

@@ -1,39 +1,10 @@
-import banter, hashlib
-import motion
-from rematch import Rematch
+import live5
 import policy
 import json, os, re, shutil, subprocess, tempfile, threading, time
 from pathlib import Path
 
 APP = Path('/opt/rbot-player47')
 GAME = Path('/opt/opa-3v3')
-GATE = GAME/'rematch-6efedf82'
-def gate_source():
-    source=(GATE/'controller.js').read_bytes()
-    if hashlib.sha256(source).hexdigest()!='696ef831e5ff302f18d04b904eb8f8a70b239ba3dcad04578d4c7bfd5f65d686':
-        raise ValueError('GateHold controller mismatch')
-    return source
-
-VTOL=GAME/'vtol-4211f428'
-def vtol_source():
-    code=(VTOL/'controller.js').read_bytes()
-    if hashlib.sha256(code).hexdigest()!='b9e4e0f95180b14c1544b8cb8e8f7ea932ec8be946c5e6c06c04de71e2bb0635':
-        raise ValueError('VTOL controller mismatch')
-    return code
-
-def player_engine(style):
-    if style=='vtol':
-        binary=VTOL/'engine'
-        if hashlib.sha256(binary.read_bytes()).hexdigest()!='4211f4284f8217fea621546cf69fe61d8a8ef307daa7d31e3898d71245a8dd4d':
-            raise ValueError('VTOL client mismatch')
-        return binary
-    if style!='gatehold':
-        return motion.APP/motion.FILES[style][1]
-    binary=GATE/'engine'
-    if hashlib.sha256(binary.read_bytes()).hexdigest()!='6efedf8275d7d5038079fd3dccf116e28f654a334e8ad0721d0b7df10df39b5e':
-        raise ValueError('GateHold client mismatch')
-    return binary
-
 ID = re.compile('[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}')
 URL = 'https://wzlobby.wz2100.net/lobby/api/v1/games'
 
@@ -121,8 +92,7 @@ class Player:
                 with self.lock:self.scanning=False
         threading.Thread(target=worker,daemon=True).start()
 
-    def start(self,game_id,style='original-repair'):
-        if style not in ('original','original-repair','gatehold','vtol'):return False
+    def start(self,game_id):
         with self.lock:
             if self.proc or self.scanning or time.time()-self.checked>60:return False
             row=next((r for r in self.rows if r['id']==game_id and not r['reason']),None)
@@ -136,13 +106,12 @@ class Player:
             (home/'maps').mkdir()
             shutil.copyfile(GAME/'2c-RO_1v1Full_FIX.wz',home/'maps/2c-RO_1v1Full_FIX.wz')
             (home/'config').write_text('[General]\nplayerName=RBot\nportMapping=0\nlobbyserver=https://wzlobby.wz2100.net/lobby\n')
-            learner=None if style=='vtol' else Rematch(True) if style=='gatehold' else motion.Learner(style,True)
-            binary=player_engine(style)
+            binary=live5.engine()
             cmd=[str(binary),'--headless','--nosound','--portmapping=false',
                  '--datadir='+str(GAME/'data'),'--configdir='+str(home),'--lobbyjoin='+game_id]
             cmd.append("--gamelog-output=cmdinterface")
-            self.proc=subprocess.Popen(cmd,cwd=home,env=dict(os.environ,HOME=str(home),RB_MOTION=learner.table if learner else '',
-                LD_LIBRARY_PATH=str(APP/'lib')+':'+str(GAME/'lib')),stdin=subprocess.DEVNULL,
+            self.proc=subprocess.Popen(cmd,cwd=home,env=dict(os.environ,HOME=str(home),
+                LD_LIBRARY_PATH=str(APP/'lib')+':'+str(GAME/'lib')),stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
         except Exception:
             self.home.cleanup()
@@ -151,20 +120,22 @@ class Player:
         except OSError:pass
         self.game_id=game_id
         self.phase='Joining'
-        self.target=('vtol' if style=='vtol' else 'flamer+cannon winning bot' if style=='gatehold' else 'RBot Learning' if style=='original-repair' else 'Original')+' · '+row['name']+' · '+row['map']
+        self.target=row['name']+' · '+row['map']
         self.note='Connecting to the host…'
         self.since=time.monotonic()
         self.last=self.since
         self.ending=''
-        threading.Thread(target=self.read,args=(self.proc,learner),daemon=True).start()
+        threading.Thread(target=self.read,args=(self.proc,),daemon=True).start()
         return True
 
-    def read(self,p,learner=None):
-        voice=banter.Session() if learner and learner.style=="original-repair" else None
+    def read(self,p):
+        learner=None
         for raw in p.stdout:
             line=raw.decode('utf8','replace')
-            if voice:voice.feed(line)
-            if learner:learner.feed(line)
+            if line.rstrip()=='LIVE5_BOOT' and learner is None:
+                learner=live5.boot(p,joined=True)
+            elif learner:
+                learner.feed(line)
             with self.lock:
                 if p is not self.proc or self.ending:continue
                 if self.phase=='Joining' and 'Failed to join with error:' in line:

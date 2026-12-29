@@ -205,7 +205,7 @@
     false
   ],
   "opt/opa-3v3/auto/host.py": [
-    "35ad3d2c9019e63c0cecc25c0fc5078b19e52cd6547ea51cfbf55f25a6803412",
+    "0139eab54b9e3b83d18a17259547db031534cc14b97aa7e520e73110f80ec9f8",
     420,
     false
   ],
@@ -216,6 +216,16 @@
   ],
   "opt/opa-3v3/auto/jab.js": [
     "acfc96694b81a040b6386d80991280186352be61cd7f717c147d0f2667f394f0",
+    420,
+    false
+  ],
+  "opt/opa-3v3/auto/live-seed.json": [
+    "6d66015a330453afdb8ea9a969dead87c4eca8f7681fc2cb5aaacd8c5e0fad5e",
+    420,
+    false
+  ],
+  "opt/opa-3v3/auto/live5.py": [
+    "1da912547bc8bef277978407f2a262a87b07deee5cb4e9929225aa667a034879",
     420,
     false
   ],
@@ -310,7 +320,7 @@
     false
   ],
   "opt/opa-3v3/auto/vps_player.py": [
-    "562d7e8bcce37ac448dbf3c2a5dde27b552bdaebc00fa0d24d59fc9851c624bc",
+    "7750150ecf96280833fa667a0dc9258dad9d9d208a5b6739611e090580c1d7de",
     420,
     false
   ],
@@ -719,6 +729,11 @@
     420,
     true
   ],
+  "opt/opa-3v3/live5/engine": [
+    "e73b5cf98b731d3f53e1f6d7352feebb5ce56e45be86fd61d0ada28421bede78",
+    493,
+    true
+  ],
   "opt/opa-3v3/maintenance.py": [
     "2ba4e3e130a647821d51817946ad872dbb79c0f4f75bafadec3025f26a821e88",
     420,
@@ -760,12 +775,12 @@
     true
   ],
   "opt/opa-3v3/panel/app.js": [
-    "eb251f77dd04bbeb5fe5c46568b818ce1d0c1d0aafe391e714afddf6f4256e52",
+    "a0c383ae1daee396e6f63f4103abf6a04653f11daf8a299c827ddd340b082776",
     420,
     false
   ],
   "opt/opa-3v3/panel/index.html": [
-    "3e91de9a544556a5f276d5561e9fd019688c10f1c5b2252433c9fbedbeda7aed",
+    "6dd0f3c021eba27b3c3f639e1c3a71ac16f81da937da54401507c53daee478f9",
     420,
     false
   ],
@@ -775,12 +790,12 @@
     false
   ],
   "opt/opa-3v3/panel/style.css": [
-    "5e0342d7144e7f4d6c8bb6152c696820a15a121d03173dbadfaa4cd846ca526b",
+    "86182b867c988dc703d998661a17585ea1bff0b946e79fe0ab6d2228bc0568d0",
     420,
     false
   ],
   "opt/opa-3v3/panel_server.py": [
-    "0f343bfa195c4bc0e17b92f1d78b89fff2bc49dde444a1658110c24a1a0246b9",
+    "ec6ee4d4948a9c8d35899b86b12417e306793b88f485f3e7295cf360654ec52c",
     420,
     false
   ],
@@ -915,7 +930,7 @@
     false
   ],
   "opt/opa-3v3/rbot.json": [
-    "e843e0a85d79781081238ce41a8a19e7cecdc34c327129dd1c6a9d722fb10830",
+    "b1e02adaae397e42b8294a33205bfd9c8ae5c244dd2af12698f1294946d118a0",
     420,
     false
   ],
