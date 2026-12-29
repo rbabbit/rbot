@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>T6 · Warzone 2100 match room</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101417;color:#f0f2ee;font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1080px;margin:auto;padding:36px 22px}header,.flex{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}small,.hint,th{color:#a6b4bc;font-weight:450}h1{font-weight:650;font-size:clamp(25px,4vw,42px);letter-spacing:-.04em;line-height:1.1;margin:12px 0}h2{font-size:18px;font-weight:550;margin:26px 0 12px}#stream,a,.win{color:#84dfb3}a{text-underline-offset:4px}.loss{color:#ff9d86}#phase{color:#ffc16d;font-size:14px;font-weight:650}progress{display:block;width:100%;height:8px;appearance:none;background:#323e45;border:none;border-radius:3px;margin:13px auto 24px;overflow:hidden}progress::-webkit-progress-bar{background:#323e45}progress::-webkit-progress-value{background:#ffc16d}progress::-moz-progress-bar{background:#ffc16d}#scores,#active{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}#active{grid-template-columns:repeat(4,1fr)}article{background:#1b2328;border:1px solid #334149;border-radius:8px;padding:16px}article strong{font-size:28px;display:block;margin:7px 0;font-weight:550}#active article{padding:11px 14px}#active strong{font-size:18px;margin:0}table{width:100%;text-align:right;border-collapse:collapse;white-space:nowrap}td,th{padding:11px;border-bottom:1px solid #323e45;font-size:14px}th{font-size:13px}td:first-child,th:first-child{text-align:left}.scroll{overflow:auto}footer{margin-top:24px;font-size:13px;color:#a6b4bc} @media(max-width:700px){#scores{grid-template-columns:1fr}#active{grid-template-columns:repeat(2,1fr)}article strong{font-size:22px}article{padding:12px}main{padding:20px 14px}}
+</style><main>
+<header><small>WARZONE 2100 &nbsp; / &nbsp; T6 &nbsp; / &nbsp; 20 MATCHES</small><small id="stream">Connecting</small></header>
+<h1>T6 vs 120-unit cannon and flamer pushes</h1>
+<div class="hint">RO_1v1Full_FIX &nbsp; · &nbsp; Replay-based opponent &nbsp; · &nbsp; 90 game minutes &nbsp; · &nbsp; Up to 8 parallel games</div>
+<h2 class="flex"><span id="phase">Preparing</span><span id="count"></span></h2><progress max="20" value="0"></progress>
+<div id="scores"></div><p class="hint" id="update"></p>
+<h2 id="workers">In play</h2><div id="active"></div>
+<h2>Verified matches</h2>
+<div class="scroll"><table><thead><tr><th>Match</th><th>Phase</th><th>Result</th><th>Time</th><th>Kills / lost</th><th>First push</th><th>Army size</th><th>Tanks / flamers</th><th>Scouts moved</th><th>Replay</th></tr></thead><tbody id="log"></tbody></table></div>
+<footer>Based on your 29 December replay. The opponent follows your production and research schedule, then attacks with at least 120 assembled tanks and flamer cyborgs. The table shows the first push, excluding trucks and factory queues. A scout counts once it moves at least two tiles. First sighting includes all friendly vision. The four evaluation games use frozen weights against the same opponent.</footer>
+</main><script>
+const $=id=>document.getElementById(id),clock=t=>t==null?'—':Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const labels={train:'T6 training',eval:'Frozen T6'};
+const snapshot=/*STATE*/null;
+function draw(s){
+ $('phase').textContent=s.phase;
+ $('count').textContent=s.count+' / 20 verified';
+ document.querySelector('progress').value=s.count;
+ $('scores').innerHTML=Object.keys(labels).map(k=>{
+ const [w,l,d]=s.scores[k],n=w+l+d;
+ return '<article><div class="flex">'+labels[k]+'<small>'+n+' / '+(k==='train'?16:4)+'</small></div><strong><span class="win">'+w+' W</span> &nbsp; '+l+' L &nbsp; '+d+' D</strong><small>'+(n?(w*100/n).toFixed(1)+'% wins':'Awaiting games')+'</small></article>'}).join('');
+ $('update').textContent=s.trained+' training games applied · '+s.updates.length+' weight updates · '+s.scouts+' confirmed scout movements'+(s.error?' · '+s.error:'');
+ $('workers').textContent=s.active.length+' in play';
+ $('active').innerHTML=s.active.map(a=>'<article><div class="flex"><small>#'+a.slot+' · '+labels[a.group]+'</small><strong>'+ (a.t?clock(a.t):a.state)+'</strong></div></article>').join('');
+ $('log').innerHTML=s.latest.map(r=>'<tr><td>'+r.slot+'</td><td>'+labels[r.group]+'</td><td class="'+(r.outcome===1?'win':r.outcome===-1?'loss':'')+'">'+['Loss','Draw','Win'][r.outcome+1]+'</td><td>'+clock(r.t)+'</td><td>'+r.k+' / '+r.l+'</td><td>'+clock(r.push.time)+'</td><td>'+(r.push.size||'—')+'</td><td>'+(r.push.size?r.push.tanks+' / '+r.push.borgs:'—')+'</td><td>'+r.moved+'</td><td><a href="replays/'+r.n+'.wzrp" download>Replay</a></td></tr>').join('');
+}
+if(snapshot){draw(snapshot);$('stream').textContent='Saved snapshot'}else{
+ const stream=new EventSource('/events');
+ stream.onmessage=e=>{const s=JSON.parse(e.data);draw(s);$('stream').textContent=s.end?'Session ended':'● Live';if(s.end)stream.close()};
+ stream.onerror=()=>$('stream').textContent='Reconnecting';
+}
+</script></html>

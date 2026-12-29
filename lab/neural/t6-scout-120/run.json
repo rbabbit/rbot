@@ -1,0 +1,86 @@
+{
+  "started": 1798508542.639226,
+  "total": 20,
+  "train": 16,
+  "eval": 4,
+  "parallel": 8,
+  "minutes": 90,
+  "config": {
+    "southCheck": {
+      "factories": 5,
+      "pushes": 2,
+      "minimum": 120,
+      "route": [
+        359402,
+        2,
+        25,
+        56
+      ]
+    },
+    "parent": "cb3fe5bf79b10e29a991b3d1a44fa179fe80874b581cf4cf0f827cec50b74a78",
+    "stats": "7d6f26ea3d7a3d30a6fe3e55bab14679286eb04fdecb426e68aa89a792f381b7",
+    "map": "549144b487905dd39435ff44a76413e0ab62f5f04235c90379b2fb9eec390c40",
+    "fixture": "102beda3848c234f43412e507ca13a583cb2c4ab95e3060a586917f7735aa9b0",
+    "replay": "b202730e406a7757dc80a7768819ec413af48bababa65285fc85d2a3437d4c87",
+    "manufacture": [
+      100,
+      94
+    ],
+    "orders": 357,
+    "technology": 18,
+    "branchChecks": {
+      "ready": true,
+      "isolatedFactoryChoices": [
+        "Cannon1Mk1",
+        "Cannon2A-TMk1",
+        "Cannon375mmMk1",
+        "Cannon4AUTOMk1",
+        "Cannon5VulcanMk1",
+        "Cannon6TwinAslt",
+        "Laser4-PlasmaCannon",
+        "RailGun1Mk1",
+        "RailGun2Mk1",
+        "RailGun3Mk1",
+        "Cyb-Hvywpn-Acannon",
+        "Cyb-Hvywpn-HPV",
+        "Cyb-Hvywpn-Mcannon",
+        "Cyb-Hvywpn-RailGunner",
+        "Cyb-Wpn-Rail1",
+        "CyborgCannon",
+        "CyborgChaingun"
+      ],
+      "missingOptionMutations": 5,
+      "priorities": true,
+      "blockedSite": true,
+      "replacementTruck": true,
+      "lastFactory": true
+    },
+    "simulatedDecisions": 111,
+    "memory": [
+      "ground",
+      "cyborg share",
+      "flamer share",
+      "cannon share",
+      "rocket share",
+      "air",
+      "factories",
+      "defences",
+      "freshness",
+      "sample"
+    ]
+  },
+  "opponent": "Cannon and flamer replay proxy. Rally 120 live combat units before each offensive.",
+  "minimumAssault": 120,
+  "previousBaseline": {
+    "through": 0,
+    "bot": "cf731815383f227cb503e08c8a6812ca9705b411257415d1a4e7ff57c89dc4fc",
+    "state": "da62a4b9f578c4c504fbfa2b74a3f20612730f030597406b3b42cbb70ad0d4ab",
+    "parent": "cb3fe5bf79b10e29a991b3d1a44fa179fe80874b581cf4cf0f827cec50b74a78"
+  },
+  "opponent_js": "02abca572096cad3c7dd5b6faf5d3f66193853d95efed8e64c581339b353cd99",
+  "opponent_archive": "55bef0a119392ddfe7d7b0480f644c3281465cfbb210b397ea150a732063503b",
+  "mapName": "RO_1v1Full_FIX",
+  "engine": "4.7.0",
+  "north": "T6",
+  "comparison": "Frozen evaluation on new seeds from the same scenario. No T5 control arm."
+}

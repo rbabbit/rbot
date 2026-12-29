@@ -1,9 +1,10 @@
 # Restoring the neural bot lab
 
-The December 29 snapshot is a local experiment against the original BFC Trainer Rox. No T5 code was deployed to the website or VPS. Prefer the verified benchmark over older handover notes for current scores.
+The current RO 1v1 player uses [T6 checkpoint 016](t6-scout-120/README.md). T5 was its live predecessor. The historical BFC comparison below is a different experiment.
 
 | What to recover | Location |
 | --- | --- |
+| T6 package and optimizer state | [Checkpoint 016](t6-scout-120/checkpoints/016/) |
 | Tested T5 weights and optimizer state | [Checkpoint 60](t5-comparison/checkpoints/060/state.json) |
 | T5 package with default sampler seed | [T5.wz](t5-comparison/checkpoints/060/T5.wz) |
 | Original T4, its revision and archives | [Preserved T4](t4-preserved/) |

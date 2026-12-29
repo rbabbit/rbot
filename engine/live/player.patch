@@ -107,7 +107,7 @@ index bf8e186..cbddbcd 100644
  
  	// if we don't have the focus, then autoclick in the chatbox.
 diff --git a/src/quickjs_backend.cpp b/src/quickjs_backend.cpp
-index 3681404..2b017ac 100644
+index 3681404..af46da3 100644
 --- a/src/quickjs_backend.cpp
 +++ b/src/quickjs_backend.cpp
 @@ -71,6 +71,9 @@
@@ -156,7 +156,7 @@ index 3681404..2b017ac 100644
 +        if (data.find_first_not_of("0123456789eE.,+-[]") != std::string::npos) return false;
 +        const auto bank = nlohmann::json::parse(data, nullptr, false);
 +        const auto marker = selected.find("__NUMERIC_BANK__");
-+        if (!bank.is_array() || bank.size() != 24 || marker == std::string::npos) return false;
++        if (!bank.is_array() || bank.size() != 28 || marker == std::string::npos) return false;
 +        selected.replace(marker, strlen("__NUMERIC_BANK__"), bank.dump());
 +        compiledScriptObj = JS_Eval_BypassLimitedContext(ctx, selected.c_str(), selected.size(),
 +		    m_path.c_str(), JS_EVAL_TYPE_GLOBAL | JS_EVAL_FLAG_COMPILE_ONLY);

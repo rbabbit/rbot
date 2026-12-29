@@ -30,7 +30,7 @@ finished=False
 try:
     while time.monotonic()-start<400:
         room.tick(time.monotonic())
-        if time.monotonic()-start>55 and not p.loaded: raise RuntimeError("no T5")
+        if time.monotonic()-start>55 and not p.loaded: raise RuntimeError("no T6")
         try:
             _,line=events.get(timeout=2)
         except queue.Empty:

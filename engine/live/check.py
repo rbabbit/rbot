@@ -17,7 +17,7 @@ def report(t=100,won=True):
 def trial(joined=False,used=True):
     a=l.Session(joined)
     a.feed(a.prefix+'START@[0,37,150,16]')
-    x=[.125]*32
+    x=[.125]*len(l.E['w'][0])
     h=l.encode(l.E,x)
     v=[l.dot(r,h) for r in a.w['trucks']]
     p=[math.exp(y-max(v)) for y in v]
@@ -31,6 +31,14 @@ def trial(joined=False,used=True):
 
 with tempfile.TemporaryDirectory() as path,patch.object(l,'ROOT',Path(path)):
     assert l.summary()==dict(ready=True,updates=0,games=0,wins=0)
+    for joined in (False, True):
+        for elapsed in (0,599999,-1,None,'600000'):
+            short=report()
+            short['gameTime']=elapsed
+            assert not trial(joined)[0].finish(short)
+            assert not any(Path(path).iterdir())
+    assert l.KEYS[-2:]==['scout','support'] and len(l.E['w'][0])==42 and len(l.T['w'][0])==34
+    assert len(json.loads(l.Session().payload))==28
     a,act=trial()
     for flag in ('timeout','cheated','mods','mapHash','multiTechLevel','baseType'):
         bad=report()
@@ -59,7 +67,7 @@ with tempfile.TemporaryDirectory() as path,patch.object(l,'ROOT',Path(path)):
         trial()[0].finish(report(1000+t))
     assert l.summary()['updates']==134 and len(l.read()['seen'])==128
     files=list(Path(path).iterdir())
-    assert {f.name for f in files}=={'live5.json','live5.prev'} and all(f.stat().st_size<=l.LIMIT for f in files)
+    assert {f.name for f in files}=={'live6.json','live6.prev'} and all(f.stat().st_size<=l.LIMIT for f in files)
     print('Win, loss, reject, duplicate, concurrent, rolling checkpoint checks',l.summary(),sum(f.stat().st_size for f in files))
     orig=l.read()
     with patch.object(l.shutil,'disk_usage',return_value=type('Full',(),{'free':0})):

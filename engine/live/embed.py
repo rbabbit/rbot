@@ -1,9 +1,9 @@
-"""Render only the verified 060 controller, with two sample seeds and numeric policy outputs."""
+"""Render only the verified T6 checkpoint 016 controller, with two sample seeds and numeric policy outputs."""
 from pathlib import Path
 import hashlib,json,re,sys,zipfile
 ROOT=Path(__file__).resolve().parents[2]
-ARCHIVE=ROOT/'lab/neural/t5-comparison/checkpoints/060/T5.wz'
-DIGEST='cb3fe5bf79b10e29a991b3d1a44fa179fe80874b581cf4cf0f827cec50b74a78'
+ARCHIVE=ROOT/'lab/neural/t6-scout-120/checkpoints/016/T6.wz'
+DIGEST='23acff326b0a58139d669c604ec4874e630811cda432afb7396a9710731aa604'
 if hashlib.sha256(ARCHIVE.read_bytes()).hexdigest()!=DIGEST:
     raise ValueError('Expected the frozen checkpoint')
 s=zipfile.ZipFile(ARCHIVE).read('multiplay/skirmish/t4.js').decode()
@@ -11,6 +11,8 @@ def brain(name):
     return json.loads(re.search('const '+name+r'=(.+);',s)[1])
 t,e=brain('timingBrain'),brain('t5Brain')
 keys=list(e['out'])
+if len(keys)!=11 or keys[-2:]!=['scout','support'] or len(t['head'])!=16:
+    raise ValueError('T6 live player requires eleven policy heads and 16 timing features')
 model={'timing':t,'extra':e,'keys':keys,'source':DIGEST}
 app=ROOT/'server/opt/opa-3v3'
 seedfile=app/'auto/live-seed.json'

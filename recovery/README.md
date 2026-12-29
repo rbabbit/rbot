@@ -8,10 +8,11 @@ From the repository root, use Python 3.12 or newer without optimisation. Allow a
 
     python3 verify.py
     python3 recovery/results.py
+    python3 -B engine/live/check_t6.py
     python3 -B recovery/smoke.py
     python3 recovery/restore.py /tmp/rbot-stage
 
-For an isolated smoke test, build with docker build -t rbot-check recovery and run docker run --rm --network none -v "$PWD:/repo:ro" rbot-check. The smoke test uses a disposable path, creates the map profiles, exercises synthetic host and join events with the live T5 engine, checks the saved champion separately and starts binaries with --version. It never opens a lobby.
+For an isolated smoke test, build with docker build -t rbot-check recovery and run docker run --rm --network none -v "$PWD:/repo:ro" rbot-check. The smoke test uses a disposable path, creates the map profiles, exercises synthetic host and join events with the live T6 engine, checks the saved champion separately and starts binaries with --version. It never opens a lobby.
 
 ## Website and archive settings
 
@@ -74,7 +75,7 @@ Confirm /lobby requires authentication, both rooms are off, /bot and /bot/result
 
 ## Private data and Hetzner
 
-This snapshot restores the application and the frozen T5 starting policy. Leave rbot-eval.timer and rbot-eval.path disabled. See the [live learner guide](../engine/live/README.md) to resume a private checkpoint. The old movement state is historical. It excludes private keys, passwords, live profiles, chats, match databases, logs, replays and private player records. The public site is included. Unrelated VPS services, download APKs, data chunks and site verification files are outside this snapshot.
+This snapshot restores the application and the T6 checkpoint 016 starting policy. Leave rbot-eval.timer and rbot-eval.path disabled. See the [live learner guide](../engine/live/README.md) to resume a private checkpoint. The old movement state is historical. It excludes private keys, passwords, live profiles, chats, match databases, logs, replays and private player records. The public site is included. Unrelated VPS services, download APKs, data chunks and site verification files are outside this snapshot.
 
 For continuity, maintain a separate encrypted, consistent backup of /var/lib/opa-3v3/lobby.sqlite3 (use SQLite backup), /var/lib/rbarchive/verified.json, public/*.json.gz, any eligible unsynced .zip and .r4 files, and newer learning state. Restore these together under the corresponding paths after mounting and before starting services. Preserve ownership, file permissions and match IDs. The publisher rebuilds public indexes and listed markers. The Storage Box alone cannot recover the database, timestamps and result associations. If history is lost, start with a separate empty archive namespace to avoid reusing match IDs against an old ledger.
 
@@ -92,7 +93,7 @@ Keep the packaged executables as the fallback. In a separate build directory wit
     python3 "$REPO/engine/live/embed.py" src/src/rbot-controller.inc
     bash "$REPO/engine/configure.sh"
 
-The live player embeds checkpoint 060 with a numeric bridge. Verify any rebuilt executable independently, then update ENGINE_HASH in auto/live5.py and the recovery manifest when packaging it. The V6 capture sources and camera builder are in lab/current/RBot-Replay4D/backlog91/v6. The packaged capture6 is the recovery binary. Historical player and evaluation patches are documented in BASELINE.md. Revalidate any rebuilt binaries independently before deployment.
+The live player embeds T6 checkpoint 016 with a numeric bridge. Verify any rebuilt executable independently, then update ENGINE_HASH in auto/live5.py and the recovery manifest when packaging it. The V6 capture sources and camera builder are in lab/current/RBot-Replay4D/backlog91/v6. The packaged capture6 is the recovery binary. Historical player and evaluation patches are documented in BASELINE.md. Revalidate any rebuilt binaries independently before deployment.
 
 ## Additional clients
 

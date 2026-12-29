@@ -7,9 +7,10 @@ from pathlib import Path
 
 
 class History:
-    def __init__(self, root):
+    def __init__(self, root, rbot_eligible=None):
         self.db = sqlite3.connect(root / 'lobby.sqlite3', isolation_level=None)
         self.db.row_factory = sqlite3.Row
+        self.db.create_function('rbot_eligible',1,rbot_eligible or (lambda _id: True))
         self.db.executescript("""
             CREATE TABLE IF NOT EXISTS settings(
                 id INTEGER PRIMARY KEY CHECK(id=1), map TEXT, enabled INTEGER);
@@ -65,8 +66,12 @@ class History:
                             (int(time.time()), result, room.lobby))
 
     def page(self, page):
-        total, played = self.db.execute('SELECT COUNT(*),COUNT(played) FROM games').fetchone()
-        rows = self.db.execute('''SELECT games.id,map,port,hosted,played,closed,result,names,winners,
+        # Keep the private record of opened rooms, independent of rated battles.
+        total, played = self.db.execute('''SELECT COUNT(*), COUNT(CASE WHEN
+            map!='rbot' OR closed IS NULL OR (result='Finished' AND rbot_eligible(id))
+            THEN played END) FROM games''').fetchone()
+        rows = self.db.execute('''SELECT games.id,map,port,hosted,played,closed,result,names,
+                                  CASE WHEN map='rbot' AND NOT rbot_eligible(games.id) THEN 0 ELSE winners END AS winners,
                                   bot_versions.version AS botVersion
                                   FROM games LEFT JOIN rosters ON games.id=rosters.game
                                   LEFT JOIN bot_versions ON games.id=bot_versions.game
@@ -74,13 +79,13 @@ class History:
                                (page*10,))
         wins, losses = self.db.execute('''SELECT COUNT(CASE WHEN winners=1 THEN 1 END),
                   COUNT(CASE WHEN winners=2 THEN 1 END) FROM rosters JOIN games ON games.id=game
-                  WHERE map='rbot' AND played IS NOT NULL''').fetchone()
+                  WHERE map='rbot' AND played IS NOT NULL AND result='Finished' AND rbot_eligible(games.id)''').fetchone()
         return dict(hosted=total, played=played, rbot=dict(wins=wins, losses=losses), history=[dict(row, names=json.loads(row['names'] or '[]')) for row in rows])
 
     def public_results(self):
         rows = self.db.execute("""SELECT played,names,winners,result
             FROM games JOIN rosters ON games.id=game
-            WHERE map='rbot' AND played IS NOT NULL AND closed IS NOT NULL
+            WHERE map='rbot' AND played IS NOT NULL AND closed IS NOT NULL AND rbot_eligible(games.id)
             ORDER BY played DESC,id DESC""")
         from auto.public_matches import listed
         matches = []

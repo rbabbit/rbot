@@ -6,7 +6,8 @@ PUBLIC=ROOT/'public'
 LAB=Path('/var/lib/rblab')
 HOME=Path('/var/lib/opa-3v3')
 M=1024**2
-from replay_limits import VIEW_LIMIT
+from functools import lru_cache
+from replay_limits import VIEW_LIMIT, MIN_SECONDS, qualifies, qualifies_ms, short_ms
 FIELDS='kills droidsBuilt droidsLost structureKills structuresBuilt structuresLost recentPowerWon recentPowerLost researchComplete recentResearchPerformance recentResearchPotential'.split()
 def atomic(path,data):
  tmp=path.with_suffix(path.suffix+'.writing')
@@ -17,8 +18,8 @@ def atomic(path,data):
 def encode(x):
  return json.dumps(x,separators=(',',':'),ensure_ascii=False).encode()
 def save(i,report,source):
+ if not qualifies_ms(report.get('gameTime')):return
  if not ROOT.is_mount():raise OSError('Missing archive mount')
- if 0<=int(report['gameTime'])<600000:return
  target=PUBLIC/f'{i}.json.gz'
  if target.exists():return
  ps=sorted(report['playerData'],key=lambda p:p['index'])
@@ -64,7 +65,7 @@ def inspect(raw):
  opts=json.loads(raw[8:8+h])['gameOptions']
  if opts['game']['map']!='RO_1v1Full_FIX':raise ValueError('wrong map')
  return opts['netplay.players'][1]['name'],json.loads(raw[-4-n:-4])['gameTimeElapsed']
-def archive(path,row,now,recover):
+def archive(path,row,now,recover,discard_only=False):
  i,port,start,closed,names,mask=row
  dest=PUBLIC/f'{i}.zip'
  if path.stat().st_size>32*M:raise ValueError('oversized')
@@ -73,13 +74,14 @@ def archive(path,row,now,recover):
  if opponent!=json.loads(names)[1]:raise ValueError('opponent mismatch')
  stats=PUBLIC/f'{i}.json.gz'
  if type(elapsed) is not int or elapsed<0:raise ValueError('invalid replay clock')
- if elapsed<MIN_SECONDS*1000:
-  if path.parents[3].name=="versions":return # leave short recordings to the profile rotation
+ if short_ms(elapsed):
+  # Profile rotation alone leaves short replays on disk indefinitely.
   if stats.exists() and not short_replay(dest):raise ValueError('duration conflict')
-  if not closed or path.is_symlink() or path.read_bytes()!=raw:return
+  if not closed or path.is_symlink() or not path.is_file() or path.read_bytes()!=raw:return
   path.unlink()
   stats.unlink(missing_ok=True)
   return
+ if discard_only:return
  if stats.is_file() and not stats.is_symlink():
   with gzip.open(stats,'rb') as f:seconds=json.loads(f.read(4194304))['duration']
   if type(seconds) is not int or abs(seconds-elapsed/1000)>5:raise ValueError('replay duration mismatch')
@@ -104,9 +106,20 @@ def archive(path,row,now,recover):
  if stats.exists():
   with zipfile.ZipFile(dest) as z:
    if z.read(path.name)==raw:path.unlink()
-MIN_SECONDS=600
-def qualifies(seconds):
- return type(seconds) is int and seconds>=MIN_SECONDS
+
+@lru_cache(maxsize=2048)
+def _rated(path,stamp,size):
+ with gzip.open(path,'rb') as f:
+  return qualifies(json.loads(f.read(4194304))['duration'])
+
+def rated(i):
+ # Private results and totals use the same clock as the public list. Never use
+ # time spent in the room, which includes loading, pauses and disconnections.
+ path=PUBLIC/f'{i}.json.gz'
+ try:
+  info=path.stat()
+  return _rated(path,info.st_mtime_ns,info.st_size)
+ except (OSError,zlib.error,ValueError,TypeError,KeyError,EOFError):return False
 
 def short_replay(z):
  # Prefer the game clock used for the public match list.
@@ -119,7 +132,7 @@ def short_replay(z):
   with zipfile.ZipFile(z) as f:
    files=f.infolist()
    if len(files)!=1 or files[0].file_size>32*M:return False
-   return inspect(f.read(files[0]))[1]<MIN_SECONDS*1000
+   return short_ms(inspect(f.read(files[0]))[1])
  except Exception:return False # retain the converter's normal error handling
 
 def publish_listed(index, rows):
@@ -187,27 +200,33 @@ def maintain(recover=None):
   fcntl.flock(lock,fcntl.LOCK_EX)
   cleanup(now)
   db=sqlite3.connect('file:'+str(HOME/'lobby.sqlite3')+'?mode=ro',uri=True)
-  rows=db.execute("select id,port,played,closed,names,winners from games join rosters on id=game where map='rbot' and result='Finished' and closed is not null and played is not null").fetchall()
+  candidates=db.execute("select id,port,played,closed,names,winners,result from games join rosters on id=game where map='rbot' and played is not null").fetchall()
   db.close()
+  rows=[r[:6] for r in candidates if r[3] and r[6]=='Finished']
   for port in [2181,2182]:
    for folder in replay_folders(port):
     for path in folder.glob('*_multiplay_p*.wzrp'):
      if path.is_symlink() or not path.is_file() or not path.stat().st_size:continue
      try:
       ts=datetime.datetime.strptime(path.name[:15],'%Y%m%d_%H%M%S').replace(tzinfo=datetime.timezone.utc).timestamp()
-      matches=[r for r in rows if r[1]==port and -3<=r[2]-ts<=120]
-      if matches:archive(path,min(matches,key=lambda r:abs(r[2]-ts)),now,recover)
+      matches=[r for r in candidates if r[1]==port and -3<=r[2]-ts<=120]
+      if not matches:continue
+      row=min(matches,key=lambda r:abs(r[2]-ts))
+      # Prefer the nearest start, including live rooms. Never match an active
+      # file to a previous closed lobby, or publish an exited/discarded game.
+      if not row[3] or row[3]<ts:continue
+      archive(path,row[:6],now,recover,discard_only=row[6]!='Finished')
      except Exception as e:print('Archive skipped',path.name,type(e).__name__,str(e)[:55])
   index={};db4=verified()
   cleanup(now)
   for i,port,start,closed,names,mask in rows:
    z=PUBLIC/f'{i}.zip';s=PUBLIC/f'{i}.json.gz'
    v=z.with_suffix('.r4')
-   # The running host may have saved its report using the older module.
-   if s.is_file() and not s.is_symlink() and not z.exists() and not v.exists() and z.name not in db4 and v.name not in db4:
-    if short_replay(z):
-     s.unlink()
-     continue
+   # Also exclude legacy short games from the internal renderer queue.
+   if short_replay(z):
+    if not z.exists() and not v.exists() and z.name not in db4 and v.name not in db4 and not s.is_symlink():
+     s.unlink(missing_ok=True)
+    continue
    nz=z.stat().st_size if z.exists() else db4.get(z.name,{}).get('size',0)
    nv=v.stat().st_size if v.exists() else db4.get(v.name,{}).get('size',0)
    if not (s.exists() or nz):continue

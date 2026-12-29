@@ -1,12 +1,13 @@
-"""Online T5. Frozen feature encoders, per-match policy gradients on the output layers."""
+"""Online T6. The internal LIVE5 transport stays compatible with the lobby. Frozen feature encoders, per-match policy gradients on the output layers."""
 from pathlib import Path
+from replay_limits import qualifies_ms
 import collections, hashlib, json, logging, math, os, secrets, shutil, threading
 
 ROOT = Path('/var/lib/rblab')
 APP = Path(__file__).resolve().parents[1]
 GAME_MAP = 'RO_1v1Full_FIX'
 MAP_HASH = '549144b487905dd39435ff44a76413e0ab62f5f04235c90379b2fb9eec390c40'
-ENGINE_HASH = 'e73b5cf98b731d3f53e1f6d7352feebb5ce56e45be86fd61d0ada28421bede78'
+ENGINE_HASH = '819344d3ae3f5bdd7a836c37664982d67d14df63fbbc867a063f2dbc0dbac43b'
 SEED = json.loads(Path(__file__).with_name('live-seed.json').read_bytes())
 T, E, KEYS = SEED['timing'], SEED['extra'], SEED['keys']
 LOCK = threading.RLock()
@@ -60,9 +61,9 @@ def check(d):
 
 
 def read():
-    path = ROOT/'live5.json'
+    path = ROOT/'live6.json'
     if not path.exists():
-        require(not (ROOT/'live5.prev').exists())
+        require(not (ROOT/'live6.prev').exists())
         return initial()
     require(path.stat().st_size <= LIMIT)
     return check(json.loads(path.read_bytes()))
@@ -73,7 +74,7 @@ def write(d):
     require(len(data)<=LIMIT)
     if shutil.disk_usage(ROOT).free < 2*1024**2:
         raise OSError('Low profile space')
-    path, tmp, prev = [ROOT/('live5.'+suffix) for suffix in ('json','tmp','prev')]
+    path, tmp, prev = [ROOT/('live6.'+suffix) for suffix in ('json','tmp','prev')]
     with tmp.open('wb') as f:
         f.write(data)
         f.flush()
@@ -101,11 +102,12 @@ def summary():
 def bank(w, rng, tag):
     a,b = [w['timing'+str(i)][0] for i in range(2)]
     pairs = list(map(list,zip(a,b)))
-    data = [*rng,tag,pairs[1:17],pairs[17:],pairs[0]]
+    cut = 1 + len(T['head'])
+    data = [*rng,tag,pairs[1:cut],pairs[cut:],pairs[0]]
     for k in KEYS:
         data.extend([[row[1:] for row in w[k]],[row[0] for row in w[k]]])
     raw = compact(data)
-    require(len(raw)<64000)
+    require(len(data)==28 and len(raw)<64000)
     return raw
 
 
@@ -119,7 +121,7 @@ def encode(net,x):
 
 
 class Session:
-    """A client holds a frozen policy, nine pending proposals and fixed-size sums. No logs."""
+    """A client holds a frozen policy, eleven pending proposals and fixed-size sums. No logs."""
     def __init__(self, joined=False):
         with LOCK:
             self.w = read()['weights']
@@ -223,7 +225,8 @@ class Session:
             try:
                 game=report['game']
                 players=sorted(report['playerData'],key=lambda p:p['index'])
-                if (game.get('mapHash')!=MAP_HASH or game.get('mapName')!=GAME_MAP
+                if (not qualifies_ms(report.get('gameTime'))
+                    or game.get('mapHash')!=MAP_HASH or game.get('mapName')!=GAME_MAP
                     or game.get('maxPlayers')!=2 or game.get('mods') or game.get('multiTechLevel')!=1
                     or game.get('baseType')!=2 or game.get('powerType')!=2 or game.get('alliancesType')!=0
                     or game.get('scavengers')!=0 or game.get('cheated',True) or game.get('timeout',True)

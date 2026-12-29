@@ -273,7 +273,7 @@ class Pool:
         self.delay = ROOT / 'retry-after'
         self.retry = float(self.delay.read_text()) if self.delay.exists() else 0
         self.last = None
-        self.history = History(ROOT)
+        self.history = History(ROOT, rbot_eligible=rbarchive.rated)
         self.next_prune = dict.fromkeys(PORTS,0)
         self.key, self.enabled = self.history.recover()
         self.enabled = bool(self.enabled)
@@ -371,6 +371,11 @@ class Pool:
         r.started = r.started or int(time.time())
         r.finished = time.monotonic()
         self.history.record(r)
+        if r.key=='rbot' and not rbarchive.qualifies_ms(report.get('gameTime')):
+            # Keep the room identity for matching its closed recording only.
+            self.history.result(r, names, 0)
+            r.reason = r.reason or 'Discarded'
+            return
         self.history.result(r, names, mask)
         if r.key=="rbot":
             rbarchive.capture(self.history.db,r.lobby,report)
