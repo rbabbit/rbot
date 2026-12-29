@@ -4,6 +4,7 @@ This public recovery snapshot covers the RBot project, neural lab, wz2100.uk web
 
 ## 29 December 2026 backup
 
+- [Recover and verify the neural lab](lab/neural/README.md). The 59 historical policy packages include the four bot versions available on the server at snapshot time.
 - [T5 benchmark and audit](lab/neural/t5-comparison/Audit.md) with [final T5](lab/neural/t5-comparison/checkpoints/060/T5.wz), [trained state](lab/neural/t5-comparison/checkpoints/060/state.json), [T4 fallback](lab/neural/t5-comparison/t4-frozen/T4.wz), [trainer](lab/neural/warzone-neural/t3_learning/generation2/t5_learning.py) and [match replays](lab/neural/t5-comparison/replays). These are local experiments. The VPS still runs its own bot.
 - [Website](server/srv/wz2100/releases/website-googleplay-20261207T215501Z/public), [replay viewer](server/srv/wz2100/public/bot), [lobby](server/opt/opa-3v3/panel) and [replay archive code](server/opt/opa-3v3/auto) include the December 28 replay recovery changes. Run the offline staging script to expand generated maps, equipment, records and artwork.
 - The published repository deliberately excludes login details, private player data, server databases, live multiplayer archives and Android download payloads. The included replays are local bot matches.

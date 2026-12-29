@@ -324,6 +324,106 @@
     420,
     false
   ],
+  "opt/opa-3v3/bot-versions/256e6fe854d54238b8ccaf4243a154c5/bot.wz": [
+    "5b4bcbe198e7d05e5d3b124d60266f7e80bf3f6d285d884b907c8f68eb851fc8",
+    420,
+    false
+  ],
+  "opt/opa-3v3/bot-versions/256e6fe854d54238b8ccaf4243a154c5/manifest.json": [
+    "e0bba6aeb9890d2341ae4e1ad5f800199a93a1d34def0cc5144e59e0c6e41ac6",
+    420,
+    false
+  ],
+  "opt/opa-3v3/bot-versions/256e6fe854d54238b8ccaf4243a154c5/policy.zip": [
+    "69ad7e31b940a26367b9eea173f55cf50612cc07c3125c102eca1d6d6c5ff5f1",
+    420,
+    false
+  ],
+  "opt/opa-3v3/bot-versions/256e6fe854d54238b8ccaf4243a154c5/rbot3.js": [
+    "59e9f4e9eb21a2ab7b0d04bc1cea0312115bccb424c8ca4c7997f2c7bb5cb3ac",
+    420,
+    false
+  ],
+  "opt/opa-3v3/bot-versions/256e6fe854d54238b8ccaf4243a154c5/rbot3.json": [
+    "224ef013ffea6291f4cf82c5882378cc3d7c4a4dc19a535aae50f00f4680820f",
+    420,
+    false
+  ],
+  "opt/opa-3v3/bot-versions/6a570fec30cc421b9d4ca9b3429e4d41/bot.wz": [
+    "e5e117a325d40e3c0f798d1899c8eb09e28ab381618780b7b279ec14b8700053",
+    420,
+    false
+  ],
+  "opt/opa-3v3/bot-versions/6a570fec30cc421b9d4ca9b3429e4d41/manifest.json": [
+    "c670a3da2ca83d1d35bc13d9b97bcd20bda4215bd1112d8174e4c3c48ed92218",
+    420,
+    false
+  ],
+  "opt/opa-3v3/bot-versions/6a570fec30cc421b9d4ca9b3429e4d41/policy.zip": [
+    "338b9b364126d69ee1d8f8cf3cd12a6fc5280b5a553432bc7d49a1f4cd9f0811",
+    420,
+    false
+  ],
+  "opt/opa-3v3/bot-versions/6a570fec30cc421b9d4ca9b3429e4d41/rbot3.js": [
+    "fc98e92c81475c124790ea4e4c8844d2a2ad0f1d2f29c71d02c09a59954f4f71",
+    420,
+    false
+  ],
+  "opt/opa-3v3/bot-versions/6a570fec30cc421b9d4ca9b3429e4d41/rbot3.json": [
+    "224ef013ffea6291f4cf82c5882378cc3d7c4a4dc19a535aae50f00f4680820f",
+    420,
+    false
+  ],
+  "opt/opa-3v3/bot-versions/ee8265f6ca5649c3ab82c0a83b5b662e/bot.wz": [
+    "77a996ae88f77dd226a24fe13c4ad15f981736f19d48882a2560ced0d88693a0",
+    420,
+    false
+  ],
+  "opt/opa-3v3/bot-versions/ee8265f6ca5649c3ab82c0a83b5b662e/manifest.json": [
+    "8fd26feb1fe7af3fdd9586431284268c1137a4ae6be2c802641ffce8b02d0dde",
+    420,
+    false
+  ],
+  "opt/opa-3v3/bot-versions/ee8265f6ca5649c3ab82c0a83b5b662e/policy.zip": [
+    "0d62483856a10673152cd840435829dc6d57cb1e1f81270a403e3be27a28f0b3",
+    420,
+    false
+  ],
+  "opt/opa-3v3/bot-versions/ee8265f6ca5649c3ab82c0a83b5b662e/rbot3.js": [
+    "c1335022a989c9d4ccc49aaeaf397fb3159f0a6fb6aeb8dadb37891519d5b1ba",
+    420,
+    false
+  ],
+  "opt/opa-3v3/bot-versions/ee8265f6ca5649c3ab82c0a83b5b662e/rbot3.json": [
+    "224ef013ffea6291f4cf82c5882378cc3d7c4a4dc19a535aae50f00f4680820f",
+    420,
+    false
+  ],
+  "opt/opa-3v3/bot-versions/f4d0ad47a93245de89ead3fda3448ee5/bot.wz": [
+    "4ad96479b5f0c4e7617f9082d0b8a9f82f5eabc81bd134fad9985acac266f480",
+    420,
+    false
+  ],
+  "opt/opa-3v3/bot-versions/f4d0ad47a93245de89ead3fda3448ee5/manifest.json": [
+    "6dbf5ee997582fcb50a2bc5eef64dcd0cdc6b1270d49004dbab456849438b1e5",
+    420,
+    false
+  ],
+  "opt/opa-3v3/bot-versions/f4d0ad47a93245de89ead3fda3448ee5/policy.zip": [
+    "70a22984bcee9584604dffa84db7032e2eb4bf0d1586e23c07d0d806e767de10",
+    420,
+    false
+  ],
+  "opt/opa-3v3/bot-versions/f4d0ad47a93245de89ead3fda3448ee5/rbot3.js": [
+    "a93851d024f636f1cd2cda60c9ac40b71ba1764a1b30806007943cf765d20339",
+    420,
+    false
+  ],
+  "opt/opa-3v3/bot-versions/f4d0ad47a93245de89ead3fda3448ee5/rbot3.json": [
+    "224ef013ffea6291f4cf82c5882378cc3d7c4a4dc19a535aae50f00f4680820f",
+    420,
+    false
+  ],
   "opt/opa-3v3/bot_versions.py": [
     "7793e6e4b4dfe4fbd8de48f1b5bc194a7d1230519b20c2b357708becb24afdbe",
     420,
