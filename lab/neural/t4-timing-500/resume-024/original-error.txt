@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\timerApp\warzone-neural\t3_learning\generation2\timing_run.py", line 193, in main
+    run()
+  File "C:\timerApp\warzone-neural\t3_learning\generation2\timing_run.py", line 167, in run
+    if errors:raise RuntimeError(f'Failed native slots {errors}. Stopped before next batch.')
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Failed native slots [23]. Stopped before next batch.

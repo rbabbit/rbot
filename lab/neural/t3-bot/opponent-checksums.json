@@ -1,0 +1,13 @@
+{
+  "bfc_trainer.js": "d11a678a63e3fe4902adc76ebee0905c86d2f7091ef76f3c2386fd292ab87380",
+  "bfc_trainer.json": "3d46e0d9d77c75704729abd722fbdbf0e5a9b667e963538bed04cf9709495366",
+  "bfc_trainer\\argParse.js": "b767815cf649d29e400d3610d613fe8c3dbf7fe5506cc86370d9e53de78ddbf9",
+  "bfc_trainer\\asStats.js": "631eb0db3e7f2320c8ab02bb1a1ed681191eda5bd1ea3fefee38eab80b5c6106",
+  "bfc_trainer\\dumbComm.js": "678f5c551a8d3d067b8769b91c8fd02298ffa16641b37f7d1918afdbda101eea",
+  "bfc_trainer\\dumbProduction.js": "2aa6df79e91a06b07a2ff74012db022ea8287c9f3859c4e5dc887b22b6c2f62f",
+  "bfc_trainer\\dumbResearch.js": "df3be7e87f40ce719df0c4c4068df9cba1f512c64fb70b2d843dafaae240065b",
+  "bfc_trainer\\dumbTank.js": "5fa25a06f4ae63ef8fa0b59633cbe935deeddf8c8f8ee2414380370c3ad966d0",
+  "bfc_trainer\\dumbTruck.js": "7d29db7dc662f0dd126e24f90debc2a9153b46719541ef21b7958e114ddcf955",
+  "bfc_trainer\\EXT_DACTION.js": "dd2a14988e2b91bdd4b2a48c92416577e94d3880a8032296bbfa8e4bf4175375",
+  "bfc_trainer\\LIB.js": "16bb5539d60c26994df368f93c10bfd9a77e692d30199b12bcfa9b689396d46b"
+}

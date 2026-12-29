@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T4 • Cannon vs BFC Rox</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101517;color:#dae1e2;font:15px/1.5 system-ui;font-variant-numeric:tabular-nums}
+main{width:min(960px,94%);margin:42px auto}header,section{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px}
+h1{letter-spacing:-1px;margin:0 0 10px;font-size:clamp(24px,4vw,36px)}h2{font-size:17px;margin:28px 0 10px}
+sub,small,p{color:#a7b6ba}strong,.win{color:#84e2bc}.loss{color:#efa688}b{font-weight:600}p{margin:2px 0 22px}
+.bar{margin:8px 0 18px;background:#28353a;height:9px;border-radius:5px;overflow:hidden}#meter{background:#84e2bc;height:100%}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px}article{border:1px solid #354347;background:#172024;padding:14px;border-radius:6px}
+article b{color:#f4de9e}article span{display:block;font-size:22px;margin-top:3px}table{width:100%;text-align:right;border-collapse:collapse}
+td,th{font-size:14px;padding:9px 4px;border-bottom:1px solid #303c41}td:first-child,th:first-child{text-align:left}th{color:#a7b6ba;font-weight:500}a{color:#c0dced}#total{font-size:30px}#status{overflow-wrap:anywhere}#history{overflow:auto}
+</style><main>
+<header><h1>T4 Cannon <small>vs</small> BFC Rox</h1><strong id="status">Connecting…</strong></header>
+<p>Attack timing training &nbsp; / &nbsp; RO 1v1 Full &nbsp; / &nbsp; 90 game minutes maximum</p>
+<section><b id="total"></b><div id="wl"></div></section><div class="bar"><div id="meter"></div></div>
+<p id="info"></p><div id="cards"></div>
+<h2>Training checkpoints</h2><div id="marks"></div>
+<h2>Latest games</h2><div id="history"><table><thead><tr><th>Game</th><th>Result</th><th>Time</th><th>First attack</th><th>Withdrawals</th><th>Kills / lost</th><th>Replay</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p>These games update the network. Independent evaluation is separate. A dash means no attack was recorded.</p></main>
+<script>
+const el=id=>document.getElementById(id),clock=s=>s==null?'—':Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function render(x){
+ el('status').textContent=x.phase;el('total').textContent=x.count+' / 500';el('meter').style.width=(x.count/5)+'%';
+ el('wl').textContent=x.wins+' wins   ·   '+x.losses+' losses   ·   '+x.draws+' draws';
+ el('info').textContent='Weights updated through game '+x.trained+'   ·   '+x.accepted+' verified   ·   '+x.excluded+' excluded';
+ el('cards').innerHTML=x.active.map(a=>'<article><b>Game '+a.n+'</b><span>'+clock(a.t)+'</span><small>'+a.state+'</small></article>').join('');
+ el('marks').innerHTML=[0,100,250,500].map(n=>(x.marks.includes(n)?'<strong>✓ ':'<small>○ ')+(n||'Untrained')+(x.marks.includes(n)?'</strong>':'</small>')).join(' &nbsp; &nbsp; ');
+ el('rows').innerHTML=x.latest.map(a=>'<tr><td>'+a.n+'</td><td class="'+(a.outcome===1?'win':'loss')+'">'+(a.outcome===1?'Win':a.outcome===-1?'Loss':'Draw')+(a.excluded?' *':'')+'</td><td>'+clock(a.t)+'</td><td>'+clock(a.at)+'</td><td>'+a.w+'</td><td>'+a.k+' / '+a.l+'</td><td><a href="replays/'+a.n+'.wzrp">Watch</a></td></tr>').join('');
+}
+const initial={"phase": "Stopped. See runner-error.txt", "count": 23, "active": [], "trained": 16, "marks": [0], "end": true, "wins": 2, "losses": 21, "draws": 0, "accepted": 23, "excluded": 0, "latest": [{"n": 18, "t": 2190, "outcome": -1, "at": 1605, "w": 2, "k": 154, "l": 439, "excluded": false}, {"n": 21, "t": 1395, "outcome": -1, "at": 875, "w": 2, "k": 133, "l": 300, "excluded": false}, {"n": 24, "t": 1248, "outcome": -1, "at": 355, "w": 0, "k": 145, "l": 316, "excluded": false}, {"n": 17, "t": 1386, "outcome": -1, "at": 705, "w": 1, "k": 210, "l": 308, "excluded": false}, {"n": 19, "t": 1131, "outcome": -1, "at": 435, "w": 0, "k": 192, "l": 276, "excluded": false}, {"n": 22, "t": 1056, "outcome": 1, "at": 845, "w": 0, "k": 192, "l": 150, "excluded": false}, {"n": 20, "t": 996, "outcome": 1, "at": 745, "w": 0, "k": 235, "l": 136, "excluded": false}, {"n": 16, "t": 1713, "outcome": -1, "at": 985, "w": 2, "k": 167, "l": 344, "excluded": false}, {"n": 14, "t": 1341, "outcome": -1, "at": 385, "w": 2, "k": 176, "l": 303, "excluded": false}, {"n": 11, "t": 1263, "outcome": -1, "at": 325, "w": 1, "k": 171, "l": 288, "excluded": false}, {"n": 9, "t": 1296, "outcome": -1, "at": 375, "w": 1, "k": 163, "l": 302, "excluded": false}, {"n": 13, "t": 1140, "outcome": -1, "at": 425, "w": 0, "k": 137, "l": 285, "excluded": false}, {"n": 10, "t": 1197, "outcome": -1, "at": 455, "w": 2, "k": 179, "l": 289, "excluded": false}, {"n": 12, "t": 1170, "outcome": -1, "at": 635, "w": 1, "k": 183, "l": 262, "excluded": false}, {"n": 15, "t": 993, "outcome": -1, "at": 315, "w": 0, "k": 181, "l": 262, "excluded": false}, {"n": 6, "t": 1701, "outcome": -1, "at": 595, "w": 1, "k": 127, "l": 369, "excluded": false}, {"n": 8, "t": 1425, "outcome": -1, "at": 1105, "w": 0, "k": 135, "l": 297, "excluded": false}, {"n": 3, "t": 1386, "outcome": -1, "at": 405, "w": 1, "k": 169, "l": 303, "excluded": false}, {"n": 7, "t": 1272, "outcome": -1, "at": 575, "w": 1, "k": 206, "l": 292, "excluded": false}, {"n": 1, "t": 1302, "outcome": -1, "at": 745, "w": 0, "k": 177, "l": 288, "excluded": false}]};if(initial)render(initial);
+if(location.protocol!=='file:'){
+ const stream=new EventSource('/events');
+ stream.onmessage=e=>{const x=JSON.parse(e.data);render(x);if(x.end)stream.close()};
+ stream.onerror=()=>{el('status').textContent='Connection interrupted'};
+}
+</script></html>

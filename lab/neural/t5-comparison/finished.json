@@ -1,0 +1,1 @@
+{"ended":1798502335.4690514,"accepted":100,"trained":60,"comparison":40,"excluded":[{"idx":61,"slot":60,"reason":"(WindowsPath('C:/llama/wz-runs/external-f8bf3254c53a40498c324d9c4bca2036'), 'info    |23:40:22: [callFunction:1278] Uncaught exception calling functio"}],"scores":{"train":[42,18,0],"T5":[15,5,0],"T4":[12,8,0]},"updates":8}
