@@ -1,0 +1,141 @@
+wz2100.uk {
+
+	# Publisher verification stays outside versioned website releases.
+	@warzoneAppAds path /app-ads.txt
+	handle @warzoneAppAds {
+		root * /srv/wz2100/public
+		header Content-Type "text/plain; charset=utf-8"
+		file_server
+	}
+	root * /srv/wz2100/releases/website-googleplay-20261207T215501Z/public
+	encode zstd gzip
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+	}
+	@notAPK not path /downloads/warzone/warzone2100-andriod.apk
+	skip_log @notAPK
+	log {
+		output file /var/log/wz2100-counter/wz2100-downloads.json {
+			roll_size 1MiB
+			roll_keep 3
+			roll_keep_for 168h
+		}
+		format json
+	}
+	header /downloads/warzone/count.json Cache-Control "no-store"
+	header /data/* Cache-Control "no-cache"
+	header /assets/* Cache-Control "public, max-age=3600"
+	header /players/battle* X-Robots-Tag "noindex, nofollow"
+	@warzoneDownloads path /downloads /downloads/*
+	route @warzoneDownloads {
+		root * /srv/wz2100/public
+		file_server
+	}
+	@gameModeCount path /api/game-mode-count
+	@gameModeCountExcluded {
+		method POST
+		remote_ip {$WZ_EXCLUDED_IP:192.0.2.1/32}
+	}
+	@gameModeCountV3Excluded {
+		method POST
+		remote_ip {$WZ_EXCLUDED_IP:192.0.2.1/32}
+		header X-WZ-Telemetry-Schema 3
+	}
+	route @gameModeCount {
+		reverse_proxy @gameModeCountV3Excluded 127.0.0.1:8797 {
+			header_up -X-*
+			header_up -Forwarded
+			header_up -Client-IP
+			header_up -True-Client-IP
+			header_up -CF-Connecting-IP
+			header_up -Via
+			header_up -Authorization
+			header_up -Cookie
+			header_up -Referer
+			header_up -User-Agent
+			header_up -Sec-*
+			transport http {
+				dial_timeout 2s
+				response_header_timeout 4s
+			}
+		}
+		respond @gameModeCountExcluded 204
+		reverse_proxy 127.0.0.1:8796 {
+			header_up -X-*
+			header_up -Forwarded
+			header_up -Client-IP
+			header_up -True-Client-IP
+			header_up -CF-Connecting-IP
+			header_up -Via
+			header_up -Authorization
+			header_up -Cookie
+			header_up -Referer
+			header_up -User-Agent
+			header_up -Sec-*
+			transport http {
+				dial_timeout 2s
+				response_header_timeout 4s
+			}
+		}
+	}
+	@warzonePlayers path /api/players /players/battles.json /players/battle.json /players/style.css /players/app.js
+	route @warzonePlayers {
+		header {
+			X-Content-Type-Options nosniff
+			Content-Security-Policy "default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+		}
+		reverse_proxy 127.0.0.1:8796 {
+			header_up -X-*
+			header_up -Forwarded
+			header_up -Authorization
+			header_up -Cookie
+			transport http {
+				dial_timeout 2s
+				response_header_timeout 4s
+			}
+		}
+	}
+
+	import /etc/caddy/wz-lobby.caddy
+	@warzoneStats path /stats /stats/*
+	route @warzoneStats {
+		header {
+			Cache-Control "private, no-store"
+			X-Robots-Tag "noindex, nofollow, noarchive"
+			Content-Security-Policy "default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+		}
+		basicauth bcrypt "Warzone match totals" {
+			import /etc/caddy/wz2100-stats.users
+		}
+		reverse_proxy 127.0.0.1:8796 {
+			header_up -X-*
+			header_up -Forwarded
+			header_up -Client-IP
+			header_up -True-Client-IP
+			header_up -CF-Connecting-IP
+			header_up -Via
+			header_up -Authorization
+			header_up -Cookie
+			header_up -Referer
+			header_up -User-Agent
+			header_up -Sec-*
+			transport http {
+				dial_timeout 2s
+				response_header_timeout 4s
+			}
+		}
+	}
+	handle_errors {
+		respond @gameModeCount 503
+
+		respond @warzoneLobby {err.status_code}
+		respond @warzoneStats {err.status_code}
+	}
+	file_server
+}
+
+www.wz2100.uk {
+	redir https://wz2100.uk{uri} permanent
+}

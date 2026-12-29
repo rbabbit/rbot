@@ -42,6 +42,17 @@ def quiet(start=False):
   except OSError:pass
  return True
 def convert(z,dest,check):
+ try:
+  return capture(z,dest,check,'capture7')
+ except ValueError as err:
+  if str(err) not in ('V6 size','extra size'):raise
+  if not check():raise InterruptedError()
+  # Spare the established archive limit on very dense recordings.
+  print('Using compact V6 capture for size',flush=True)
+  dest.unlink(missing_ok=True)
+  return capture(z,dest,check,'capture6')
+
+def capture(z,dest,check,engine):
  with zipfile.ZipFile(z) as f:
   files=f.infolist()
   if len(files)!=1 or files[0].file_size>32*a.M:raise ValueError('archive')
@@ -55,7 +66,7 @@ def convert(z,dest,check):
   (d/'replay/multiplay/duel.wzrp').write_bytes(raw);del raw
   rd,wr=os.pipe()
   (d/'world.txt').symlink_to('/proc/self/fd/'+str(wr))
-  cmd=[str(GAME/'auto/capture6'),'--datadir='+str(GAME/'data'),'--configdir='+td,'--loadreplay=multiplay/duel.wzrp','--headless','--autogame','--nosound','--portmapping=false','--gamelog-output=log']
+  cmd=[str(GAME/'auto'/engine),'--datadir='+str(GAME/'data'),'--configdir='+td,'--loadreplay=multiplay/duel.wzrp','--headless','--autogame','--nosound','--portmapping=false','--gamelog-output=log']
   proc=subprocess.Popen(cmd,pass_fds=(wr,),cwd=td,env=dict(HOME=td,LANG='C.UTF-8',LD_LIBRARY_PATH='/opt/rbot-player47/lib:'+str(GAME/'lib')),stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
   os.close(wr)
   try:
@@ -82,7 +93,7 @@ def main():
   if v.name in ledger or not row["bytes"] or v.exists() or not z.is_file():continue
   if a.short_replay(z):continue
   if fail.exists() and time.time()-fail.stat().st_mtime<86400:continue
-  if not quiet(True) or shutil.disk_usage(a.ROOT).free<34*a.M:return
+  if not quiet(True) or shutil.disk_usage(a.ROOT).free<a.VIEW_LIMIT+6*a.M:return
   attempt=a.ROOT/f'{i}.attempt4'
   attempt.touch()
   print('Converting replay',i,flush=True)

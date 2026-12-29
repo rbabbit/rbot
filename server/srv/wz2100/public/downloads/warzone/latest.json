@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "applicationId": "com.rbabbit.warzonetowers.lab",
+  "versionCode": 95000314,
+  "versionName": "0.99.205",
+  "apkUrl": "https://wz2100.uk/downloads/warzone/warzone2100-andriod.apk",
+  "sizeBytes": 294410762,
+  "sha256": "1bd02e1c6daf2d7d7f9599042a0ba9fa15cda0f133aa04513bd60b77f0b0002a",
+  "notes": "DOWNLOADS AND UPDATES HAVE MOVED TO GOOGLE PLAY\n\nGet the supported Warzone 2100 Android version and future updates on Google Play:\nhttps://play.google.com/store/apps/details?id=com.rbabbit.warzonetowers.lab\n\nDirect downloads, GitHub releases and SourceForge are retired as update channels."
+}

@@ -1,10 +1,12 @@
 import os,sys,re,json,hashlib,time,subprocess as sp,signal,socket,fcntl,shutil
 from pathlib import Path
+import tempfile
+from replay_limits import archive_limit
 from http.server import BaseHTTPRequestHandler
 ROOT=Path('/var/lib/rbarchive')
 PUBLIC=ROOT/'public'
 MAN=ROOT/'verified.json'
-HOST='u651578-sub1@u651578-sub1.your-storagebox.de'
+HOST=os.environ.get('WZ_REPLAY_STORAGE_HOST','storage.invalid')
 OPTIONS=['-F','/dev/null','-i',os.environ['CREDENTIALS_DIRECTORY']+'/key','-oBatchMode=yes','-oIdentitiesOnly=yes','-oStrictHostKeyChecking=yes','-oUserKnownHostsFile=/opt/opa-3v3/auto/box.host','-oConnectTimeout=8','-oServerAliveInterval=5','-oServerAliveCountMax=2','-oPort=23']
 def remote(name,h):
  assert re.fullmatch(r'[0-9]{1,12}\.(zip|r4)',name) and re.fullmatch('[a-f0-9]{64}',h)
@@ -19,7 +21,7 @@ def run(cmd,stdin=None):
  if not idle():raise InterruptedError
  with sp.Popen(cmd,stdin=sp.PIPE,stdout=sp.PIPE,stderr=sp.PIPE,start_new_session=True) as p:
   try:
-   until=time.monotonic()+180
+   until=time.monotonic()+260
    while True:
     try:
      out,err=p.communicate(input=stdin,timeout=.55)
@@ -52,7 +54,7 @@ def sync():
    if rbarchive.short_replay(z):continue
    if not z.exists() and not z.with_suffix('.json.gz').exists():continue
    st=p.stat();h=digest(p);key=remote(p.name,h);tmp='archive/incoming-'+p.name
-   if st.st_size>34*1024**2 or not st.st_size:raise ValueError(p.name)
+   if st.st_size>archive_limit(p.name) or not st.st_size:raise ValueError(p.name)
    sftp('put '+str(p)+' '+tmp+'\n')
    if ssh('sha256sum '+tmp).split()[0].decode()!=h:raise ValueError('remote mismatch')
    ssh('mv '+tmp+' '+key)
@@ -74,20 +76,33 @@ class Request(BaseHTTPRequestHandler):
   name=m[1];v=ledger().get(name)
   if not v:return self.send_error(404)
   size=v['size'];h=v['sha'];key=remote(name,h)
-  if not 0<size<=34*1024**2:return self.send_error(503)
-  if not head:
+  if not 0<size<=archive_limit(name):return self.send_error(503)
+  if head:return self.send_metadata(name,size)
+  # Verify before serving. Bound RAM even for the longest matches.
+  with tempfile.SpooledTemporaryFile(max_size=2*1024**2,dir='/var/tmp') as data:
    try:
     with sp.Popen(['ssh',*OPTIONS,HOST,'cat '+key],stdout=sp.PIPE,stdin=sp.DEVNULL) as p:
-     data=p.stdout.read(size+1)
-     if len(data)!=size or p.wait(timeout=5) or hashlib.sha256(data).hexdigest()!=h:raise ValueError()
+     try:
+      digest=hashlib.sha256()
+      while True:
+       block=p.stdout.read(131072)
+       if not block:break
+       if data.tell()+len(block)>size:raise ValueError('length')
+       digest.update(block);data.write(block)
+      if data.tell()!=size or p.wait(timeout=5) or digest.hexdigest()!=h:raise ValueError('verification')
+     finally:
+      if p.poll() is None:p.kill()
    except Exception:return self.send_error(503)
+   data.seek(0)
+   self.send_metadata(name,size)
+   shutil.copyfileobj(data,self.wfile,131072)
+ def send_metadata(self,name,size):
   self.send_response(200)
   self.send_header('Content-Type','application/zip' if name.endswith('.zip') else 'application/octet-stream')
-  if name.endswith('.zip'):self.send_header('Content-Disposition','attachment; filename="RBot-'+m[1]+'"')
+  if name.endswith('.zip'):self.send_header('Content-Disposition','attachment; filename="RBot-'+name+'"')
   self.send_header('Cache-Control','no-store')
   self.send_header('X-Content-Type-Options','nosniff')
   self.send_header('Content-Length',str(size));self.end_headers()
-  if not head:self.wfile.write(data)
 if __name__=='__main__':
  if sys.argv[1]=='get':
   with socket.socket(fileno=0) as sock:

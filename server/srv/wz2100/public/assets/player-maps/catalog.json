@@ -1,0 +1,918 @@
+{
+  "ffa": {
+    "EMAG FFA": {
+      "preview": "/assets/player-maps/ffa-emag.webp",
+      "width": 128,
+      "height": 128,
+      "players": 4
+    },
+    "Contact": {
+      "preview": "/assets/player-maps/ffa-contact.webp",
+      "width": 128,
+      "height": 107,
+      "players": 4
+    },
+    "Ng-TemplarFFA": {
+      "preview": "/assets/player-maps/ffa-templar-ffa.webp",
+      "width": 120,
+      "height": 120,
+      "players": 4
+    },
+    "RB-Simple": {
+      "preview": "/assets/player-maps/ffa-rb-simple.webp",
+      "width": 100,
+      "height": 100,
+      "players": 4
+    },
+    "RB_Usefull": {
+      "preview": "/assets/player-maps/ffa-rb-usefull.webp",
+      "width": 100,
+      "height": 140,
+      "players": 4
+    },
+    "EMAJ-6P": {
+      "preview": "/assets/player-maps/ffa-emaj-6p.webp",
+      "width": 176,
+      "height": 176,
+      "players": 6
+    },
+    "Sunbreak Divide": {
+      "preview": "/assets/player-maps/ffa-ntw-2p-01.webp",
+      "width": 176,
+      "height": 144,
+      "players": 2
+    },
+    "Copper Twin Lakes": {
+      "preview": "/assets/player-maps/ffa-ntw-2p-02.webp",
+      "width": 192,
+      "height": 160,
+      "players": 2
+    },
+    "Slatewater Ring": {
+      "preview": "/assets/player-maps/ffa-ntw-2p-03.webp",
+      "width": 168,
+      "height": 168,
+      "players": 2
+    },
+    "Redstone Elbow": {
+      "preview": "/assets/player-maps/ffa-ntw-2p-04.webp",
+      "width": 184,
+      "height": 152,
+      "players": 2
+    },
+    "Canal Exchange": {
+      "preview": "/assets/player-maps/ffa-ntw-2p-05.webp",
+      "width": 176,
+      "height": 176,
+      "players": 2
+    },
+    "Ash Court": {
+      "preview": "/assets/player-maps/ffa-ntw-2p-06.webp",
+      "width": 160,
+      "height": 184,
+      "players": 2
+    },
+    "Willow Braid": {
+      "preview": "/assets/player-maps/ffa-ntw-2p-07.webp",
+      "width": 200,
+      "height": 160,
+      "players": 2
+    },
+    "Granite Loop": {
+      "preview": "/assets/player-maps/ffa-ntw-2p-08.webp",
+      "width": 176,
+      "height": 160,
+      "players": 2
+    },
+    "Longshore Duel": {
+      "preview": "/assets/player-maps/ffa-ntw-2p-09.webp",
+      "width": 192,
+      "height": 176,
+      "players": 2
+    },
+    "Twin Rail Front": {
+      "preview": "/assets/player-maps/ffa-ntw-2p-10.webp",
+      "width": 184,
+      "height": 160,
+      "players": 2
+    },
+    "Amber Crater": {
+      "preview": "/assets/player-maps/ffa-ntw-2p-11.webp",
+      "width": 176,
+      "height": 192,
+      "players": 2
+    },
+    "Cedar Courts": {
+      "preview": "/assets/player-maps/ffa-ntw-2p-12.webp",
+      "width": 168,
+      "height": 184,
+      "players": 2
+    },
+    "Broadwater Crossing": {
+      "preview": "/assets/player-maps/ffa-ntw-2p-13.webp",
+      "width": 192,
+      "height": 192,
+      "players": 2
+    },
+    "Shatterstone": {
+      "preview": "/assets/player-maps/ffa-ntw-2p-14.webp",
+      "width": 200,
+      "height": 176,
+      "players": 2
+    },
+    "Crownwater": {
+      "preview": "/assets/player-maps/ffa-ntw-2p-15.webp",
+      "width": 184,
+      "height": 184,
+      "players": 2
+    },
+    "Triad Plain": {
+      "preview": "/assets/player-maps/ffa-ntw-3p-01.webp",
+      "width": 184,
+      "height": 184,
+      "players": 3
+    },
+    "Three Rivers": {
+      "preview": "/assets/player-maps/ffa-ntw-3p-02.webp",
+      "width": 192,
+      "height": 192,
+      "players": 3
+    },
+    "Trinity Reservoir": {
+      "preview": "/assets/player-maps/ffa-ntw-3p-03.webp",
+      "width": 200,
+      "height": 200,
+      "players": 3
+    },
+    "Meridian Spokes": {
+      "preview": "/assets/player-maps/ffa-ntw-3p-04.webp",
+      "width": 188,
+      "height": 188,
+      "players": 3
+    },
+    "Triple Lock": {
+      "preview": "/assets/player-maps/ffa-ntw-3p-05.webp",
+      "width": 204,
+      "height": 204,
+      "players": 3
+    },
+    "Civic Triangle": {
+      "preview": "/assets/player-maps/ffa-ntw-3p-06.webp",
+      "width": 192,
+      "height": 192,
+      "players": 3
+    },
+    "Reedwater Weave": {
+      "preview": "/assets/player-maps/ffa-ntw-3p-07.webp",
+      "width": 208,
+      "height": 208,
+      "players": 3
+    },
+    "Three Mesa Loop": {
+      "preview": "/assets/player-maps/ffa-ntw-3p-08.webp",
+      "width": 196,
+      "height": 196,
+      "players": 3
+    },
+    "Three Harbours": {
+      "preview": "/assets/player-maps/ffa-ntw-3p-09.webp",
+      "width": 212,
+      "height": 212,
+      "players": 3
+    },
+    "Broken Triskelion": {
+      "preview": "/assets/player-maps/ffa-ntw-3p-10.webp",
+      "width": 200,
+      "height": 200,
+      "players": 3
+    },
+    "Caldera Three": {
+      "preview": "/assets/player-maps/ffa-ntw-3p-11.webp",
+      "width": 204,
+      "height": 204,
+      "players": 3
+    },
+    "Juniper Courts": {
+      "preview": "/assets/player-maps/ffa-ntw-3p-12.webp",
+      "width": 188,
+      "height": 188,
+      "players": 3
+    },
+    "Trident Causeways": {
+      "preview": "/assets/player-maps/ffa-ntw-3p-13.webp",
+      "width": 216,
+      "height": 216,
+      "players": 3
+    },
+    "Triune Shards": {
+      "preview": "/assets/player-maps/ffa-ntw-3p-14.webp",
+      "width": 208,
+      "height": 208,
+      "players": 3
+    },
+    "Three Crowns": {
+      "preview": "/assets/player-maps/ffa-ntw-3p-15.webp",
+      "width": 212,
+      "height": 212,
+      "players": 3
+    },
+    "Compass Plain": {
+      "preview": "/assets/player-maps/ffa-ntw-4p-01.webp",
+      "width": 200,
+      "height": 200,
+      "players": 4
+    },
+    "Four Basins": {
+      "preview": "/assets/player-maps/ffa-ntw-4p-02.webp",
+      "width": 208,
+      "height": 208,
+      "players": 4
+    },
+    "Citadel Lake": {
+      "preview": "/assets/player-maps/ffa-ntw-4p-03.webp",
+      "width": 216,
+      "height": 216,
+      "players": 4
+    },
+    "Cardinal Stone": {
+      "preview": "/assets/player-maps/ffa-ntw-4p-04.webp",
+      "width": 204,
+      "height": 204,
+      "players": 4
+    },
+    "Four Canal Gates": {
+      "preview": "/assets/player-maps/ffa-ntw-4p-05.webp",
+      "width": 220,
+      "height": 220,
+      "players": 4
+    },
+    "Civic Square": {
+      "preview": "/assets/player-maps/ffa-ntw-4p-06.webp",
+      "width": 208,
+      "height": 208,
+      "players": 4
+    },
+    "Crosswind Wetlands": {
+      "preview": "/assets/player-maps/ffa-ntw-4p-07.webp",
+      "width": 224,
+      "height": 224,
+      "players": 4
+    },
+    "Four Mesa Loop": {
+      "preview": "/assets/player-maps/ffa-ntw-4p-08.webp",
+      "width": 212,
+      "height": 212,
+      "players": 4
+    },
+    "Quarter Harbours": {
+      "preview": "/assets/player-maps/ffa-ntw-4p-09.webp",
+      "width": 228,
+      "height": 228,
+      "players": 4
+    },
+    "Railway Crossfront": {
+      "preview": "/assets/player-maps/ffa-ntw-4p-10.webp",
+      "width": 216,
+      "height": 216,
+      "players": 4
+    },
+    "Caldera Cross": {
+      "preview": "/assets/player-maps/ffa-ntw-4p-11.webp",
+      "width": 220,
+      "height": 220,
+      "players": 4
+    },
+    "Pine Quadrants": {
+      "preview": "/assets/player-maps/ffa-ntw-4p-12.webp",
+      "width": 204,
+      "height": 204,
+      "players": 4
+    },
+    "Four Causeways": {
+      "preview": "/assets/player-maps/ffa-ntw-4p-13.webp",
+      "width": 232,
+      "height": 232,
+      "players": 4
+    },
+    "Shattered Compass": {
+      "preview": "/assets/player-maps/ffa-ntw-4p-14.webp",
+      "width": 224,
+      "height": 224,
+      "players": 4
+    },
+    "Crown Junction": {
+      "preview": "/assets/player-maps/ffa-ntw-4p-15.webp",
+      "width": 228,
+      "height": 228,
+      "players": 4
+    }
+  },
+  "challenge": {
+    "DA-firefight1x1b": {
+      "preview": "/assets/player-maps/challenge-firefight.webp",
+      "width": 79,
+      "height": 149,
+      "players": 2
+    },
+    "DA-towers2": {
+      "preview": "/assets/player-maps/challenge-towers2.webp",
+      "width": 239,
+      "height": 78,
+      "players": 2
+    },
+    "HellsPass": {
+      "preview": "/assets/player-maps/challenge-hells-pass.webp",
+      "width": 50,
+      "height": 100,
+      "players": 2
+    },
+    "DO-FortScavWar2p": {
+      "preview": "/assets/player-maps/challenge-fort-scav.webp",
+      "width": 59,
+      "height": 192,
+      "players": 2
+    },
+    "DramaticScavs": {
+      "preview": "/assets/player-maps/challenge-dramatic-scavs.webp",
+      "width": 80,
+      "height": 160,
+      "players": 2
+    },
+    "Earthsea": {
+      "preview": "/assets/player-maps/challenge-earthsea.webp",
+      "width": 64,
+      "height": 99,
+      "players": 2
+    },
+    "H_Cross_Flair_3": {
+      "preview": "/assets/player-maps/challenge-cross-flair.webp",
+      "width": 100,
+      "height": 100,
+      "players": 2
+    },
+    "NO_HILL": {
+      "preview": "/assets/player-maps/challenge-no-hill.webp",
+      "width": 100,
+      "height": 160,
+      "players": 2
+    },
+    "RQ_face2face": {
+      "preview": "/assets/player-maps/challenge-face-to-face.webp",
+      "width": 40,
+      "height": 128,
+      "players": 2
+    },
+    "StartUp2": {
+      "preview": "/assets/player-maps/challenge-startup2.webp",
+      "width": 64,
+      "height": 135,
+      "players": 2
+    }
+  },
+  "towers": {
+    "Greenhaven": {
+      "preview": "/assets/player-maps/towers-beginner.webp",
+      "width": 64,
+      "height": 80
+    },
+    "Long Bend": {
+      "preview": "/assets/player-maps/towers-simplee01.webp",
+      "width": 64,
+      "height": 80
+    },
+    "Broad Reach": {
+      "preview": "/assets/player-maps/towers-simplee02.webp",
+      "width": 72,
+      "height": 84
+    },
+    "Quiet Turn": {
+      "preview": "/assets/player-maps/towers-simplee03.webp",
+      "width": 80,
+      "height": 88
+    },
+    "Southgate": {
+      "preview": "/assets/player-maps/towers-simplee04.webp",
+      "width": 64,
+      "height": 80
+    },
+    "Gravel Run": {
+      "preview": "/assets/player-maps/towers-simplee05.webp",
+      "width": 72,
+      "height": 84
+    },
+    "Open Elbow": {
+      "preview": "/assets/player-maps/towers-simplee06.webp",
+      "width": 80,
+      "height": 88
+    },
+    "Clear Passage": {
+      "preview": "/assets/player-maps/towers-simplee07.webp",
+      "width": 64,
+      "height": 80
+    },
+    "Meadow Hook": {
+      "preview": "/assets/player-maps/towers-simplee08.webp",
+      "width": 72,
+      "height": 84
+    },
+    "Long Approach": {
+      "preview": "/assets/player-maps/towers-simplee09.webp",
+      "width": 80,
+      "height": 88
+    },
+    "Wide Corner": {
+      "preview": "/assets/player-maps/towers-simplee10.webp",
+      "width": 64,
+      "height": 80
+    },
+    "Simple S": {
+      "preview": "/assets/player-maps/towers-simplee11.webp",
+      "width": 72,
+      "height": 84
+    },
+    "Base Road": {
+      "preview": "/assets/player-maps/towers-simplee12.webp",
+      "width": 80,
+      "height": 88
+    },
+    "North Sweep": {
+      "preview": "/assets/player-maps/towers-simplee13.webp",
+      "width": 64,
+      "height": 80
+    },
+    "Open Switch": {
+      "preview": "/assets/player-maps/towers-simplee14.webp",
+      "width": 72,
+      "height": 84
+    },
+    "Broad Arc": {
+      "preview": "/assets/player-maps/towers-simplee15.webp",
+      "width": 80,
+      "height": 88
+    },
+    "Safe Corridor": {
+      "preview": "/assets/player-maps/towers-simplee16.webp",
+      "width": 64,
+      "height": 80
+    },
+    "Rear Haven": {
+      "preview": "/assets/player-maps/towers-simplee17.webp",
+      "width": 72,
+      "height": 84
+    },
+    "Fernpass": {
+      "preview": "/assets/player-maps/towers-easy01.webp",
+      "width": 112,
+      "height": 128
+    },
+    "Copperbend": {
+      "preview": "/assets/player-maps/towers-easy02.webp",
+      "width": 128,
+      "height": 112
+    },
+    "Willow Steps": {
+      "preview": "/assets/player-maps/towers-easy03.webp",
+      "width": 104,
+      "height": 120
+    },
+    "Amber Switch": {
+      "preview": "/assets/player-maps/towers-easy04.webp",
+      "width": 120,
+      "height": 128
+    },
+    "Juniper Run": {
+      "preview": "/assets/player-maps/towers-easy05.webp",
+      "width": 128,
+      "height": 112
+    },
+    "Meadow Gate": {
+      "preview": "/assets/player-maps/towers-easy06.webp",
+      "width": 128,
+      "height": 128
+    },
+    "Quarry Walk": {
+      "preview": "/assets/player-maps/towers-easy07.webp",
+      "width": 104,
+      "height": 128
+    },
+    "Longford": {
+      "preview": "/assets/player-maps/towers-easy08.webp",
+      "width": 128,
+      "height": 120
+    },
+    "Pine Terrace": {
+      "preview": "/assets/player-maps/towers-easy09.webp",
+      "width": 112,
+      "height": 136
+    },
+    "Slate Ribbon": {
+      "preview": "/assets/player-maps/towers-easy10.webp",
+      "width": 120,
+      "height": 112
+    },
+    "Orchard Way": {
+      "preview": "/assets/player-maps/towers-easy11.webp",
+      "width": 128,
+      "height": 128
+    },
+    "Ochre Narrows": {
+      "preview": "/assets/player-maps/towers-easy12.webp",
+      "width": 112,
+      "height": 120
+    },
+    "Cedar Reach": {
+      "preview": "/assets/player-maps/towers-easy13.webp",
+      "width": 128,
+      "height": 104
+    },
+    "Lantern Basin": {
+      "preview": "/assets/player-maps/towers-easy14.webp",
+      "width": 112,
+      "height": 128
+    },
+    "Quiet Approach": {
+      "preview": "/assets/player-maps/towers-easy15.webp",
+      "width": 128,
+      "height": 128
+    },
+    "Wide Switchback": {
+      "preview": "/assets/player-maps/towers-simplem01.webp",
+      "width": 80,
+      "height": 96
+    },
+    "Cross Bend": {
+      "preview": "/assets/player-maps/towers-simplem02.webp",
+      "width": 88,
+      "height": 92
+    },
+    "Middle Run": {
+      "preview": "/assets/player-maps/towers-simplem03.webp",
+      "width": 72,
+      "height": 100
+    },
+    "Three Turns": {
+      "preview": "/assets/player-maps/towers-simplem04.webp",
+      "width": 80,
+      "height": 96
+    },
+    "Wide Zigzag": {
+      "preview": "/assets/player-maps/towers-simplem05.webp",
+      "width": 88,
+      "height": 92
+    },
+    "Outer Sweep": {
+      "preview": "/assets/player-maps/towers-simplem06.webp",
+      "width": 72,
+      "height": 100
+    },
+    "Central Hook": {
+      "preview": "/assets/player-maps/towers-simplem07.webp",
+      "width": 80,
+      "height": 96
+    },
+    "Double Bend": {
+      "preview": "/assets/player-maps/towers-simplem08.webp",
+      "width": 88,
+      "height": 92
+    },
+    "Long Return": {
+      "preview": "/assets/player-maps/towers-simplem09.webp",
+      "width": 72,
+      "height": 100
+    },
+    "Open Ladder": {
+      "preview": "/assets/player-maps/towers-simplem10.webp",
+      "width": 80,
+      "height": 96
+    },
+    "Sidewinder": {
+      "preview": "/assets/player-maps/towers-simplem11.webp",
+      "width": 88,
+      "height": 92
+    },
+    "Bent Causeway": {
+      "preview": "/assets/player-maps/towers-simplem12.webp",
+      "width": 72,
+      "height": 100
+    },
+    "Lower Switch": {
+      "preview": "/assets/player-maps/towers-simplem13.webp",
+      "width": 80,
+      "height": 96
+    },
+    "Square S": {
+      "preview": "/assets/player-maps/towers-simplem14.webp",
+      "width": 88,
+      "height": 92
+    },
+    "Offset Run": {
+      "preview": "/assets/player-maps/towers-simplem15.webp",
+      "width": 72,
+      "height": 100
+    },
+    "Broad Ladder": {
+      "preview": "/assets/player-maps/towers-simplem16.webp",
+      "width": 80,
+      "height": 96
+    },
+    "Long Defence": {
+      "preview": "/assets/player-maps/towers-simplem17.webp",
+      "width": 88,
+      "height": 92
+    },
+    "Twin Ravines": {
+      "preview": "/assets/player-maps/towers-medium01.webp",
+      "width": 128,
+      "height": 128
+    },
+    "Crosswind": {
+      "preview": "/assets/player-maps/towers-medium02.webp",
+      "width": 136,
+      "height": 112
+    },
+    "Westmere Fork": {
+      "preview": "/assets/player-maps/towers-medium03.webp",
+      "width": 128,
+      "height": 120
+    },
+    "Granite Junction": {
+      "preview": "/assets/player-maps/towers-medium04.webp",
+      "width": 112,
+      "height": 136
+    },
+    "Two Rivers": {
+      "preview": "/assets/player-maps/towers-medium05.webp",
+      "width": 128,
+      "height": 128
+    },
+    "High and Low": {
+      "preview": "/assets/player-maps/towers-medium06.webp",
+      "width": 136,
+      "height": 120
+    },
+    "Crescent Pair": {
+      "preview": "/assets/player-maps/towers-medium07.webp",
+      "width": 128,
+      "height": 128
+    },
+    "Staggered Roads": {
+      "preview": "/assets/player-maps/towers-medium08.webp",
+      "width": 112,
+      "height": 128
+    },
+    "Split Mesa": {
+      "preview": "/assets/player-maps/towers-medium09.webp",
+      "width": 128,
+      "height": 112
+    },
+    "Willow Weave": {
+      "preview": "/assets/player-maps/towers-medium10.webp",
+      "width": 120,
+      "height": 136
+    },
+    "Basalt Bow": {
+      "preview": "/assets/player-maps/towers-medium11.webp",
+      "width": 128,
+      "height": 120
+    },
+    "Long Branches": {
+      "preview": "/assets/player-maps/towers-medium12.webp",
+      "width": 136,
+      "height": 112
+    },
+    "Old Canals": {
+      "preview": "/assets/player-maps/towers-medium13.webp",
+      "width": 128,
+      "height": 128
+    },
+    "Arrowhead": {
+      "preview": "/assets/player-maps/towers-medium14.webp",
+      "width": 112,
+      "height": 136
+    },
+    "Broken Ring": {
+      "preview": "/assets/player-maps/towers-medium15.webp",
+      "width": 128,
+      "height": 120
+    },
+    "Three Corners": {
+      "preview": "/assets/player-maps/towers-simpleh01.webp",
+      "width": 88,
+      "height": 108
+    },
+    "Tight Switchback": {
+      "preview": "/assets/player-maps/towers-simpleh02.webp",
+      "width": 80,
+      "height": 104
+    },
+    "Deep Zigzag": {
+      "preview": "/assets/player-maps/towers-simpleh03.webp",
+      "width": 96,
+      "height": 112
+    },
+    "Long Gauntlet": {
+      "preview": "/assets/player-maps/towers-simpleh04.webp",
+      "width": 88,
+      "height": 108
+    },
+    "Outer Wall": {
+      "preview": "/assets/player-maps/towers-simpleh05.webp",
+      "width": 80,
+      "height": 104
+    },
+    "Repeated Bend": {
+      "preview": "/assets/player-maps/towers-simpleh06.webp",
+      "width": 96,
+      "height": 112
+    },
+    "Narrow Reach": {
+      "preview": "/assets/player-maps/towers-simpleh07.webp",
+      "width": 88,
+      "height": 108
+    },
+    "Hard Turn": {
+      "preview": "/assets/player-maps/towers-simpleh08.webp",
+      "width": 80,
+      "height": 104
+    },
+    "Five Corners": {
+      "preview": "/assets/player-maps/towers-simpleh09.webp",
+      "width": 96,
+      "height": 112
+    },
+    "West Run": {
+      "preview": "/assets/player-maps/towers-simpleh10.webp",
+      "width": 88,
+      "height": 108
+    },
+    "East Run": {
+      "preview": "/assets/player-maps/towers-simpleh11.webp",
+      "width": 80,
+      "height": 104
+    },
+    "Long Serpent": {
+      "preview": "/assets/player-maps/towers-simpleh12.webp",
+      "width": 96,
+      "height": 112
+    },
+    "Final Approach": {
+      "preview": "/assets/player-maps/towers-simpleh13.webp",
+      "width": 88,
+      "height": 108
+    },
+    "Hooked Line": {
+      "preview": "/assets/player-maps/towers-simpleh14.webp",
+      "width": 80,
+      "height": 104
+    },
+    "Deep Switch": {
+      "preview": "/assets/player-maps/towers-simpleh15.webp",
+      "width": 96,
+      "height": 112
+    },
+    "Rear Guard": {
+      "preview": "/assets/player-maps/towers-simpleh16.webp",
+      "width": 88,
+      "height": 108
+    },
+    "Dustfall": {
+      "preview": "/assets/player-maps/towers-td1.webp",
+      "width": 63,
+      "height": 79
+    },
+    "Iron Valley": {
+      "preview": "/assets/player-maps/towers-td2.webp",
+      "width": 64,
+      "height": 64
+    },
+    "Three Crowns": {
+      "preview": "/assets/player-maps/towers-hard01.webp",
+      "width": 128,
+      "height": 136
+    },
+    "Trident Gorge": {
+      "preview": "/assets/player-maps/towers-hard02.webp",
+      "width": 136,
+      "height": 128
+    },
+    "Flanking Ridges": {
+      "preview": "/assets/player-maps/towers-hard03.webp",
+      "width": 128,
+      "height": 128
+    },
+    "Triune Crossing": {
+      "preview": "/assets/player-maps/towers-hard04.webp",
+      "width": 136,
+      "height": 120
+    },
+    "Three Rivers": {
+      "preview": "/assets/player-maps/towers-hard05.webp",
+      "width": 120,
+      "height": 144
+    },
+    "Needle Forks": {
+      "preview": "/assets/player-maps/towers-hard06.webp",
+      "width": 128,
+      "height": 120
+    },
+    "Braided Front": {
+      "preview": "/assets/player-maps/towers-hard07.webp",
+      "width": 136,
+      "height": 136
+    },
+    "Split Summit": {
+      "preview": "/assets/player-maps/towers-hard08.webp",
+      "width": 128,
+      "height": 128
+    },
+    "Canyon Council": {
+      "preview": "/assets/player-maps/towers-hard09.webp",
+      "width": 136,
+      "height": 128
+    },
+    "Triple Bend": {
+      "preview": "/assets/player-maps/towers-hard10.webp",
+      "width": 128,
+      "height": 136
+    },
+    "Crown Basin": {
+      "preview": "/assets/player-maps/towers-hard11.webp",
+      "width": 120,
+      "height": 128
+    },
+    "Ridge Network": {
+      "preview": "/assets/player-maps/towers-hard12.webp",
+      "width": 144,
+      "height": 120
+    },
+    "Final Confluence": {
+      "preview": "/assets/player-maps/towers-hard13.webp",
+      "width": 136,
+      "height": 136
+    }
+  },
+  "survival": {
+    "TDN2": {
+      "preview": "/assets/player-maps/survival-tdn2.webp",
+      "width": 128,
+      "height": 128
+    },
+    "Wave": {
+      "preview": "/assets/player-maps/survival-wave.webp",
+      "width": 128,
+      "height": 128
+    }
+  },
+  "quick-towers": {
+    "Greenhaven": {
+      "preview": "/assets/player-maps/towers-beginner.webp",
+      "width": 64,
+      "height": 80
+    },
+    "Long Bend": {
+      "preview": "/assets/player-maps/towers-simplee01.webp",
+      "width": 64,
+      "height": 80
+    },
+    "Broad Reach": {
+      "preview": "/assets/player-maps/towers-simplee02.webp",
+      "width": 72,
+      "height": 84
+    },
+    "Quiet Turn": {
+      "preview": "/assets/player-maps/towers-simplee03.webp",
+      "width": 80,
+      "height": 88
+    },
+    "Clear Passage": {
+      "preview": "/assets/player-maps/towers-simplee07.webp",
+      "width": 64,
+      "height": 80
+    },
+    "Wide Switchback": {
+      "preview": "/assets/player-maps/towers-simplem01.webp",
+      "width": 80,
+      "height": 96
+    },
+    "Central Hook": {
+      "preview": "/assets/player-maps/towers-simplem07.webp",
+      "width": 80,
+      "height": 96
+    },
+    "Sidewinder": {
+      "preview": "/assets/player-maps/towers-simplem11.webp",
+      "width": 88,
+      "height": 92
+    },
+    "Tight Switchback": {
+      "preview": "/assets/player-maps/towers-simpleh02.webp",
+      "width": 80,
+      "height": 104
+    },
+    "Outer Wall": {
+      "preview": "/assets/player-maps/towers-simpleh05.webp",
+      "width": 80,
+      "height": 104
+    }
+  }
+}

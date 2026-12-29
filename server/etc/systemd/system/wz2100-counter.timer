@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh Warzone download counter every minute
+
+[Timer]
+OnBootSec=15s
+OnUnitActiveSec=60s
+AccuracySec=5s
+Unit=wz2100-counter.service
+
+[Install]
+WantedBy=timers.target

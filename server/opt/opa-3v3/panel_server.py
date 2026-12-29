@@ -29,7 +29,7 @@ class Request:
             if self.data:
                 if self.data['version'] != pool.revision:
                     return self.reply.put((409, {}))
-                pool.control(self.data['action'], self.data['key'], self.data.get('style','original-repair'))
+                pool.control(self.data['action'], self.data['key'], self.data.get('style','original-repair'), self.data.get('botVersion'))
             self.reply.put((200, pool.dashboard(self.page)))
         except BlockingIOError:
             self.reply.put((409, {}))
@@ -80,8 +80,9 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError()
             data = json.loads(self.rfile.read(length))
             if (not isinstance(data, dict) or (data.get('action')!='join' and data.get('key') not in ('opa','rb','rbot')) or not isinstance(data.get('key'),str)
-                    or data.get('style','original-repair') not in ('original','original-repair','gatehold')
+                    or data.get('style','original-repair') not in ('original','original-repair','gatehold','vtol')
                     or data.get('action') not in ('host','stop','kill','join','leave','scan')
+                    or (data.get('botVersion') is not None and not isinstance(data.get('botVersion'), str))
                     or not isinstance(data.get('version'), str)
                     or (data['action']=='kill' and data.get('confirm') is not True)):
                 raise ValueError()

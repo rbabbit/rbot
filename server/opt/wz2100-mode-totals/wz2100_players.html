@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Warzone 2100 Android battle reports, battlefield maps and community activity.">
+  <meta name="theme-color" content="#101214">
+  <link rel="canonical" href="https://wz2100.uk/players">
+  <link rel="stylesheet" href="/players/style.css">
+  <script src="/players/app.js" defer></script>
+  <title>Player Stats · Warzone 2100 Android</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-row">
+      <a href="/" class="wordmark" aria-label="Warzone 2100 Android home"><img src="/assets/warzone-logo.webp" alt="" width="56" height="27"><span class="wordmark-text">Warzone 2100<small>Android Edition</small></span></a>
+      <nav aria-label="Main navigation">
+        <a href="/guide/">Guide</a>
+        <a class="nav-download" href="/download/">Download <span aria-hidden="true">↗</span></a>
+        <a class="nav-players" href="/players" aria-current="page">Player Stats</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div id="feed-view">
+      <section class="battle-hero" aria-labelledby="page-title">
+        <div class="shell hero-copy">
+          <p class="eyebrow">Player Stats</p>
+          <h1 id="page-title">Battle<br><span>records</span></h1>
+          <p>Browse finished games, explore the maps people play, and see what happened on the battlefield.</p>
+          <a class="button primary" href="#recent-battles">Recent battles <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+
+      <div class="shell page-sections">
+        <section id="recent-battles" class="section" aria-labelledby="recent-title">
+          <div class="section-head">
+            <h2 id="recent-title">Recent battles</h2>
+            <label class="field" for="battle-mode">Game mode
+              <select id="battle-mode"><option value="">All modes</option></select>
+            </label>
+          </div>
+          <div id="battle-status" role="status" class="status-panel">Loading battle reports…</div>
+          <div id="battle-list" class="battle-list"></div>
+          <button class="button more-btn" id="more-battles" type="button" hidden>Load more battles</button>
+        </section>
+
+        <section id="battlefields" class="section" aria-labelledby="battlefields-title">
+          <div class="section-head stacked">
+            <h2 id="battlefields-title">Most played maps</h2>
+            <p>By reported sessions in the selected period.</p>
+          </div>
+          <div id="map-list" class="map-list"></div>
+        </section>
+
+        <section id="community-activity" class="section" aria-labelledby="activity-title">
+          <div class="section-head">
+            <h2 id="activity-title">Community activity</h2>
+            <label class="field" for="activity-range">Time period
+              <select id="activity-range"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select>
+            </label>
+          </div>
+          <div id="activity-content" aria-busy="true"><p class="muted">Loading community totals…</p></div>
+        </section>
+      </div>
+    </div>
+
+    <section id="battle-view" class="shell battle-detail" aria-labelledby="battle-title" hidden></section>
+    <noscript><div class="shell"><p class="status-panel">Enable JavaScript to see the battle reports and charts.</p></div></noscript>
+  </main>
+
+  <footer class="site-footer"><div class="shell footer-row">
+    <a href="/">Warzone 2100 Android</a><p>Community match reports use UTC.</p><a href="/privacy/">Privacy</a>
+  </div></footer>
+</body>
+</html>

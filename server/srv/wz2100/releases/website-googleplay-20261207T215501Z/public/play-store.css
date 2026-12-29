@@ -1,0 +1,29 @@
+
+.play-store-link{display:inline-flex!important;align-items:center;justify-content:center;background:none!important;border:0!important;padding:0!important;box-shadow:none!important;min-height:0!important;line-height:0;text-decoration:none;flex-shrink:0}
+.play-store-link img{display:block;width:156px;max-width:100%;height:auto;object-fit:contain}
+.header-actions{align-items:center!important}.header-actions .play-store-link{margin:-8px -7px -8px 0}
+.install-panel>.play-store-link{align-self:center;margin:0 auto;width:min(100%,240px)}.install-panel>.play-store-link img{width:240px}
+.play-download-layout{display:grid;grid-template-columns:1fr 1fr;gap:36px;padding:36px 16px;max-width:1100px;margin:auto}
+.play-install{display:flex;align-items:flex-start;flex-direction:column;justify-content:center;gap:12px}.play-install h2{font-size:32px;margin:0}.play-install p{margin:0 0 8px}.play-game-icon{width:160px;height:auto}.play-install>.play-store-link img{width:260px}.play-install>.play-store-link{margin-left:-16px}
+.play-install-help{display:flex;flex-direction:column;justify-content:center}.play-install-help h2{font-size:20px}.play-download-tank{width:100%;max-height:330px;object-fit:contain}
+@media(max-width:700px){.header-actions .play-store-link img{width:128px}.header-actions{gap:6px!important}.play-download-layout{grid-template-columns:1fr;gap:20px;padding:20px 0}.play-install h2{font-size:25px}.play-install-help .play-download-tank{max-height:220px}.install-panel>.play-store-link{width:210px}.play-install-help{padding-top:12px}}
+
+@media(min-width:701px){.home-showcase>.install-panel>.play-store-link{width:190px}.home-showcase>.install-panel>.play-store-link img{width:190px}.home-showcase>.install-panel .studio-credit{margin-top:8px;padding-top:8px}.home-showcase>.install-panel .studio-credit img{width:80px;height:80px;object-fit:contain}}
+
+/* Store branding: original orange app identity. */
+.app-brand img,.home-gallery-header .app-brand img{width:76px!important;height:76px!important;object-fit:contain!important;flex-shrink:0}
+.play-game-icon{width:160px;height:160px;object-fit:contain}
+@media(max-width:700px){.app-brand img,.home-gallery-header .app-brand img{width:68px!important;height:68px!important}.play-game-icon{width:140px;height:140px}}
+
+.home-gallery-header{height:auto!important;grid-template-rows:auto auto!important;align-items:center;row-gap:10px}
+.home-gallery-header .app-brand{height:auto!important;min-height:76px}
+.app-header .app-brand{height:auto!important}
+@media(max-width:700px){.home-gallery-header .app-brand{min-height:68px}.home-gallery-header h1{margin-top:0!important}}
+
+.app-header.blender-nav-header{height:auto!important;min-height:92px!important;padding:8px 24px!important;box-sizing:border-box;align-items:center}
+@media(max-width:700px){.app-header.blender-nav-header{min-height:84px!important;padding:8px 12px!important}}
+
+body:not(:has(.home-showcase)){grid-template-rows:auto minmax(0,1fr) auto!important}
+
+/* Allow the larger app identity to determine the shared header row. */
+.app-header.blender-nav-header{grid-template-rows:auto!important}

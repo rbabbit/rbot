@@ -1,0 +1,6 @@
+.download-gif-preview .download-media{display:grid;gap:8px;align-self:center;width:100%;min-width:0;margin:0}
+.download-gif-preview .download-media picture{position:relative;display:block;width:100%;aspect-ratio:553/326;overflow:hidden}
+.download-gif-preview .download-media img{position:absolute;top:-26.9938650307%;left:0;display:block;width:100%;max-width:none;height:auto;filter:url('/test/phone-black-matte.svg#remove-black')}
+.download-gif-preview .animation-toggle{justify-self:end;min-height:44px;padding:8px 14px;border:1px solid #454545;border-radius:8px;background:#171717;color:#dedede;font-size:16px;line-height:1.25}
+.download-gif-preview .animation-toggle:hover{background:#242424}
+@media(max-width:640px){.download-gif-preview .download-media{margin-top:24px}}

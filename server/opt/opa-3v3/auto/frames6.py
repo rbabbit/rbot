@@ -1,4 +1,5 @@
 import gzip,struct,json,time,re
+from replay_limits import VIEW_LIMIT
 def encode(stream,dest,deadline=None,check=lambda:True):
  meta=[];ids={};prev={};cur={};k=-1;last=time.monotonic();start=0
  rec=struct.Struct('<7H')
@@ -7,7 +8,7 @@ def encode(stream,dest,deadline=None,check=lambda:True):
   def flush():
    nonlocal cur,prev,last
    if not cur or k>72000:raise ValueError('invalid frame')
-   if k%32==0 and dest.stat().st_size>32*1024**2:raise ValueError('size')
+   if k%32==0 and dest.stat().st_size>VIEW_LIMIT:raise ValueError('size')
    if time.monotonic()-last>1:
     last=time.monotonic()
     if not check():raise InterruptedError()

@@ -17,10 +17,15 @@ import threading
 import time
 import zipfile
 from history import History
-from vps_player import Player, gate_source, player_engine
+from rematch import Rematch
+from vps_player import vtol_source, Player, gate_source, player_engine
 from maintenance import prune
 
 APP = Path(__file__).resolve().parent.parent
+import sys
+sys.path.insert(0, str(APP))
+import bot_versions
+VERSION_STORE = APP / 'bot-versions'
 ROOT = Path('/var/lib/opa-3v3')
 PORTS = (2181, 2182)
 # Each decoded chat payload must fit in 255 UTF-8 bytes.
@@ -121,21 +126,43 @@ def configure(profile):
 
 
 def choose_script(home,style,table=None):
-    if style not in ('original','original-repair','gatehold'):
+    if style not in ('original','original-repair','gatehold','vtol'):
         raise ValueError('Unknown RBot style')
     dest=home/'multiplay/skirmish/rbot3.js'
     stage=dest.with_suffix('.next')
-    stage.write_bytes(gate_source() if style=="gatehold" else motion.code(style,table or motion.state(style)['champ']))
+    stage.write_bytes(vtol_source() if style=="vtol" else gate_source() if style=="gatehold" else motion.code(style,table or motion.state(style)['champ']))
     stage.replace(dest)
 
-def launch(port, events, key='opa', style='original-repair'):
-    home = profile_dir(port,key)
-    if key=='rbot':
+def version_profile(port, version):
+    if not version or not bot_versions.exists(version, VERSION_STORE):
+        raise ValueError('Unknown bot version')
+    home = profile_dir(port, 'rbot') / 'versions' / version
+    home.mkdir(parents=True, exist_ok=True)
+    for folder, filename in [('autohost', 'rbot.json'), ('maps', MODES['rbot'][2])]:
+        dest = home / folder
+        dest.mkdir(exist_ok=True)
+        shutil.copyfile(APP / filename, dest / filename)
+    manifest = json.loads((VERSION_STORE / version / 'manifest.json').read_text())
+    challenge = home / 'autohost/rbot.json'
+    config = json.loads(challenge.read_text())
+    config['challenge']['name'] = 'RBot 1v1 - ' + manifest['name']
+    challenge.write_text(json.dumps(config))
+    scripts = home / 'multiplay/skirmish'
+    scripts.mkdir(parents=True, exist_ok=True)
+    for filename in ('rbot3.js', 'rbot3.json'):
+        shutil.copyfile(VERSION_STORE / version / filename, scripts / filename)
+    configure(home / 'config')
+    return home
+
+
+def launch(port, events, key='opa', style='original-repair', version=''):
+    home = version_profile(port, version) if key=='rbot' and version else profile_dir(port,key)
+    if key=='rbot' and not version:
         policy.trim(home)
-        learner=None if style=='gatehold' else motion.Learner(style)
+        learner=None if style=='vtol' else Rematch() if style=='gatehold' else motion.Learner(style)
         choose_script(home,style,learner.table if learner else None)
     else:learner=None
-    paired = key=='rbot' and style in ('original-repair','gatehold')
+    paired = key=='rbot' and not version and style in ('original-repair','gatehold','vtol')
     config=key
     if paired:
         config='sweep-seat'
@@ -180,7 +207,7 @@ def launch(port, events, key='opa', style='original-repair'):
                 with c.stdout:
                     for line in c.stdout:
                         voice.feed(line)
-                        if learner and line.startswith('MOVE5 '):learner.feed(line)
+                        if learner and line.startswith(('MOVE5 ','RBPLAN ')):learner.feed(line)
                         if 'RBot ready request in slot 0' in line:
                             print('Sweep client requested ready in seat 0')
                         if 'RBot loaded in multiplayer slot 0' in line:
@@ -226,8 +253,9 @@ def launch(port, events, key='opa', style='original-repair'):
 
 
 class Room:
-    def __init__(self, port, proc, key='opa'):
+    def __init__(self, port, proc, key='opa', bot_version=''):
         self.key = key
+        self.bot_version = bot_version
         self.registered = self.logged_start = False
         self.started = self.reason = None
         self.names = []
@@ -291,9 +319,12 @@ class Pool:
         self.cycle=cycle.Cycle()
         self.rooms = {}
         self.player = Player()
+        self.version_file = ROOT / 'bot-version'
+        saved = self.version_file.read_text().strip() if self.version_file.exists() else ''
+        self.bot_version = saved if bot_versions.exists(saved, VERSION_STORE) else ''
         self.style_file=ROOT/'rbot-style'
         self.style=self.style_file.read_text().strip() if self.style_file.exists() else 'original-repair'
-        if self.style not in ('original','original-repair','gatehold'):self.style='original-repair'
+        if self.style not in ('original','original-repair','gatehold','vtol'):self.style='original-repair'
         self.stopping = False
         self.delay = ROOT / 'retry-after'
         self.retry = float(self.delay.read_text()) if self.delay.exists() else 0
@@ -305,8 +336,8 @@ class Pool:
         self.history.publish(self.public_file)
         self.revision = os.urandom(12).hex()
 
-    def control(self, action, key=None, style='original-repair'):
-        if style not in ('original','original-repair','gatehold'):raise ValueError('Unknown style')
+    def control(self, action, key=None, style='original-repair', bot_version=None):
+        if style not in ('original','original-repair','gatehold','vtol'):raise ValueError('Unknown style')
         if action=='scan':
             self.player.scan()
             return
@@ -328,7 +359,13 @@ class Pool:
         if not enabled:
             key = self.key
         if enabled and key=='rbot':
-            if self.rooms and style!=self.style:raise BlockingIOError()
+            selected = self.bot_version if bot_version is None else bot_version
+            if not bot_versions.exists(selected, VERSION_STORE):raise ValueError('Unknown bot version')
+            if self.rooms and (style!=self.style or selected!=self.bot_version):raise BlockingIOError()
+            version_tmp = self.version_file.with_suffix('.next')
+            version_tmp.write_text(selected)
+            version_tmp.replace(self.version_file)
+            self.bot_version = selected
             tmp=self.style_file.with_suffix('.next')
             tmp.write_text(style)
             tmp.replace(self.style_file)
@@ -348,9 +385,9 @@ class Pool:
         self.tick()
 
     def dashboard(self, page=0):
-        return dict(self.history.page(page), evaluation=self.cycle.phase, movement=motion.summary(), style=self.style, player=self.player.snapshot(), enabled=self.enabled, selected=self.key,
+        return dict(self.history.page(page), evaluation=self.cycle.phase, movement=motion.summary(), style=self.style, botVersion=self.bot_version, versions=bot_versions.catalog(VERSION_STORE), player=self.player.snapshot(), enabled=self.enabled, selected=self.key,
                     version=self.revision, retry=self.retry if time.time()<self.retry else None,
-                    rooms=[dict(port=r.port, key=r.key, phase='closing' if r.stop_at else
+                    rooms=[dict(port=r.port, key=r.key, botVersion=r.bot_version, phase='closing' if r.stop_at else
                                 'loading' if r.phase=='playing' and not r.started else r.phase,
                                 players=r.players, ready=r.ready, spectators=r.spectators,
                                 registered=bool(r.lobby)) for r in self.rooms.values()])
@@ -369,7 +406,8 @@ class Pool:
             return
         port = next(p for p in PORTS if p not in self.rooms)
         try:
-            self.rooms[port] = Room(port, launch(port, self.events, self.key, self.style), self.key)
+            version = self.bot_version if self.key == 'rbot' else ''
+            self.rooms[port] = Room(port, launch(port, self.events, self.key, self.style, version), self.key, version)
         except OSError as exc:
             print('Launch failed', exc)
             self.defer(60)

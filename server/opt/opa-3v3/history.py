@@ -20,6 +20,7 @@ class History:
                 played INTEGER, closed INTEGER, result TEXT);
             CREATE TABLE IF NOT EXISTS rosters(game INTEGER PRIMARY KEY, names TEXT NOT NULL,
                 winners INTEGER NOT NULL DEFAULT 0);
+            CREATE TABLE IF NOT EXISTS bot_versions(game INTEGER PRIMARY KEY, version TEXT NOT NULL);
         """)
 
     def recover(self):
@@ -36,6 +37,9 @@ class History:
         if not room.registered:
             self.db.execute('INSERT OR IGNORE INTO games(lobby,map,port,hosted) VALUES(?,?,?,?)',
                             (room.lobby, room.key, room.port, int(time.time())))
+            if getattr(room, 'bot_version', ''):
+                self.db.execute('INSERT OR IGNORE INTO bot_versions(game,version) SELECT id,? FROM games WHERE lobby=?',
+                                (room.bot_version, room.lobby))
             room.registered = True
         if room.started and not room.logged_start:
             self.db.execute('UPDATE games SET played=? WHERE lobby=?', (room.started, room.lobby))
@@ -62,8 +66,11 @@ class History:
 
     def page(self, page):
         total, played = self.db.execute('SELECT COUNT(*),COUNT(played) FROM games').fetchone()
-        rows = self.db.execute('''SELECT id,map,port,hosted,played,closed,result,names,winners
-                                  FROM games LEFT JOIN rosters ON games.id=game ORDER BY hosted DESC,id DESC LIMIT 10 OFFSET ?''',
+        rows = self.db.execute('''SELECT games.id,map,port,hosted,played,closed,result,names,winners,
+                                  bot_versions.version AS botVersion
+                                  FROM games LEFT JOIN rosters ON games.id=rosters.game
+                                  LEFT JOIN bot_versions ON games.id=bot_versions.game
+                                  ORDER BY hosted DESC,games.id DESC LIMIT 10 OFFSET ?''',
                                (page*10,))
         wins, losses = self.db.execute('''SELECT COUNT(CASE WHEN winners=1 THEN 1 END),
                   COUNT(CASE WHEN winners=2 THEN 1 END) FROM rosters JOIN games ON games.id=game

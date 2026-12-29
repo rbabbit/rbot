@@ -1,0 +1,35 @@
+.history-list{margin:6px 0 12px;max-width:100%;overflow-wrap:anywhere}
+.history-list details{border-bottom:1px solid #33464b}
+.history-list summary{padding:11px 6px;display:grid;align-items:center;grid-template-columns:16px minmax(0,1fr) minmax(0,1.6fr) minmax(110px,.6fr) minmax(94px,.45fr);gap:10px;cursor:pointer}
+.history-list summary::-webkit-details-marker{display:none}
+.history-list summary:before{content:'▸';color:#ffc274}
+.history-list details[open] summary:before{content:'▾'}
+.history-list summary strong,.history-list .history-tech strong{color:#ffcd90}
+.history-list summary span:last-child{text-align:right}
+.history-list summary:hover,.history-list details[open]{background:#1a282c}
+.history-list .history-detail{padding:0 18px 14px}
+.history-list .history-score{overflow:auto}
+.history-list table{width:100%;text-align:right;border-collapse:collapse;font:inherit;color:inherit}
+.history-list th,.history-list td{padding:6px;border-bottom:1px solid #385156;text-align:right}
+.history-list th:first-child,.history-list td:first-child{text-align:left}
+.history-list .history-tech{margin-top:8px;line-height:1.65}
+.history-list p{margin:6px 0}
+.history-list>button{margin:8px 6px 0 0}
+@media(max-width:720px){
+.history-list summary{grid-template-columns:13px minmax(0,1fr) auto;gap:5px;font-size:14px}
+.history-list summary span:first-of-type{grid-area:2/2}
+.history-list summary span:last-child{grid-area:1/3}
+.history-list summary span:nth-of-type(2){grid-area:2/3;text-align:right}
+.history-list .history-detail{padding:4px}
+.history-list td,.history-list th{font-size:13px;padding:4px}
+.history-list td button{font-size:13px;padding:4px;white-space:normal}
+}
+
+.ca-activity .ca-periods{flex-wrap:wrap}
+.ca-activity .ca-periods button{white-space:nowrap}
+@media(max-width:720px){
+ .ca-activity .ca-periods{justify-content:flex-start;row-gap:6px}
+ .ca-activity .ca-periods button{flex:1 0 auto}
+ .ca-activity .ca-list,.ca-activity .ca-toolbar,.ca-activity .ca-summary{min-width:0}
+ .ca-activity .ca-summary{flex-wrap:wrap}
+}

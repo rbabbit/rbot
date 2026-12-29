@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="553" height="466" viewBox="0 0 553 466">
+  <defs>
+    <filter id="remove-black" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" result="luminance-matte" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0.2126 0.7152 0.0722 0 0"/>
+      <feComponentTransfer in="luminance-matte" result="key">
+        <feFuncA type="linear" slope="255" intercept="-4"/>
+      </feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="key" operator="in"/>
+    </filter>
+  </defs>
+</svg>

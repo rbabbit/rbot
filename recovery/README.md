@@ -13,6 +13,12 @@ From the repository root, use Python 3.12 or newer without optimisation. Allow a
 
 For an isolated smoke test, build with docker build -t rbot-check recovery and run docker run --rm --network none -v "$PWD:/repo:ro" rbot-check. The smoke test uses a disposable path, creates the map profiles, exercises synthetic host and join events with factory policy, checks the saved champion separately and starts binaries with --version. It never opens a lobby.
 
+## Website and archive settings
+
+The staging command also checks public-site.json and the public-site.part files. It puts the main site under srv/wz2100/releases/website-googleplay-20261207T215501Z/public and the bot UI and supplemental assets under srv/wz2100/public. Use both directories. The Caddy site blocks are in etc/caddy/wz2100.uk.caddy. Review imports, authentication and DNS before enabling the site. Restore the APK and data payloads from the separate Android distribution backup.
+
+Restore private settings outside Git. Configure WZ_EXCLUDED_IP for Caddy traffic filtering, WZ_REPLAY_STORAGE_HOST for the rbbox and rbfetch units and WZ_SOURCEFORGE_ACCOUNT for the optional mirroring service. Restore the corresponding authorised keys, known hosts and Caddy user files privately. The archive uses 768 MiB and its 4D view ceiling is 96 MiB. Review service users, state directories and secrets before installation. The following RBot commands predate the website and statistics services and only cover the RBot stack. Never copy the entire set of units over a live host.
+
 ## Clean installation only
 
 Review the staged files before copying. Run these commands as root on a fresh machine only. Keep networking restricted until authentication, hosting preferences and storage are checked. If recovering old results, first follow the data section below.
@@ -30,7 +36,7 @@ Review the staged files before copying. Run these commands as root on a fresh ma
     test ! -e /var/lib/rblab.img
     test ! -e /var/lib/rbarchive.img
     truncate -s 128M /var/lib/rblab.img
-    truncate -s 152M /var/lib/rbarchive.img
+    truncate -s 768M /var/lib/rbarchive.img
     chmod 600 /var/lib/rblab.img /var/lib/rbarchive.img
     mkfs.ext4 -q -F /var/lib/rblab.img
     mkfs.ext4 -q -F /var/lib/rbarchive.img
@@ -69,7 +75,7 @@ Confirm /lobby requires authentication, both rooms are off, /bot and /bot/result
 
 ## Private data and Hetzner
 
-This snapshot restores the application and aggregate movement state. It excludes private keys, passwords, live profiles, chats, match databases, logs, replays and private player records. The full non-RBot site and unrelated VPS services are outside this snapshot.
+This snapshot restores the application and aggregate movement state. It excludes private keys, passwords, live profiles, chats, match databases, logs, replays and private player records. The public site is included. Unrelated VPS services, download APKs, data chunks and site verification files are outside this snapshot.
 
 For continuity, maintain a separate encrypted, consistent backup of /var/lib/opa-3v3/lobby.sqlite3 (use SQLite backup), /var/lib/rbarchive/verified.json, public/*.json.gz, any eligible unsynced .zip and .r4 files, and newer learning state. Restore these together under the corresponding paths after mounting and before starting services. Preserve ownership, file permissions and match IDs. The publisher rebuilds public indexes and listed markers. The Storage Box alone cannot recover the database, timestamps and result associations. If history is lost, start with a separate empty archive namespace to avoid reusing match IDs against an old ledger.
 

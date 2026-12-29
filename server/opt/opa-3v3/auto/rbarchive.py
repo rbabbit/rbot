@@ -6,6 +6,7 @@ PUBLIC=ROOT/'public'
 LAB=Path('/var/lib/rblab')
 HOME=Path('/var/lib/opa-3v3')
 M=1024**2
+from replay_limits import VIEW_LIMIT
 FIELDS='kills droidsBuilt droidsLost structureKills structuresBuilt structuresLost recentPowerWon recentPowerLost researchComplete recentResearchPerformance recentResearchPotential'.split()
 def atomic(path,data):
  tmp=path.with_suffix(path.suffix+'.writing')
@@ -52,7 +53,7 @@ def cleanup(now,need=0):
  files=sorted(PUBLIC.glob('*.zip'),key=lambda p:p.stat().st_mtime)
  db=verified()
  for p in files:
-  if shutil.disk_usage(ROOT).free>=42*M+need:break
+  if shutil.disk_usage(ROOT).free>=VIEW_LIMIT+10*M+need:break
   evict(p,db)
  for p in ROOT.glob('*.failed4'):
   if not (PUBLIC/(p.stem+'.zip')).is_file():p.unlink()
@@ -73,11 +74,15 @@ def archive(path,row,now,recover):
  stats=PUBLIC/f'{i}.json.gz'
  if type(elapsed) is not int or elapsed<0:raise ValueError('invalid replay clock')
  if elapsed<MIN_SECONDS*1000:
+  if path.parents[3].name=="versions":return # leave short recordings to the profile rotation
   if stats.exists() and not short_replay(dest):raise ValueError('duration conflict')
   if not closed or path.is_symlink() or path.read_bytes()!=raw:return
   path.unlink()
   stats.unlink(missing_ok=True)
   return
+ if stats.is_file() and not stats.is_symlink():
+  with gzip.open(stats,'rb') as f:seconds=json.loads(f.read(4194304))['duration']
+  if type(seconds) is not int or abs(seconds-elapsed/1000)>5:raise ValueError('replay duration mismatch')
  if recover and not stats.exists():
   src=recover/(path.stem+'.json')
   if src.exists():
@@ -161,6 +166,20 @@ def publish_listed(index, rows):
  data=encode(results)
  if not feed.exists() or feed.read_bytes()!=data:atomic(feed,data)
 
+def replay_folders(port):
+ # Match host.version_profile and bot_versions.ID, plus pre-version profiles.
+ for root in (LAB/str(port),HOME/str(port)/'rbot'):
+  if root.is_symlink() or not root.is_dir():continue
+  versions=root/'versions'
+  bases=[root]
+  if versions.is_dir() and not versions.is_symlink():
+   bases.extend(p for p in versions.iterdir() if re.fullmatch(r'[0-9a-f]{32}',p.name)
+                and not p.is_symlink() and p.is_dir())
+  for base in bases:
+   folder=base/'replay'/'multiplay'
+   if not folder.parent.is_symlink() and not folder.is_symlink() and folder.is_dir():
+    yield folder
+
 def maintain(recover=None):
  if not ROOT.is_mount():raise OSError('No dedicated volume')
  now=time.time()
@@ -171,8 +190,8 @@ def maintain(recover=None):
   rows=db.execute("select id,port,played,closed,names,winners from games join rosters on id=game where map='rbot' and result='Finished' and closed is not null and played is not null").fetchall()
   db.close()
   for port in [2181,2182]:
-   for base in [LAB/str(port),HOME/str(port)/'rbot']:
-    for path in (base/'replay/multiplay').glob('*_multiplay_p*.wzrp'):
+   for folder in replay_folders(port):
+    for path in folder.glob('*_multiplay_p*.wzrp'):
      if path.is_symlink() or not path.is_file() or not path.stat().st_size:continue
      try:
       ts=datetime.datetime.strptime(path.name[:15],'%Y%m%d_%H%M%S').replace(tzinfo=datetime.timezone.utc).timestamp()

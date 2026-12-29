@@ -1,0 +1,16 @@
+[Unit]
+Description=Warzone website download counter
+After=caddy.service
+
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/usr/bin/python3 /opt/wz2100-counter/download_counter.py --db /var/lib/wz2100-counter/counter.sqlite3 --logs-directory /var/log/wz2100-counter --output /srv/wz2100/public/downloads/warzone/count.json --release-feed /srv/wz2100/public/downloads/warzone/latest.json
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/wz2100-counter /srv/wz2100/public/downloads/warzone
+RestrictAddressFamilies=AF_UNIX
+MemoryMax=128M
+TimeoutStartSec=45

@@ -8,6 +8,22 @@ def require(ok, msg):
         raise ValueError(msg)
 def digest(b):
     return hashlib.sha256(b).hexdigest()
+def stage_public(root):
+    import io, zipfile
+    index = json.loads((here/'public-site.json').read_bytes())
+    archive = b''.join(p.read_bytes() for p in sorted(here.glob('public-site.part*')))
+    require(digest(archive)==index['sha256'], 'public archive')
+    with zipfile.ZipFile(io.BytesIO(archive)) as z:
+        require(sorted(z.namelist())==sorted(index['entries']), 'public site file list')
+        for name,(sha,mode) in index['entries'].items():
+            target = root/name
+            require(target.resolve().is_relative_to(root) and not target.exists(), name)
+            b = z.read(name)
+            require(digest(b)==sha, name)
+            target.parent.mkdir(parents=True,exist_ok=True)
+            target.write_bytes(b)
+            target.chmod(mode)
+    print('Verified',len(index['entries']),'generated pages and artwork')
 def stage(root):
     root = root.resolve()
     require(root != Path('/') and not root.exists(), 'Use a new staging directory')
@@ -24,6 +40,7 @@ def stage(root):
         target.parent.mkdir(parents=True,exist_ok=True)
         target.write_bytes(data)
         target.chmod(mode)
+    stage_public(root)
     app = root/'opt/opa-3v3'
     player = root/'opt/rbot-player47'
     (player/'mode.lock').touch()

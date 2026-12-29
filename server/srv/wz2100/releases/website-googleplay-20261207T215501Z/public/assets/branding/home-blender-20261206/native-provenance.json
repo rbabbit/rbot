@@ -1,0 +1,246 @@
+{
+  "nativeCommit": "7d3d8e51a61ceee89e6bf672a41337e1a9cd7392",
+  "purpose": "Provenance for underlying native asset copies; the promotional renders use the tank, HQ and power models described in NOTICE.txt.",
+  "sourceFiles": [
+    {
+      "nativePath": "data/base/structs/blhq.pie",
+      "sha256": "da15de4b4dad767bd7d28382039a4483a11aacb40d70527ac6c05a80448f8917",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/structs/blhq.pie"
+    },
+    {
+      "nativePath": "data/base/structs/blbhq.pie",
+      "sha256": "36a3c9bbb72d8e44fea1b8df607a849fd9cf65baf9198d7b9bef467f526bbf30",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/structs/blbhq.pie"
+    },
+    {
+      "nativePath": "data/base/structs/blfact0.pie",
+      "sha256": "24ce6890efeb4ac1cf113573cc3680f1de8718b0b9672f85cddb9ffee3f2bcb5",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/structs/blfact0.pie"
+    },
+    {
+      "nativePath": "data/base/structs/blbfact.pie",
+      "sha256": "f05aa5f6e6d7067e20edf442116aa408ffd950caaadaf61339754bacc08b282d",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/structs/blbfact.pie"
+    },
+    {
+      "nativePath": "data/base/structs/blpower0.pie",
+      "sha256": "19daa71e9de51a9cd94a451080c1456015863477acea3841457b5f17fa87b749",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/structs/blpower0.pie"
+    },
+    {
+      "nativePath": "data/base/structs/blbpower.pie",
+      "sha256": "32d2a807ef16d18a58d667d92f17947ad9c6449cccdbfbd3feef67791ef554fb",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/structs/blbpower.pie"
+    },
+    {
+      "nativePath": "data/base/structs/blresch0.pie",
+      "sha256": "9499ad8e048150983508c0b0a856678ebe840604b8d2cf3fe9e4cb32c3bb52d3",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/structs/blresch0.pie"
+    },
+    {
+      "nativePath": "data/base/structs/blbresch.pie",
+      "sha256": "e1f1c1ff5ebbe1a074da633a01f8547915f0a112518ae2626bdc09a8ea5e4bae",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/structs/blbresch.pie"
+    },
+    {
+      "nativePath": "data/base/structs/blguardm.pie",
+      "sha256": "fe1f5c53403a90f0ffe5a2f1fa9334ef34ea8344cc2383b13eda6305fad9c46a",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/structs/blguardm.pie"
+    },
+    {
+      "nativePath": "data/base/structs/blguard1.pie",
+      "sha256": "03e3e298d4dd0137834d87c7abab42e38a9547d540a2547740dcc2228f3a0d3d",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/structs/blguard1.pie"
+    },
+    {
+      "nativePath": "data/base/structs/blpilbox.pie",
+      "sha256": "0d5934d4ac65b8a0107d8e182760cfee29a9ac16e33d907939a0c8f048d70478",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/structs/blpilbox.pie"
+    },
+    {
+      "nativePath": "data/base/structs/blwallh.pie",
+      "sha256": "86307254c97745fb89d2f054edfcd99eeb59082daab8fe64a921f9175cb3ece7",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/structs/blwallh.pie"
+    },
+    {
+      "nativePath": "data/base/structs/blwallc1.pie",
+      "sha256": "2d07e5361bbaec18a7cfcf1c941aa7a89e7936706b1c4c43c7a6c4ccd5744c6f",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/structs/blwallc1.pie"
+    },
+    {
+      "nativePath": "data/base/structs/miupbase.pie",
+      "sha256": "f2232ec2caac6734b1211509edca198287388d7cf279e66ccee2e0a446897b36",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/structs/miupbase.pie"
+    },
+    {
+      "nativePath": "data/base/components/bodies/drlbod01.pie",
+      "sha256": "2eaee6532f813c5afb8ea7378aca43fa7020f47938e34d5c251674b24187663b",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/components/bodies/drlbod01.pie"
+    },
+    {
+      "nativePath": "data/base/components/prop/prlwhl1.pie",
+      "sha256": "c9c85c579a851354ea29844cd4a493a7d3c626449b0fb43e267732eba1dbf4da",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/components/prop/prlwhl1.pie"
+    },
+    {
+      "nativePath": "data/base/components/prop/prlrwhl1.pie",
+      "sha256": "a1751be0e3cdbe52eff22339f3dcc4ee7225d9bac6a2461574e9e1637a979068",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/components/prop/prlrwhl1.pie"
+    },
+    {
+      "nativePath": "data/base/components/weapons/trlcon.pie",
+      "sha256": "fb5b72109c5dd87a7b805a65d6fc66d7683e507689d9240d3ba979c1e39b6411",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/components/weapons/trlcon.pie"
+    },
+    {
+      "nativePath": "data/base/components/weapons/trlsnsr1.pie",
+      "sha256": "dc67bf0d125dfd38eb8cc2a2ddd8a313fefa7ad8b5aadfc6580a1a2837f09cfd",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/components/weapons/trlsnsr1.pie"
+    },
+    {
+      "nativePath": "data/base/components/weapons/gnlsnsr1.pie",
+      "sha256": "06679079da4c0f47c3cd2bd2587e69435136d2e152b8f545e64fc2b5c97ed48e",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/components/weapons/gnlsnsr1.pie"
+    },
+    {
+      "nativePath": "data/base/components/weapons/trmmg.pie",
+      "sha256": "7af3cbabdabc10179ab1718cfa603a52df51a290972e82b81af550969bb901bf",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/components/weapons/trmmg.pie"
+    },
+    {
+      "nativePath": "data/base/components/weapons/gnmmg1.pie",
+      "sha256": "0fb814b2fd959a900966103dfd31e5a03ec9a8f8c527538554007b66ca5200ff",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/components/weapons/gnmmg1.pie"
+    },
+    {
+      "nativePath": "data/base/components/bodies/drhbod11.pie",
+      "sha256": "2c36d4efe546c611d5867c4a73f39d14255fff58f4b64f4e0e65cef14824f605",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/components/bodies/drhbod11.pie"
+    },
+    {
+      "nativePath": "data/base/components/prop/prhrtrk3.pie",
+      "sha256": "189aca95ea2e46d7237d382acd399ddc6900557fa496442b058a072102d72ff9",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/components/prop/prhrtrk3.pie"
+    },
+    {
+      "nativePath": "data/base/components/prop/prhtrk3.pie",
+      "sha256": "cc80cceed680a9e4c4d7f9232840ef4895f54c4be7722b2bbf30daec5f367161",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/components/prop/prhtrk3.pie"
+    },
+    {
+      "nativePath": "data/base/components/weapons/gnhcan.pie",
+      "sha256": "a698424cc3ba3f339b371887bf4f7e0d7d1038e8cbfe661ba1cdb6c84840453a",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/components/weapons/gnhcan.pie"
+    },
+    {
+      "nativePath": "data/base/components/weapons/trhcan.pie",
+      "sha256": "d76f4a471bd0b7a736aa9c0cefd60055eb13da4e502a2bd0aa8d86e8d88b7e51",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/components/weapons/trhcan.pie"
+    },
+    {
+      "nativePath": "data/base/texpages/page-10-laboratories.png",
+      "sha256": "c0806548623a88b8a335a26889002f2a9a1859a5f95752a648001d0293bed85f",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/texpages/page-10-laboratories.png"
+    },
+    {
+      "nativePath": "data/base/texpages/page-12-player-buildings.png",
+      "sha256": "a5bbf7f4dbe371d6d2565a3f2556632f22684aca35762d356eb553e21ed6e64f",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/texpages/page-12-player-buildings.png"
+    },
+    {
+      "nativePath": "data/base/texpages/page-14-droid-hubs.png",
+      "sha256": "f215c7bb69ee657e9128d0989b59db97c647dfe7d8cf1d979515f02b9ceda182",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/texpages/page-14-droid-hubs.png"
+    },
+    {
+      "nativePath": "data/base/texpages/page-16-droid-drives.png",
+      "sha256": "e4a7698e3fee2475905ed1f8979cf902173210ce0eb42e14c3fb2f94243e5400",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/texpages/page-16-droid-drives.png"
+    },
+    {
+      "nativePath": "data/base/texpages/page-17-droid-weapons.png",
+      "sha256": "91dc082ee142d52f83b2979c8614c63e8acab45b229f65d0b92dea1937e5e121",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/texpages/page-17-droid-weapons.png"
+    },
+    {
+      "nativePath": "data/base/texpages/page-34-buildings.png",
+      "sha256": "9d3ad55368361ae6b7a04f96568297c55477655ab8baffc8c59eefbf8837a50b",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/texpages/page-34-buildings.png"
+    },
+    {
+      "nativePath": "data/base/texpages/page-7-barbarians-arizona.png",
+      "sha256": "5f3f34009fcdc8d7ea5ff60290464638655c4c87f1fb5920b47351043c33f598",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/texpages/page-7-barbarians-arizona.png"
+    },
+    {
+      "nativePath": "data/base/texpages/page-8-player-buildings-bases.png",
+      "sha256": "95641964272ea3be1c0d2f73f446940998208a63b3c3e5d5fb0178bba966abda",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/texpages/page-8-player-buildings-bases.png"
+    },
+    {
+      "nativePath": "data/base/texpages/page-9-player-buildings-bases.png",
+      "sha256": "49208f7603c55c38189a98b47f837285f1fea7ea9dcaa89ecfc58d2a5e6b2c13",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/texpages/page-9-player-buildings-bases.png"
+    },
+    {
+      "nativePath": "COPYING",
+      "sha256": "e6d6a009505e345fe949e1310334fcb0747f28dae2856759de102ab66b722cb4",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/COPYING"
+    },
+    {
+      "nativePath": "COPYING.README",
+      "sha256": "3f0ff94d5e06172b571e77fda97a263eb8ba62f186333f60d8cacd50106cb5c0",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/COPYING.README"
+    },
+    {
+      "nativePath": "COPYING.NONGPL",
+      "sha256": "0c57f9f5d95df3c4e562e134831680bf6902a1c2381bd162f2214179a07b9302",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/COPYING.NONGPL"
+    },
+    {
+      "nativePath": "data/mp/stats/structure.json",
+      "sha256": "8b9473d9b84c615a46b8575725ac7866bb9462716bbd3be044ab806eba3c02b6",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/mp/stats/structure.json"
+    },
+    {
+      "nativePath": "data/mp/stats/body.json",
+      "sha256": "8b7e481d51a18914cb93795df0efd6d50039ba7dcfe1b8abae7ef66a71257762",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/mp/stats/body.json"
+    },
+    {
+      "nativePath": "data/mp/stats/propulsion.json",
+      "sha256": "d262c0a9a3faf1f844e8a83da73c35e31547d676afce6f0643b678bf8e3b67fc",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/mp/stats/propulsion.json"
+    },
+    {
+      "nativePath": "data/mp/stats/construction.json",
+      "sha256": "3473b8c49afa3b5cea7a869720a92509b996b47fbfa0c9709244b011caeaac18",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/mp/stats/construction.json"
+    },
+    {
+      "nativePath": "data/mp/stats/sensor.json",
+      "sha256": "b38853aeca4ac24147ad392ee35c6a7be72119c5afbc51e7dd6b149b07203ae7",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/mp/stats/sensor.json"
+    },
+    {
+      "nativePath": "data/mp/stats/weapons.json",
+      "sha256": "c53074a43b5c9cf28ca46fcc49123bbc6144890a3f8a302fc688e93aee80b234",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/mp/stats/weapons.json"
+    },
+    {
+      "nativePath": "doc/PIE.md",
+      "sha256": "304b090375926676ca3982f8f35ef727bda6273b49d06f2f1a495377a3a478d5",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/doc/PIE.md"
+    },
+    {
+      "nativePath": "data/base/components/weapons/misensor.pie",
+      "sha256": "e602459100d214e50819af78273ef4d79247583f8858624a300e41d483b0a279",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/components/weapons/misensor.pie"
+    },
+    {
+      "nativePath": "data/base/structs/miupdish.pie",
+      "sha256": "6759f3ca6d4aa71256dbcf2471d3004f94184fb47aab9fb55cd9398799a0ed68",
+      "upstreamUrl": "https://github.com/Warzone2100/warzone2100/blob/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base/structs/miupdish.pie"
+    }
+  ]
+}

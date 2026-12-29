@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /stats
+Disallow: /api/
+
+Sitemap: https://wz2100.uk/sitemap.xml

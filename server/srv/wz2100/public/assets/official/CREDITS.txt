@@ -1,0 +1,48 @@
+Warzone 2100 official image credits
+
+Copyright Warzone 2100 Project and contributors.
+The equipment images are from the official Warzone 2100 Stats Guide.
+They were converted to WebP losslessly at original dimensions and transparency.
+Their names were independently checked against the Warzone 2100 4.7.0 game data.
+The desktop screenshot is the original supplied WebP from wz2100.net.
+The corresponding GPL license texts accompany the images.
+
+machinegun.webp
+GPL-2.0 (official Stats Guide COPYING)
+https://github.com/Warzone2100/stats-guide/blob/b39df63e4b80c02c9c63b7dce105346a5cfd2b60/wz2100-database-project/img/data_icons/Weapon/Machinegun.gif
+
+medium-cannon.webp
+GPL-2.0 (official Stats Guide COPYING)
+https://github.com/Warzone2100/stats-guide/blob/b39df63e4b80c02c9c63b7dce105346a5cfd2b60/wz2100-database-project/img/data_icons/Weapon/Medium%20Cannon.gif
+
+lancer.webp
+GPL-2.0 (official Stats Guide COPYING)
+https://github.com/Warzone2100/stats-guide/blob/b39df63e4b80c02c9c63b7dce105346a5cfd2b60/wz2100-database-project/img/data_icons/Weapon/Lancer.gif
+
+howitzer.webp
+GPL-2.0 (official Stats Guide COPYING)
+https://github.com/Warzone2100/stats-guide/blob/b39df63e4b80c02c9c63b7dce105346a5cfd2b60/wz2100-database-project/img/data_icons/Weapon/Howitzer.gif
+
+factory.webp
+GPL-2.0 (official Stats Guide COPYING)
+https://github.com/Warzone2100/stats-guide/blob/b39df63e4b80c02c9c63b7dce105346a5cfd2b60/wz2100-database-project/img/data_icons/Structures/A0LightFactory.gif
+
+research-facility.webp
+GPL-2.0 (official Stats Guide COPYING)
+https://github.com/Warzone2100/stats-guide/blob/b39df63e4b80c02c9c63b7dce105346a5cfd2b60/wz2100-database-project/img/data_icons/Structures/A0ResearchFacility.gif
+
+power-generator.webp
+GPL-2.0 (official Stats Guide COPYING)
+https://github.com/Warzone2100/stats-guide/blob/b39df63e4b80c02c9c63b7dce105346a5cfd2b60/wz2100-database-project/img/data_icons/Structures/A0PowerGenerator.gif
+
+oil-derrick.webp
+GPL-2.0 (official Stats Guide COPYING)
+https://github.com/Warzone2100/stats-guide/blob/b39df63e4b80c02c9c63b7dce105346a5cfd2b60/wz2100-database-project/img/data_icons/Structures/A0ResourceExtractor.gif
+
+sensor-tower.webp
+GPL-2.0 (official Stats Guide COPYING)
+https://github.com/Warzone2100/stats-guide/blob/b39df63e4b80c02c9c63b7dce105346a5cfd2b60/wz2100-database-project/img/data_icons/Structures/Sensor%20Tower.gif
+
+pc-base-build.webp
+GPL-3.0 (official website repository LICENSE)
+https://github.com/Warzone2100/wz2100.net/blob/122f0fca32e8161ad27a6107428784e8dcf3d7ef/themes/wz2100net/static/img/screenshots/base_build.webp

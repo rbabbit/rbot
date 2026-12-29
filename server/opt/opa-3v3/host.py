@@ -13,12 +13,14 @@ import subprocess
 import threading
 import time
 import zipfile
+import bot_versions
 from history import History
 from vps_player import Player
 from maintenance import prune
 
 APP = Path(__file__).resolve().parent
 ROOT = Path('/var/lib/opa-3v3')
+VERSION_STORE = APP / 'bot-versions'
 PORTS = (2181, 2182)
 # Each decoded chat payload must fit in 255 UTF-8 bytes.
 BORDER = '═' * 36
@@ -126,9 +128,31 @@ def choose_script(home,style):
     shutil.copyfile(src,stage)
     stage.replace(dest)
 
-def launch(port, events, key='opa', style='current'):
-    home = profile_dir(port,key)
-    if key=='rbot':choose_script(home,style)
+def version_profile(port, version):
+    if not bot_versions.exists(version, VERSION_STORE) or not version:
+        raise ValueError('Unknown bot version')
+    home = profile_dir(port, 'rbot') / 'versions' / version
+    home.mkdir(parents=True, exist_ok=True)
+    for folder, filename in [('autohost', 'rbot.json'), ('maps', MODES['rbot'][2])]:
+        dest = home / folder
+        dest.mkdir(exist_ok=True)
+        shutil.copyfile(APP / filename, dest / filename)
+    manifest = json.loads((VERSION_STORE / version / 'manifest.json').read_text())
+    challenge = home / 'autohost/rbot.json'
+    config = json.loads(challenge.read_text())
+    config['challenge']['name'] = 'RBot 1v1 - ' + manifest['name']
+    challenge.write_text(json.dumps(config))
+    scripts = home / 'multiplay/skirmish'
+    scripts.mkdir(parents=True, exist_ok=True)
+    for filename in ('rbot3.js', 'rbot3.json'):
+        shutil.copyfile(VERSION_STORE / version / filename, scripts / filename)
+    configure(home / 'config')
+    return home
+
+
+def launch(port, events, key='opa', style='current', version=''):
+    home = version_profile(port, version) if key == 'rbot' and version else profile_dir(port,key)
+    if key=='rbot' and not version:choose_script(home,style)
     humans = 1 if key == 'rbot' else MODES[key][4]
     p = subprocess.Popen([str(APP / 'wz'), f'--datadir={APP}/data', f'--configdir={home}',
                           f'--autohost={key}.json', f'--gameport={port}', f'--startplayers={humans}',
@@ -137,7 +161,7 @@ def launch(port, events, key='opa', style='current'):
                          stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                          text=True, errors='replace', bufsize=1)
 
-    learner=Learner() if key=="rbot" and style=="aggressive" else None
+    learner=Learner() if key=="rbot" and style=="aggressive" and not version else None
     def read():
         with p.stdout:
             for line in p.stdout:
@@ -151,8 +175,9 @@ def launch(port, events, key='opa', style='current'):
 
 
 class Room:
-    def __init__(self, port, proc, key='opa'):
+    def __init__(self, port, proc, key='opa', bot_version=''):
         self.key = key
+        self.bot_version = bot_version
         self.registered = self.logged_start = False
         self.started = self.reason = None
         self.names = []
@@ -199,6 +224,9 @@ class Pool:
         self.player = Player()
         self.style_file=ROOT/'rbot-style'
         self.style='aggressive' if self.style_file.exists() and self.style_file.read_text()=='aggressive' else 'current'
+        self.version_file = ROOT / 'bot-version'
+        saved = self.version_file.read_text().strip() if self.version_file.exists() else ''
+        self.bot_version = saved if bot_versions.exists(saved, VERSION_STORE) else ''
         self.stopping = False
         self.delay = ROOT / 'retry-after'
         self.retry = float(self.delay.read_text()) if self.delay.exists() else 0
@@ -210,8 +238,15 @@ class Pool:
         self.history.publish(self.public_file)
         self.revision = os.urandom(12).hex()
 
-    def control(self, action, key=None, style='current'):
-        if style not in ('current','aggressive'):raise ValueError('Unknown style')
+    def control(self, action, key=None, style='current', bot_version=None):
+        if action == 'join':
+            if style not in ('current','aggressive','original','original-repair','gatehold','vtol'):
+                raise ValueError('Unknown style')
+        elif action != 'host' or key != 'rbot' or bot_version:
+            style = 'current'
+        else:
+            style = {'original':'current', 'original-repair':'aggressive'}.get(style, style)
+            if style not in ('current','aggressive'):raise ValueError('Unknown style')
         if action=='scan':
             self.player.scan()
             return
@@ -232,7 +267,13 @@ class Pool:
         if not enabled:
             key = self.key
         if enabled and key=='rbot':
-            if self.rooms and style!=self.style:raise BlockingIOError()
+            selected = self.bot_version if bot_version is None else bot_version
+            if not bot_versions.exists(selected, VERSION_STORE):raise ValueError('Unknown bot version')
+            if self.rooms and (style!=self.style or selected!=self.bot_version):raise BlockingIOError()
+            version_tmp = self.version_file.with_suffix('.next')
+            version_tmp.write_text(selected)
+            version_tmp.replace(self.version_file)
+            self.bot_version = selected
             tmp=self.style_file.with_suffix('.next')
             tmp.write_text(style)
             tmp.replace(self.style_file)
@@ -251,9 +292,9 @@ class Pool:
         self.tick()
 
     def dashboard(self, page=0):
-        return dict(self.history.page(page), style=self.style, player=self.player.snapshot(), enabled=self.enabled, selected=self.key,
+        return dict(self.history.page(page), style=self.style, botVersion=self.bot_version, versions=bot_versions.catalog(VERSION_STORE), player=self.player.snapshot(), enabled=self.enabled, selected=self.key,
                     version=self.revision, retry=self.retry if time.time()<self.retry else None,
-                    rooms=[dict(port=r.port, key=r.key, phase='closing' if r.stop_at else
+                    rooms=[dict(port=r.port, key=r.key, botVersion=r.bot_version, phase='closing' if r.stop_at else
                                 'loading' if r.phase=='playing' and not r.started else r.phase,
                                 players=r.players, ready=r.ready, spectators=r.spectators,
                                 registered=bool(r.lobby)) for r in self.rooms.values()])
@@ -272,7 +313,8 @@ class Pool:
             return
         port = next(p for p in PORTS if p not in self.rooms)
         try:
-            self.rooms[port] = Room(port, launch(port, self.events, self.key, self.style), self.key)
+            version = self.bot_version if self.key == 'rbot' else ''
+            self.rooms[port] = Room(port, launch(port, self.events, self.key, self.style, version), self.key, version)
         except OSError as exc:
             print('Launch failed', exc)
             self.defer(60)

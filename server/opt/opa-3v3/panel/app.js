@@ -3,19 +3,31 @@ const $ = id => document.getElementById(id)
 const names = {opa:'Opa 3v3',rb:'RB Useful FFA',rbot:'RBot 1v1'}, seats = {opa:6,rb:4,rbot:1}
 const modal=document.querySelector('dialog')
 let maps, state, busy=false, online=false, page=0, pending
-const labelFor = style => style==='gatehold'?'flamer+cannon winning bot':style==='original'?'Original':'RBot Learning'
+const labelFor = style => style==='vtol'?'vtol':style==='gatehold'?'flamer+cannon winning bot':style==='original'?'Original':'RBot Learning'
 function styleLabel(){return labelFor($('style').value)}
+function versionName(id,s=state){return s?.versions?.find(v=>v.id===id)?.name||'Original RBot'}
+function versionOptions(s){
+ const select=$('botVersion'), previous=select.value
+ const signature=JSON.stringify((s.versions||[]).map(v=>[v.id,v.name]))
+ if(select.dataset.signature!==signature){
+  select.replaceChildren(new Option('Original RBot',''),...(s.versions||[]).map(v=>new Option(v.name,v.id)))
+  select.dataset.signature=signature
+  select.value=[...select.options].some(o=>o.value===previous)?previous:(s.botVersion||'')
+ }
+ if(!state||state.botVersion!==s.botVersion||(!state.enabled&&s.enabled))select.value=s.botVersion||''
+}
 function displayStatus(text){return text||''}
 function showStyle(){
  $('styleName').textContent=styleLabel()
  showLearning(state)
- $('styleHelp').textContent=$('style').value==='gatehold'?'Flamer cyborgs and light cannons. Two gate rows and a massed left flank attack. Fixed strategy.':$('style').value==='original-repair'?'Learns attack timing, force allocation, retreat, flanking and base defence.':'Original with separate movement learning. The original files stay protected.'
+ $('styleHelp').textContent=$('style').value==='vtol'?'Holds the line with cannons and mortars. Cobra VTOLs target the enemy base and trucks before patrol.':$('style').value==='gatehold'?'Opens with flamers and cannons. Switches plans against the same player after a loss or four straight wins.':$('style').value==='original-repair'?'Learns attack timing, force allocation, retreat, flanking and base defence.':'Original with separate movement learning. The original files stay protected.'
  preview()
 }
 $('style').onchange=showStyle
 function preview(){
   const key=$('map').value
-  $('detail').textContent=key==='rbot'?'Slot 1 · '+styleLabel()+'   /   Slot 2 · Human   /   RO_1v1Full_FIX':key==='opa'?'6 players · Fixed teams · 3 vs 3':'4 players · Free for all · VTOLs off'
+  $('versionField').hidden=key!=='rbot'
+   $('detail').textContent=key==='rbot'?'Slot 1 · '+($('botVersion').value?versionName($('botVersion').value):styleLabel())+'   /   Slot 2 · Human   /   RO_1v1Full_FIX':key==='opa'?'6 players · Fixed teams · 3 vs 3':'4 players · Free for all · VTOLs off'
   if(!maps)return
   const {w,h,bases,terrain:t}=maps[key], canvas=$('terrain'), c=canvas.getContext('2d')
   const ratio=canvas.clientWidth/canvas.clientHeight
@@ -43,8 +55,9 @@ const stamp=t=>t?new Date(t*1000).toLocaleString('en-GB',{day:'numeric',month:'s
 function el(tag,s,css=''){const node=document.createElement(tag);node.textContent=s;node.className=css;return node}
 function buttons(){
   const lock=busy||!online||!state||state.rooms.some(r=>r.phase==='closing')
-  $('style').disabled=!online||!state||state.player.active||state.rooms.length>0||state.enabled
-  $('host').disabled=lock||state.player.active||(state.enabled&&state.selected===$('map').value)
+  $('style').disabled=!online||!state||state.player.active||state.rooms.length>0||state.enabled||($('map').value==='rbot'&&!!$('botVersion').value)
+  $('botVersion').disabled=!online||!state||state.player.active||state.rooms.length>0||state.enabled
+  $('host').disabled=lock||state.player.active||(state.enabled&&state.selected===$('map').value&&($('map').value!=='rbot'||(state.botVersion||'')===$('botVersion').value))
   $('scan').disabled=lock||state.player.scanning||state.player.active
   $('leave').disabled=busy||!online||!state?.player.active||state.player.phase==='Stopping'
   for(const b of document.querySelectorAll('#pcRows button'))b.disabled=lock||!!b.dataset.blocked
@@ -67,12 +80,13 @@ function showLearning(s){
  $('learning').textContent=m?.games===undefined?'':('Movement · '+m.learned+' of '+m.games+' games with training data · '+(m.testing?'Private test '+m.played+'/8':m.last)+(m.queued?' · '+m.queued+' queued':'')+(m.sample?' · Last '+m.sample.mode+' game · '+m.sample.windows+' observations · '+m.sample.areas.join(', '):''))
 }
 function render(s){
+  versionOptions(s)
   if(state?.selected!==s.selected){$('map').value=s.selected;preview()}
   const occupied=s.enabled||s.rooms.length||s.player.active
   const reset=!occupied&&(!state||state.enabled||state.rooms.length||state.player.active)
-  if(reset)$('style').value='original-repair'
+  if(reset)$('style').value=s.style==='vtol'?'vtol':'original-repair'
   if((s.enabled&&s.selected==='rbot')||s.rooms.some(r=>r.key==='rbot'))$('style').value=s.style
-  if(s.player.active&&s.player.target)$('style').value=s.player.target.startsWith(labelFor('gatehold'))?'gatehold':s.player.target.startsWith('Original')?'original':'original-repair'
+  if(s.player.active&&s.player.target)$('style').value=s.player.target.startsWith('vtol · ')?'vtol':s.player.target.startsWith(labelFor('gatehold'))?'gatehold':s.player.target.startsWith('Original')?'original':'original-repair'
   if(!state||occupied||reset)showStyle()
   state=s;online=true;showLearning(s)
   $('link').textContent='VPS connected';$('link').className='live'
@@ -83,7 +97,7 @@ function render(s){
     const r=s.rooms.find(x=>x.port===port),card=el('article','',r?'':'idle'),top=el('div','')
     const phase=r?.phase==='waiting'&&!r.registered?'opening':r?.phase
     top.append(el('span','Slot 0'+(i+1),'slot'),el('strong',({playing:'In game',waiting:'In lobby',opening:'Opening',loading:'Loading',closing:'Closing'})[phase]||'Idle',r?.registered?'live':''))
-    card.append(top,el('h3',r?names[r.key]+(r.key==='rbot'?' · '+labelFor(s.style):''):'Available'),el('p',r?
+    card.append(top,el('h3',r?names[r.key]+(r.key==='rbot'?' · '+(r.botVersion?versionName(r.botVersion,s):labelFor(s.style)):''):'Available'),el('p',r?
       (r.players??'–')+' / '+seats[r.key]+(r.key==='rbot'?' human · RBot':' players')+(phase==='waiting'?' · '+r.ready+' ready':'')+' · '+r.spectators+' spectating':
       s.evaluation?'RBot will rehost automatically. Stop hosting to cancel.':s.enabled?'Reserved for the next lobby.':'Hosting is off.'))
     return card
@@ -94,6 +108,7 @@ function render(s){
     let tr=el('tr','')
     tr.append(el('td',names[g.map]),el('td',stamp(g.hosted)),el('td',stamp(g.played)),el('td',g.result||(g.played?'In game':'In lobby'),g.closed?'':'live'))
     if(g.map==='rbot'){
+      if(g.botVersion)tr.cells[0].append(el('div',versionName(g.botVersion,s),'names'))
       if(g.names?.[1])tr.cells[0].append(el('div','vs '+g.names[1],'names'))
       if(g.winners===1||g.winners===2){
         tr.cells[3].textContent=g.winners===1?'RBot won':'RBot lost'
@@ -130,7 +145,7 @@ async function refresh(data,target=page){
 }
 function action(a){
   const key=$('map').value
-  pending={action:a,key,style:$('style').value,version:state.version,confirm:a==='kill'}
+  pending={action:a,key,style:$('style').value,botVersion:key==='rbot'?$('botVersion').value:undefined,version:state.version,confirm:a==='kill'}
   if(a==='host'&&!state.enabled)return refresh(pending,0)
   $('question').textContent=a==='kill'?'Kill all hosts?':a==='stop'?'Stop hosting?':'Switch to '+names[key]+'?'
   $('warning').textContent=a==='kill'?'Both slots will shut down immediately, including full lobbies and live matches. Hosting will stay off.':
@@ -144,6 +159,7 @@ $('confirm').onclick=()=>{modal.close();refresh(pending,0)}
 $('prev').onclick=()=>refresh(null,page-1)
 $('next').onclick=()=>refresh(null,page+1)
 $('map').onchange=()=>{preview();buttons()}
+$('botVersion').onchange=()=>{preview();buttons()}
 new ResizeObserver(preview).observe($('terrain'))
 fetch('/lobby/maps.json').then(r=>r.json()).then(m=>{maps=m;preview()})
 

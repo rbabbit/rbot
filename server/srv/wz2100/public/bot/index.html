@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <title>RBot 1v1 · Battle log</title>
-<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/bot/v5/battle1/board.css"><script defer src="/bot/v5/replay6/board.js"></script>
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/bot/v5/daily1/board.css"><script defer src="/bot/v5/daily1/board.js"></script>
 <body><nav><a href="https://wz2100.uk/"><svg viewBox="0 0 35 32" width="32" height="30" aria-hidden="true"><path fill="currentColor" d="M0 4h7l6 14 2-5-4-9h7l6 14 2-5-4-9h7l-10 24-5-12-5 12Z"/></svg>WARZONE 2100</a><a href="https://wz2100.uk/">wz2100.uk ↗</a></nav>
 <header><div class="cover"><div class="art"><svg viewBox="0 0 560 280" xmlns="http://www.w3.org/2000/svg" fill="#14191d" stroke="#14191d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
 <defs>
@@ -43,6 +43,22 @@
 <path d="M10 41l35 32-36-7 27 20-28 17 38-7-19 28 30-23" fill="#fff9d7" stroke-width="3"/>
 </svg>
 </div><div class="bubble">I meant to do that.</div><div class="eyebrow">MULTIPLAYER &nbsp; / &nbsp; RO_1v1Full_FIX</div><h1>RBOT <em>1v1</em></h1><div class="score" id="score"></div></div></header>
-<main><div class="heading"><h2>Battle log</h2><div class="filter"><button class="active" value="">All battles</button><button value="win">Wins</button><button value="loss">Losses</button></div></div>
-<div id="status" role="status">Loading battles…</div><div id="feed"></div><footer><span id="count"></span><div><button disabled id="prev">← Prev</button><button disabled id="next">Next →</button></div></footer><p>Unit kills show RBot first, then the opponent. Open Watch 4D to download the original replay.</p></main>
-</body></html>
+<main>
+<section id="recent" aria-labelledby="recent-title">
+ <div class="heading"><h2 id="recent-title">Battle log</h2>
+  <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" placeholder="Find a player" aria-label="Find a player" autocomplete="off"></label>
+  <div class="filter" role="group" aria-label="Battle results"><button class="active" aria-pressed="true" value="">All battles</button><button aria-pressed="false" value="win">Wins</button><button aria-pressed="false" value="loss">Losses</button></div>
+ </div>
+ <div id="status" role="status">Loading battles…</div>
+ <h3 id="day-title" tabindex="-1" hidden></h3>
+ <div id="feed"></div>
+ <p id="empty" role="status" hidden><span id="empty-text">No matching battles.</span> <button id="clear">Reset filters</button></p>
+</section>
+<footer>
+ <div class="pager" role="navigation" aria-label="Battle dates" id="pager" hidden>
+  <button id="newer" disabled>← Newer</button>
+  <time id="day" aria-live="polite"></time>
+  <button id="older" disabled>Older →</button>
+ </div>
+ <span>Unit kills show RBot first, then the opponent. Open Watch 4D to download the original replay.</span><a href="#recent">Back to top ↑</a></footer>
+</main></body></html>

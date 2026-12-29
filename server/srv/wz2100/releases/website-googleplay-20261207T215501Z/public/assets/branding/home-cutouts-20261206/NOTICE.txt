@@ -1,0 +1,9 @@
+Transparent Home artwork and Pumpkin tank — 6 December 2026.
+Created and rendered in Blender for wz2100.uk. Owner-authorized website publication. These are promotional illustrations, not gameplay captures.
+The studio floors were hidden and Blender film transparency enabled; the miniature platforms, subjects, lighting and materials are retained. No background-colour replacement or rectangular backdrop is baked into these images.
+The sidebar Pumpkin tank uses native Warzone Python hull and Heavy Cannon turret derivatives, with newly modelled running gear, 128 track-shoe instances, suspension, recoil hardware, armour and an embossed Pumpkin emblem.
+Native assets derive from Warzone 2100 commit 7d3d8e51a61ceee89e6bf672a41337e1a9cd7392. Warzone 2100 contributors retain their original attribution and licences.
+Project and native sources: https://github.com/Warzone2100/warzone2100/tree/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base
+Detailed native provenance and licence notices are preserved at /assets/branding/home-blender-20261206/native-provenance.json and /assets/branding/home-blender-20261206/licences/.
+New render, modelling, material and lighting changes are recorded by the site's artwork project; editable Blender source is retained by the site owner.
+The website images are proportional full-frame WebP derivatives with transparency preserved.

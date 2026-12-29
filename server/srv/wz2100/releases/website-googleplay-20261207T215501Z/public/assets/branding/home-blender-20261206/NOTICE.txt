@@ -1,0 +1,7 @@
+Warzone 2100 Home artwork — Blender promotional illustrations, 6 December 2026.
+Created for wz2100.uk and approved by its owner for publication. These are artwork, not gameplay screenshots.
+Native Python / Heavy Cannon / Tracks, Command Center and power-station model/texture derivatives are based on Warzone 2100 commit 7d3d8e51a61ceee89e6bf672a41337e1a9cd7392. Other machinery, map contours and detail are modelled for these illustrations. Copper material grading, lighting and modelling changes by the site artwork project.
+Warzone 2100 project: https://github.com/Warzone2100/warzone2100
+Native source: https://github.com/Warzone2100/warzone2100/tree/7d3d8e51a61ceee89e6bf672a41337e1a9cd7392/data/base
+Warzone 2100 assets retain their original licences and attribution. See native-provenance.json and the accompanying licence notices. The heavier connected Blender project is retained by the site owner as editable source.
+All web images are proportional full-frame WebP derivatives of the approved 1000 x 800 Blender renders; no added labels or visual regeneration.

@@ -1,0 +1,3 @@
+
+(()=>{let pending=false;function clean(){pending=false;for(const a of document.querySelectorAll('a[href]')){let u;try{u=new URL(a.href,location.href)}catch{continue}if(/(^|\.)(github\.com|sourceforge\.net)$/.test(u.hostname)||(/\/downloads\//.test(u.pathname)&&u.hostname!=='play.google.com')){a.remove();continue}if(a.getAttribute('href')==='/sources/'&&a.textContent.trim()==='Sources'&&a.closest('footer'))a.remove()}}
+new MutationObserver(()=>{if(!pending){pending=true;queueMicrotask(clean)}}).observe(document.documentElement,{subtree:true,childList:true});document.addEventListener('hub-view-ready',clean);clean()})();

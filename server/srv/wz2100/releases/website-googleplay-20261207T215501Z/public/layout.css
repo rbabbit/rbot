@@ -1,0 +1,194 @@
+main:focus{outline:none}
+.home-layout{max-height:460px}
+.home-mode-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mode-tile img,.mode-tile .image-missing{width:94px;height:60px}
+.install-panel ol{display:none}
+.cg-detail-head{justify-content:flex-start;align-items:center;gap:16px;padding:10px 12px;background:#f9faf6;border:1px solid #c2cdd2;border-radius:3px;margin-bottom:10px}
+.cg-detail-identity{max-width:760px}
+.cg-detail-identity>strong{display:none}
+.cg-detail-identity p+p{margin-top:5px}
+.cg-detail-identity .cg-caption{color:#5d737f}
+.view[data-kind="maps"] .cg-detail-head img{width:140px!important;height:96px!important;max-width:140px!important;max-height:96px!important;object-fit:contain}
+.view[data-kind="equipment"] .cg-detail-head img{width:48px!important;height:42px!important;max-width:48px!important;max-height:42px!important;object-fit:contain}
+.cg-tabs a{display:inline-flex;align-items:center;min-height:31px;padding:5px 11px;text-decoration:none;border:1px solid #b5c6ce;border-radius:3px;background:#f8faf6;color:#25485e}
+.cg-tabs a[aria-current="page"]{background:#21465b;color:#fff;border-color:#21465b}
+.cg-panel:has(>.cg-facts){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;align-content:start}
+.cg-panel>.cg-facts{display:block;padding:8px 0;border-bottom:1px solid #c6d0d3}
+.cg-panel>.cg-facts .cg-fact{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px}
+.cg-panel>.cg-facts:has(>.cg-fact+.cg-fact){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-column:1/-1;gap:12px 18px}
+.cg-panel>.cg-pager,.cg-panel>.cg-detail-item,.cg-panel>p{grid-column:1/-1}
+.cg-fact dd{overflow-wrap:anywhere}
+.cg-map-card strong,.cg-map-card small,.cg-map-card a>span{display:block}
+.cg-map-card a>span+span{margin-top:4px}
+.cg-equipment-identity{flex:1;min-width:0;display:block}
+.cg-equipment-identity small{display:none}
+.cg-profile{width:230px;flex-shrink:0;color:#56717e}
+.cg-category{width:100px;flex-shrink:0;color:#56717e}
+.ca-title,.ca-detail{display:block}
+.ca-title{margin-bottom:3px;text-decoration:none}
+.ca-detail{color:#5d717d}
+.ca-copy{line-height:1.3}
+.legal-copy{max-width:78ch}
+@media(max-width:1000px){.home-mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mode-tile img,.mode-tile .image-missing{width:90px;height:56px}.cg-profile{width:185px}.cg-category{width:90px}}
+@media(max-width:700px){
+ .home-layout{max-height:none}.mode-tile img,.mode-tile .image-missing{width:100%;height:44px}
+ .cg-detail-head{padding:7px;gap:10px;margin-bottom:7px}
+ .view[data-kind="maps"] .cg-detail-head img{width:88px!important;height:80px!important;max-width:88px!important;max-height:80px!important}
+ .view[data-kind="equipment"] .cg-detail-head img{width:36px!important;height:36px!important;max-width:36px!important;max-height:36px!important}
+ .cg-detail-identity .cg-caption{font-size:14px;line-height:1.2}
+ .cg-panel:has(>.cg-facts){grid-template-columns:1fr;gap:5px}
+ .cg-panel>.cg-facts{padding:6px 0}.cg-panel>.cg-facts .cg-fact{grid-template-columns:110px minmax(0,1fr);gap:8px}
+ .cg-panel>.cg-facts:has(>.cg-fact+.cg-fact){grid-template-columns:1fr;gap:5px}
+ .cg-tabs{gap:4px}.cg-tabs a{padding:4px 7px;min-height:29px}
+ .cg-profile{width:106px;font-size:14px}.cg-category{display:none}
+ .cg-equipment-row{min-height:43px}.cg-equipment-identity strong{overflow-wrap:anywhere}
+ .cg-map-card a>span+span{display:none}
+ .ca-title{margin-bottom:2px}.ca-copy{line-height:1.2}.ca-detail{font-size:14px}
+}
+
+.legal-copy p{white-space:pre-line;overflow-wrap:anywhere}
+.ca-combat-table{width:100%;border-collapse:collapse;font:inherit;table-layout:fixed}
+.ca-combat-table th,.ca-combat-table td{padding:9px 6px;text-align:left;border-bottom:1px solid #304246;overflow-wrap:anywhere}
+.ca-combat-table thead th{color:#b3c5cc;font-weight:600}
+.ca-combat-table tbody th{color:#ebbb63;font-weight:600}
+@media(max-width:700px){.ca-combat-table th,.ca-combat-table td{padding:6px 3px}}
+
+.mode-map-browser{display:grid;grid-template-rows:34px minmax(0,1fr);gap:10px;min-height:0}
+.mode-map-search{display:flex;align-items:center;gap:8px;min-width:0}
+.mode-map-search input{flex:1;min-width:0;height:32px}
+.mode-map-search button{height:32px;padding:4px 12px}
+.mode-catalogue-facts>a{display:inline-block;margin-top:6px}
+@media(max-width:1000px){.home-content.has-pages{grid-template-rows:23px minmax(0,1fr) 34px 34px}}
+@media(max-width:700px){.home-content.has-pages{grid-template-rows:22px minmax(0,1fr) 32px 29px}.mode-map-browser{gap:7px}}
+
+/* Approved Home artwork — 2026-12-06. Original sheet pixels and compact mock layout retained. */
+.home-mode-grid .mode-artwork {
+  display:grid;
+  place-items:center;
+  width:94px;
+  height:60px;
+  flex-shrink:0;
+}
+.home-mode-grid .art-sprite {
+  display:block;
+  width:94px;
+  height:60px;
+  overflow:hidden;
+  mix-blend-mode:screen;
+}
+.studio-credit {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding-top:7px;
+  border-top:1px solid var(--edge-soft);
+}
+.studio-credit img {
+  display:block;
+  width:112px;
+  height:112px;
+  object-fit:contain;
+  flex-shrink:0;
+  mix-blend-mode:screen;
+}
+.studio-credit-copy {color:var(--muted);font-size:14px}
+@media(max-width:1000px) {
+  .home-mode-grid .mode-artwork {width:90px;height:56px}
+  .home-mode-grid .art-sprite {width:90px;height:56px}
+}
+@media(max-width:700px) {
+  .home-mode-grid .mode-artwork {width:100%;height:44px}
+  .home-mode-grid .art-sprite {width:72px;height:44px}
+  .home-layout {display:flex;flex-direction:column;gap:8px}
+  .install-panel {margin-bottom:0;flex-shrink:0}
+  .home-content {height:auto;flex:1;min-height:0}
+  .studio-credit {grid-column:1/-1;gap:8px;padding-top:5px}
+  .studio-credit img {width:80px;height:80px}
+}
+
+/* Keep short-phone mode labels inside their cards beside the larger credit. */
+@media(max-width:700px) and (max-height:700px) {
+  .home-mode-grid .mode-tile {gap:4px}
+  .home-mode-grid .mode-artwork,.home-mode-grid .art-sprite {height:36px}
+}
+
+/* Phone Home: one compact introduction row, with the readable original logo. */
+@media(max-width:700px) {
+  .home-layout>.install-panel {
+    width:100%;
+    align-self:stretch;
+    height:98px;
+    min-height:98px;
+    padding:8px;
+    grid-template-columns:56px minmax(0,1fr) 80px;
+    grid-template-rows:repeat(2,minmax(0,1fr));
+    gap:0 8px;
+    align-items:center;
+  }
+  .home-layout>.install-panel .install-art {grid-column:1;grid-row:1/3;width:56px;height:56px;align-self:center}
+  .home-layout>.install-panel>h2 {grid-column:2;grid-row:1;align-self:end;min-width:0}
+  .home-layout>.install-panel>.muted:not(.download-intent) {grid-column:2;grid-row:2;align-self:start;min-width:0;line-height:1.2}
+  .home-layout>.install-panel .studio-credit {grid-column:3;grid-row:1/3;width:80px;height:80px;align-self:center;justify-content:center;padding:0;border:0}
+  .home-layout>.install-panel .studio-credit-copy,.home-layout>.install-panel .download-intent {display:none}
+  .home-content>.hub-shortcuts {display:none}
+  .home-content {grid-template-rows:22px minmax(0,1fr)}
+  .home-content.has-pages {grid-template-rows:22px minmax(0,1fr) 32px}
+}
+
+/* Approved Blender Home scenes, 6 December 2026. Full frame, normal compositing. */
+.home-mode-grid .mode-artwork.mode-blender{width:112px;height:90px;flex-shrink:0}
+.home-mode-grid .mode-blender img{display:block;width:112px;height:90px;object-fit:contain;mix-blend-mode:normal;border-radius:3px}
+@media(max-width:700px){
+ .home-mode-grid .mode-artwork.mode-blender{width:100%;height:56px}
+ .home-mode-grid .mode-blender img{width:70px;height:56px}
+}
+
+/* Transparent Blender art blends into the existing Home panels. */
+.home-mode-grid .mode-blender img{background:transparent;box-shadow:none;border-radius:0}
+.home-layout>.install-panel .install-art{background:transparent;box-shadow:none;border-radius:0}
+.home-layout>.install-panel .install-art img{padding:0;background:transparent;mix-blend-mode:normal}
+
+/* Approved Home artwork layout: three large, original-quality illustrations per page. */
+body:has(.home-showcase){display:flex;flex-direction:column;height:auto;min-height:100svh}
+body:has(.home-showcase)>.app-header{min-height:56px;flex-shrink:0}
+body:has(.home-showcase)>main{flex:1 0 auto;grid-template-rows:32px auto}
+body:has(.home-showcase)>.app-footer{min-height:30px;flex-shrink:0;margin-top:auto}
+.home-layout.home-showcase{height:auto;max-height:none;align-items:start}
+.home-showcase .home-content,.home-showcase .home-content.has-pages{display:flex;flex-direction:column;height:auto;min-height:0;gap:12px}
+.home-showcase .home-mode-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;gap:14px}
+.home-showcase .mode-tile{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:16px;gap:16px}
+.home-showcase .home-mode-grid .mode-artwork.mode-blender{position:relative;width:100%;height:auto;aspect-ratio:5/4;flex-shrink:0}
+.home-showcase .home-mode-grid .mode-blender img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent;box-shadow:none;border-radius:0}
+.home-showcase .mode-tile strong{display:block;font-size:20px;line-height:1.2;margin:0 0 8px}
+.home-showcase .mode-tile .tile-summary{display:block;font-size:14px;line-height:1.45}
+.home-showcase .home-art-pager{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px}
+.home-showcase .home-art-pager button,.home-showcase .home-art-pager .button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;white-space:nowrap}
+.home-showcase .home-art-pager img{width:16px;height:16px;filter:invert(1);opacity:.85;object-fit:contain}
+.home-showcase .home-art-page-count{text-align:center;color:var(--muted);font-size:14px;line-height:1.25}
+.home-showcase .home-art-pager.is-bottom{display:none}
+.home-layout.home-showcase>.install-panel .install-art{height:176px}
+.home-showcase .hub-shortcuts{min-height:34px}
+@media(max-width:1100px) and (min-width:701px){
+ .home-layout.home-showcase{grid-template-columns:220px minmax(0,1fr);gap:16px}
+ .home-showcase .mode-tile{padding:12px;gap:12px}
+ .home-showcase .mode-tile strong{font-size:18px}
+ .home-showcase .home-mode-grid{grid-template-columns:minmax(0,1fr);gap:16px;max-width:680px;width:100%;align-self:center}
+ .home-showcase .home-art-pager.is-bottom{display:flex}
+}
+@media(max-width:700px){
+ body:has(.home-showcase)>.app-header{min-height:88px}
+ .home-layout.home-showcase{display:flex;flex-direction:column;gap:16px}
+ .home-showcase .home-content{width:100%;gap:12px}
+ .home-showcase .home-mode-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+ .home-showcase .mode-tile{padding:16px;gap:12px}
+ .home-showcase .mode-tile strong{font-size:22px}
+ .home-showcase .home-art-pager{gap:6px}
+ .home-showcase .home-art-pager button,.home-showcase .home-art-pager .button{padding:7px 10px;gap:6px;min-height:42px}
+ .home-showcase .home-art-pager.is-bottom{display:flex}
+ .home-showcase .home-art-page-count{font-size:13px}
+ .home-layout.home-showcase>.install-panel{height:auto;min-height:144px;grid-template-columns:minmax(0,1fr) 80px;grid-template-rows:104px auto;gap:4px 8px}
+ .home-layout.home-showcase>.install-panel .install-art{grid-column:1;grid-row:1;width:100%;height:104px}
+ .home-layout.home-showcase>.install-panel>h2{display:block;grid-column:1;grid-row:2;align-self:start}
+ .home-layout.home-showcase>.install-panel>.muted{display:none}
+ .home-layout.home-showcase>.install-panel .studio-credit{grid-column:2;grid-row:1/3;width:80px;height:80px}
+}

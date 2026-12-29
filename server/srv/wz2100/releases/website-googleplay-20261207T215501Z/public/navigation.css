@@ -1,0 +1,114 @@
+/* Approved Blender navigation, desktop and mobile. */
+body{grid-template-rows:56px minmax(0,1fr) 30px}
+.app-header.blender-nav-header{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:56px;gap:0 24px;padding:0 24px}
+.blender-nav-header>.app-brand{grid-column:1;grid-row:1;justify-self:start}
+.blender-nav-header .header-actions{grid-column:2;grid-row:1;display:flex;align-items:center;gap:22px;min-width:0}
+.blender-nav-header .header-stats{display:flex;align-items:center;min-height:40px;color:var(--muted);font-weight:600;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
+.blender-nav-header .header-stats:hover,.blender-nav-header .header-stats[aria-current="page"]{color:var(--amber-light);border-bottom-color:var(--amber)}
+.blender-nav-header .header-download{margin:0;min-height:34px}
+.app-header.blender-nav-header>.global-icon-nav{grid-column:1/-1;grid-row:2;display:flex;align-items:center;align-self:stretch;justify-content:center;gap:12px;padding:4px 0 8px;flex:initial}
+.blender-icon-nav .icon-route{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:64px;padding:3px 8px;text-decoration:none;border:1px solid var(--edge-soft);border-radius:3px;background:transparent;color:var(--ink);transition:border-color 140ms,background-color 140ms}
+.app-header .blender-icon-nav .icon-route{width:96px;height:84px;padding:3px 8px;border:1px solid var(--edge-soft)}
+.blender-icon-nav .icon-route img{display:block;width:80px;height:58px;max-width:100%;object-fit:contain;flex-shrink:0;background:transparent;border:0;box-shadow:none;filter:none}
+.blender-icon-nav .icon-label{display:block;flex-shrink:0;font-family:"Warzone Display","Segoe UI",sans-serif;font-size:14px;font-weight:400;line-height:1;letter-spacing:.2px;color:var(--amber-light);white-space:nowrap}
+.blender-icon-nav .icon-route:hover,.blender-icon-nav .icon-route[aria-current="page"],.app-header .blender-icon-nav .icon-route:hover,.app-header .blender-icon-nav .icon-route[aria-current="page"]{border-color:var(--amber);background:#e5ba6c0c;box-shadow:inset 0 -2px #e5ba6c}
+.blender-icon-nav .icon-route:focus-visible{outline:2px solid var(--amber-light);outline-offset:3px;border-color:var(--amber)}
+.home-icon-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;margin:0 0 2px}
+.home-icon-nav .icon-route{height:112px}
+.home-icon-nav .icon-route img{width:110px;height:86px}
+body:has(.home-showcase){grid-template-rows:56px auto 30px}
+body:has(.home-showcase)>.app-header.blender-nav-header{min-height:56px;grid-template-rows:56px}
+body:has(.home-showcase)>.blender-nav-header>.global-icon-nav{display:none}
+.nav-mock-label{font-size:12px;white-space:nowrap}
+@media(max-width:1100px) and (min-width:701px){
+ .app-header.blender-nav-header{padding-inline:16px;gap:0 16px}
+ .home-icon-nav{gap:6px}
+ .home-icon-nav .icon-route{height:104px;padding-inline:3px}
+ .home-icon-nav .icon-route img{width:100%;height:78px}
+}
+@media(max-width:700px){
+ body{grid-template-rows:56px minmax(0,1fr) 24px}
+ .app-header.blender-nav-header{grid-template-columns:68px minmax(0,1fr);grid-template-rows:56px;gap:0 12px;padding:0 12px}
+ .blender-nav-header>.app-brand{grid-column:1;grid-row:1}
+ .blender-nav-header .header-actions{gap:10px;justify-content:flex-end}
+ .blender-nav-header .header-stats{font-size:13px;min-height:36px}
+ .blender-nav-header .header-download{grid-row:auto;grid-column:auto;font-size:13px;padding:6px 10px;min-height:32px}
+ .app-header.blender-nav-header>.global-icon-nav{grid-row:2;grid-column:1/-1;justify-content:space-between;gap:6px;padding:0 0 6px}
+ .app-header .blender-icon-nav .icon-route{width:calc((100% - 18px)/4);height:80px;min-height:80px;padding:2px 3px}
+ .blender-icon-nav .icon-route img{width:72px;height:54px}
+ body:has(.home-showcase)>.app-header.blender-nav-header{min-height:56px;grid-template-rows:56px}
+ .home-layout.home-showcase>.install-panel{grid-template-columns:minmax(0,1fr) 80px;grid-template-rows:104px 80px auto;min-height:232px;gap:8px}
+ .home-layout.home-showcase>.install-panel .install-art{grid-column:1;grid-row:1;height:104px}
+ .home-layout.home-showcase>.install-panel>.home-icon-nav{display:grid;grid-column:1/-1;grid-row:2;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0}
+ .home-layout.home-showcase>.install-panel>.home-icon-nav .icon-route{height:80px;min-height:80px;padding:2px 3px}
+ .home-layout.home-showcase>.install-panel>h2{grid-column:1/-1;grid-row:3}
+ .home-layout.home-showcase>.install-panel .studio-credit{grid-column:2;grid-row:1;width:80px;height:80px}
+ .nav-mock-label{display:none}
+}
+
+/* Home-only integrated header and removal of repeated download information. */
+body:has(.home-showcase)>.app-header.blender-nav-header{display:none;min-height:0}
+.home-gallery-header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;min-width:0;min-height:56px;padding-bottom:10px;border-bottom:1px solid var(--edge-soft)}
+.home-gallery-header #view-title{min-width:0;margin:0;font-family:"Warzone Display","Segoe UI",sans-serif;font-size:20px;font-weight:400;line-height:1.2;letter-spacing:.4px}
+body:has(.home-showcase)>main{grid-template-rows:auto;gap:0}
+body:has(.home-showcase)>main>.view-heading{display:none}
+.home-gallery-header .header-actions{display:flex;align-items:center;justify-content:flex-end;gap:22px;min-width:0}
+.home-gallery-header .header-stats{display:flex;align-items:center;min-height:40px;color:var(--muted);font-weight:600;white-space:nowrap;text-decoration:none;border-bottom:2px solid transparent}
+.home-gallery-header .header-stats:hover,.home-gallery-header .header-stats:focus-visible{color:var(--amber-light);border-bottom-color:var(--amber)}
+.home-gallery-header .header-download{margin:0;white-space:nowrap}
+@media(max-width:1100px) and (min-width:701px){
+ .home-gallery-header{grid-template-columns:68px minmax(0,1fr);grid-template-rows:36px auto;gap:4px 8px;min-height:0;padding-bottom:8px}
+ .home-gallery-header>.app-brand{grid-column:1;grid-row:1}
+ .home-gallery-header>#view-title{grid-column:1/-1;grid-row:2}
+ .home-gallery-header>.header-actions{grid-column:2;grid-row:1}
+ .home-gallery-header .app-brand{gap:8px}
+ .home-gallery-header .app-brand img{width:68px;height:32px}
+ .home-gallery-header .header-actions{gap:12px}
+}
+@media(max-width:700px){
+ .home-gallery-header{grid-template-columns:68px minmax(0,1fr);grid-template-rows:36px auto;gap:4px 8px;min-height:0;padding-bottom:8px}
+ .home-gallery-header>.app-brand{grid-column:1;grid-row:1}
+ .home-gallery-header>#view-title{grid-column:1/-1;grid-row:2}
+ .home-gallery-header>.header-actions{grid-column:2;grid-row:1}
+ .home-gallery-header .header-actions{gap:10px}
+ .home-gallery-header .header-stats{font-size:13px;min-height:36px}
+ .home-gallery-header .header-download{font-size:13px;padding:6px 10px;min-height:32px}
+ .home-layout.home-showcase>.install-panel{grid-template-rows:104px 80px;min-height:208px}
+}
+
+/* Public activity can exceed a short viewport; keep its footer in document flow. */
+body:has(#view[data-kind="activity"]){display:flex;flex-direction:column;height:auto;min-height:100svh}
+body:has(#view[data-kind="activity"])>.app-header{flex-shrink:0;min-height:56px}
+body:has(#view[data-kind="activity"])>main{flex:1 0 auto;grid-template-rows:32px auto}
+body:has(#view[data-kind="activity"])>.app-footer{flex-shrink:0;min-height:30px;margin-top:auto}
+@media(max-width:700px){
+ body:has(#view[data-kind="activity"])>main{grid-template-rows:30px auto}
+ body:has(#view[data-kind="activity"])>.app-footer{min-height:24px}
+}
+
+/* Approved pumpkin-orange Player Stats action. */
+.home-gallery-header .header-stats,.blender-nav-header .header-stats{
+ display:inline-flex;align-items:center;justify-content:center;
+ min-height:36px;padding:7px 12px;border:1px solid #efa85d;border-radius:3px;
+ background:#d78031;color:#1b160f;font-weight:700;line-height:1.2;
+ text-decoration:none;white-space:nowrap;
+}
+.home-gallery-header .header-stats:hover,.blender-nav-header .header-stats:hover{
+ background:#e69344;border-color:#ffc17a;color:#1b160f;
+}
+.home-gallery-header .header-stats:focus-visible,.blender-nav-header .header-stats:focus-visible{
+ outline:2px solid #f1cf8d;outline-offset:3px;border-color:#ffc17a;color:#1b160f;
+}
+.home-gallery-header .header-stats[aria-current="page"],.blender-nav-header .header-stats[aria-current="page"]{
+ background:#d78031;border-color:#ffc17a;color:#1b160f;
+}
+@media(max-width:700px){
+ .home-gallery-header .header-actions,.blender-nav-header .header-actions{gap:6px}
+ .home-gallery-header .header-stats,.blender-nav-header .header-stats{min-height:32px;padding:6px 8px;font-size:13px}
+ .home-gallery-header .header-download,.blender-nav-header .header-download{padding-inline:8px}
+}
+@media(max-width:360px){
+ .home-gallery-header .header-stats,.blender-nav-header .header-stats{padding-inline:5px}
+ .home-gallery-header .header-download,.blender-nav-header .header-download{padding-inline:4px}
+ .blender-nav-header{column-gap:8px}
+}
