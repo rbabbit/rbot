@@ -1,0 +1,169 @@
+{
+ "package": "ee8ad8af76b12a80bba52de3df1654c74ec92953696d3d35b98695f47ba77f07",
+ "traits": {
+  "period": 1500,
+  "interval": 12000,
+  "temp": {
+   "lab": 0.36,
+   "tank": 0.9,
+   "body": 0.8,
+   "borg": 0.8
+  },
+  "prior": {
+   "tank": {
+    "MG2Mk1": 8.14,
+    "Rocket-Pod": 3.313334341628039,
+    "Rocket-MRL": 3.664873725750866,
+    "Rocket-LtA-T": 3.3472166528738954,
+    "MG1Mk1": 7.0,
+    "MG3Mk1": 8.9,
+    "MG4ROTARYMk1": 12.32,
+    "MG5TWINROTARY": 13.0
+   },
+   "borg": {
+    "CyborgChaingun": 7.0,
+    "CyborgRotMG": 12.32
+   },
+   "drive": {
+    "HalfTrack": 7.106418995950228
+   },
+   "body": {
+    "Body1REC": 7.011724642912774,
+    "Body2SUP": 6.386720985116755
+   },
+   "lab": {
+    "R-Cyborg-Metals01": 16.371973333333333,
+    "R-Vehicle-Metals01": 16.063973333333333,
+    "R-Struc-Research-Upgrade02": 15.755973333333333,
+    "R-Wpn-Rocket-Damage02": 5.041911466666667,
+    "R-Struc-Factory-Upgrade01": 15.755973333333333,
+    "R-Cyborg-Metals02": 15.233306666666667,
+    "R-Wpn-Rocket02-MRL": 4.7086847999999994,
+    "R-Vehicle-Metals02": 14.454640000000001,
+    "R-Struc-Research-Upgrade03": 14.198640000000001,
+    "R-Wpn-Rocket-Damage03": 4.5435648,
+    "R-Wpn-Rocket-ROF01": 4.542711466666667,
+    "R-Struc-RepairFacility": 13.747973333333334,
+    "R-Wpn-Rocket01-LtAT": 4.1134848,
+    "R-Cyborg-Metals03": 12.85464,
+    "R-Struc-Research-Upgrade04": 12.409306666666666,
+    "R-Vehicle-Metals03": 12.409306666666666,
+    "R-Wpn-Rocket-Accuracy01": 3.9701248,
+    "R-Vehicle-Body02": 11.62264,
+    "R-Wpn-Rocket-Damage04": 3.5933781333333332,
+    "R-Wpn-Rocket-ROF02": 3.5933781333333332,
+    "R-Sys-Sensor-Upgrade01": 11.02664,
+    "R-Cyborg-Metals04": 10.57464,
+    "R-Struc-Research-Upgrade05": 10.5,
+    "R-Wpn-Rocket-Accuracy02": 3.118498133333334,
+    "R-Wpn-Rocket-Damage05": 3.007138133333333,
+    "R-Struc-Power-Upgrade01": 8.811973333333334,
+    "R-Wpn-Rocket-ROF03": 2.6163114666666667,
+    "R-Struc-Research-Upgrade06": 10.5,
+    "R-Wpn-RocketSlow-Accuracy01": 2.5642581333333334,
+    "R-Sys-Sensor-Upgrade02": 7.7959733333333325,
+    "R-Wpn-Rocket02-MRLHvy": 2.4622848,
+    "R-Wpn-Rocket07-Tank-Killer": 2.0590848,
+    "R-Wpn-RocketSlow-Accuracy02": 1.8896981333333331,
+    "R-Struc-Factory-Upgrade04": 5.75464,
+    "R-Cyborg-Metals05": 5.695973333333333,
+    "R-Struc-Research-Upgrade07": 10.5,
+    "R-Cyborg-Hvywpn-TK": 1.725431466666667,
+    "R-Struc-Power-Upgrade01b": 4.2973066666666675,
+    "R-Vehicle-Metals04": 4.054639999999999,
+    "R-Wpn-MG-Damage01": 16.27,
+    "R-Wpn-MG1Mk1": 16.5,
+    "R-Wpn-MG-Damage02": 16.04,
+    "R-Wpn-MG-Damage03": 15.58,
+    "R-Wpn-MG2Mk1": 15.81,
+    "R-Wpn-MG-Damage04": 15.35,
+    "R-Wpn-MG-Damage05": 15.12,
+    "R-Wpn-MG-Damage06": 14.89,
+    "R-Wpn-MG-Damage07": 14.66,
+    "R-Wpn-MG-Damage08": 12.5,
+    "R-Sys-Sensor-Turret01": 10.5,
+    "R-Struc-Research-Upgrade01": 10.5,
+    "R-Struc-CommandRelay": 10.5,
+    "R-Struc-Research-Module": 10.5,
+    "R-Sys-Sensor-Tower01": 10.5,
+    "R-Wpn-MG-Damage09": 12.5,
+    "R-Wpn-MG-Damage10": 12.5,
+    "R-Struc-Research-Upgrade08": 10.5,
+    "R-Wpn-MG-ROF01": 13.969999999999999,
+    "R-Sys-Engineering01": 11.969999999999999,
+    "R-Struc-Factory-Module": 11.969999999999999,
+    "R-Struc-Factory-Cyborg": 11.969999999999999,
+    "R-Struc-PowerModuleMk1": 11.969999999999999,
+    "R-Vehicle-Engine01": 11.969999999999999,
+    "R-Wpn-MG-ROF02": 13.74,
+    "R-Wpn-MG-ROF03": 13.05,
+    "R-Wpn-MG4": 13.28,
+    "R-Wpn-MG3Mk1": 15.35,
+    "R-Wpn-MG5": 12.5
+   }
+  },
+  "trust": {
+   "lab": 0.98,
+   "body": 0.92,
+   "drive": 0.87,
+   "borg": 0.95,
+   "tank": 0.95
+  },
+  "bias": {
+   "build": {
+    "wait": 8
+   },
+   "body": {
+    "Body2SUP": 4
+   }
+  },
+  "plan": [
+   -1.0268350551664736,
+   0.635414697965872,
+   0.21162043147624024,
+   -0.14625440640687176,
+   0.24483121438030997,
+   2.326802891228564,
+   -0.20251634689960107
+  ],
+  "rally": 0.11864406779661017,
+  "focus": 5,
+  "center": 1.4,
+  "engage": 4,
+  "reach": 4,
+  "keep": 7,
+  "repair": -3,
+  "scout": 4,
+  "advance": 1,
+  "aim": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   -5
+  ],
+  "settle": 2,
+  "wounded": 0.0,
+  "distance": 0.0,
+  "far": 0.0,
+  "reserve": 0.0,
+  "idleBorg": 0.0,
+  "idleTank": 0.0,
+  "offset": 0.0,
+  "mass": 0.0,
+  "contact": 0.0,
+  "inertia": 0.0,
+  "families": {
+   "MACHINE GUN": 1.0
+  }
+ },
+ "model": "round2",
+ "parent": "volley",
+ "controller": "evolve.js"
+}

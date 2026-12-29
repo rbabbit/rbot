@@ -1,0 +1,21 @@
+# t3-bot brain candidate
+
+Standalone skirmish JS for the local Warzone 2100 4.7.0 RO_1v1Full_FIX ground fixture only. Two players, T1 full bases, 37 × 150, player 0 at (22,16). The original t3-bot package and BFC are unchanged. Do not install this variant as a general-purpose bot. It deliberately stops on other map sizes.
+
+## How it decides
+
+* The existing 33-input neural policy handles the engine interface, legal order selection, target selection, constructors, bodies, propulsion, and spending order. The new code uses visible contacts from enumRange plus own player state. It reads native research availability, component availability, and costs and uses native order, build and research calls.
+* The observer combines current economy, positions, health, injuries and losses, recent production, completed research, and current and recent visible weapon families. Recent production is a proxy for loadout. The same functions replay the log and run in the game.
+* Four small networks estimate the next 24 seconds for a group plan, 45 seconds for vehicle or cyborg production, and 90 seconds for research. They predict casualties, health-weighted force change and estimated kills. Nine plan prototypes come from clustering recorded simultaneous orders and destinations. The per-unit policy still chooses the individual orders and can depart from the prototype.
+* The initial test exposed a strong preference for movement. The updated policy ranks expected combat exchanges and regularises choices with actions observed in games with better exchange rates. It no longer credits preserved units a second time via the strength change. Upgrades and weapon families come from the matching mp.wz. There is no per-opponent build script.
+* As each horizon expires the bot checks its casualties and remaining strength, logging both and adapting future casualty forecasts by action. It cannot read authoritative kill totals during play. Offline targets use interpolation of sparse native score samples, capped at final unit kills. Early end-of-game windows are excluded. Concurrent decisions share outcomes, so the model cannot isolate an individual weapon's causal effect.
+* PRED records include the prior winner and the revised winner with identical random draws. EVAL records are delayed measurements. DO is the API return, UNIT and TECH are completion events. The verification step checks visible attack targets, observed positions, lastFired, feedback, the authoritative end report and replay hash. An accepted plan is a preference. A checked attack is a native order, not a guaranteed hit.
+* The first model used 52 historical games. Thirteen other matches were kept separate for forecast validation. The first live result was used for an offline update. The updated package was then frozen for two independent evaluations. All historical matches were losses. The supervised models estimate short-term results and do not estimate the probability of victory. The two evaluation games have not been trained into the tested artifact.
+
+## Local tools
+
+Use the existing warzone-neural Python environment, Node and the isolated WSL engine fixture. The scripts rely on the installed Warzone runtime, fixture, BFC manifest and local match directory. The source archive includes the derived training samples and neural checkpoint. It excludes the installed game and earlier raw match directories.
+
+Run verify.py initial candidate to verify the three local reports, then diagnostics.py to check the packaged projections and shuffled-action diagnostics. The shuffled actions are a sensitivity check only and can include options which would have been illegal on that turn. check.cjs uses a simulated budget fixture with idle deliberately disabled for the adapter test.
+
+For a future authorised cycle, practice.py candidate next 1 reads the previous matches, writes a separate child checkpoint, plays one game using it, and verifies the result. Each child retains the history of earlier training games. Use a fresh child label each time. The new practice wrapper has not been exercised end to end. The standalone .wz adapts in memory for a match. New persistent weights require the local trainer. No service, Lab version, remote deployment or scheduled training is enabled.

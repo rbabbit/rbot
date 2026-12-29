@@ -1,0 +1,103 @@
+[
+  {
+    "job": "C:\\llama\\wz-runs\\external-5f1e4eba79744993af2b3a25a0943ae5",
+    "package": "cf6c8abb563486cb5a541afebf69ec1ae06b9b76b6f9187dbec2a4a7e2598bf2",
+    "model": "a0f87f8ef1ce91bd3bbd82aaf9675104eb2e276c1d7675d8f031f4931cd8d470",
+    "seconds": 738,
+    "outcome": -1.0,
+    "score": {
+      "kills": 14,
+      "droidsLost": 232,
+      "structureKills": 0,
+      "structuresLost": 54
+    },
+    "reward": -1.372881854987118,
+    "counts": {
+      "TECH": 72,
+      "ticks": 124,
+      "priority": 89,
+      "borg": 81,
+      "tank": 163,
+      "build": 196,
+      "rejected_build": 8,
+      "lab": 33,
+      "UNIT": 228,
+      "move": 1651,
+      "scout": 1842,
+      "moved_after_order": 3503,
+      "SITE": 36,
+      "rejected_move": 31,
+      "rejected_scout": 39,
+      "attack": 610,
+      "fired_after_attack": 159,
+      "distinct_shooters_after_attack": 106
+    },
+    "max_logp_error": 9.059906005859375e-06,
+    "samples": {
+      "priority": 89,
+      "borg": 81,
+      "tank": 163,
+      "drive": 157,
+      "build": 204,
+      "bx": 93,
+      "by": 93,
+      "lab": 33,
+      "order": 4173,
+      "x": 3563,
+      "y": 3563,
+      "body": 140,
+      "target": 702
+    }
+  },
+  {
+    "job": "C:\\llama\\wz-runs\\external-bfb5f5dd60b54a3ba50c315204535c7d",
+    "package": "cf6c8abb563486cb5a541afebf69ec1ae06b9b76b6f9187dbec2a4a7e2598bf2",
+    "model": "a0f87f8ef1ce91bd3bbd82aaf9675104eb2e276c1d7675d8f031f4931cd8d470",
+    "seconds": 939,
+    "outcome": -1.0,
+    "score": {
+      "kills": 4,
+      "droidsLost": 315,
+      "structureKills": 0,
+      "structuresLost": 62
+    },
+    "reward": -1.3912003968253968,
+    "counts": {
+      "TECH": 89,
+      "ticks": 157,
+      "priority": 151,
+      "lab": 51,
+      "build": 322,
+      "borg": 117,
+      "tank": 226,
+      "UNIT": 311,
+      "move": 4474,
+      "moved_after_order": 6738,
+      "scout": 2267,
+      "SITE": 49,
+      "rejected_move": 75,
+      "rejected_build": 4,
+      "rejected_scout": 32,
+      "attack": 740,
+      "fired_after_attack": 311,
+      "rtr": 19,
+      "distinct_shooters_after_attack": 133
+    },
+    "max_logp_error": 9.5367431640625e-06,
+    "samples": {
+      "priority": 151,
+      "lab": 51,
+      "build": 326,
+      "bx": 93,
+      "by": 93,
+      "borg": 117,
+      "tank": 226,
+      "drive": 202,
+      "order": 7607,
+      "x": 6848,
+      "y": 6848,
+      "body": 186,
+      "target": 899
+    }
+  }
+]

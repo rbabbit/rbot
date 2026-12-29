@@ -1,0 +1,59 @@
+{
+  "baseline": {
+    "kills": 64,
+    "droidsLost": 266,
+    "structureKills": 0,
+    "structuresLost": 106
+  },
+  "master": "d961e27ade4594ba5e47331d2d8b7cfe4de37c08",
+  "api_names": [
+    "buildDroid(",
+    "componentAvailable(",
+    "droidCanReach(",
+    "dump(",
+    "enumDroid(",
+    "enumFeature(",
+    "enumRange(",
+    "enumResearch(",
+    "enumStruct(",
+    "getDroidLimit(",
+    "getDroidProduction(",
+    "isStructureAvailable(",
+    "makeTemplate(",
+    "orderDroid(",
+    "orderDroidBuild(",
+    "orderDroidLoc(",
+    "orderDroidObj(",
+    "pickStructLocation(",
+    "playerPower(",
+    "pursueResearch(",
+    "queuedPower(",
+    "structureIdle("
+  ],
+  "runs": {
+    "seed": {
+      "games": 4,
+      "wins": 0,
+      "losses": 4,
+      "kills": 33,
+      "lost": 1328,
+      "maximum_logp_error": 2.5033950805664062e-06
+    },
+    "contact_checked": {
+      "games": 4,
+      "wins": 0,
+      "losses": 4,
+      "kills": 52,
+      "lost": 1042,
+      "maximum_logp_error": 1.049041748046875e-05
+    },
+    "round2": {
+      "games": 2,
+      "wins": 0,
+      "losses": 2,
+      "kills": 18,
+      "lost": 547,
+      "maximum_logp_error": 9.5367431640625e-06
+    }
+  }
+}

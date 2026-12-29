@@ -1,0 +1,28 @@
+{
+  "training": [
+    "external-8cfcf268491646699e6a1ce2537a364a",
+    "external-b0f3c344ffe24d17b5402a65b715a78a"
+  ],
+  "held_out": "external-c51cde00968b42aa93d8a6b98cadc4b4",
+  "samples": {
+    "lab": 90,
+    "body": 307,
+    "drive": 307,
+    "order": 8597,
+    "target": 2317
+  },
+  "before": {
+    "lab": 1.7046,
+    "body": 2.633,
+    "drive": 1.3752,
+    "order": 0.4328,
+    "target": 4.9204
+  },
+  "after": {
+    "lab": 4.869,
+    "body": 0.4615,
+    "drive": 0.2107,
+    "order": 0.2544,
+    "target": 0.2862
+  }
+}

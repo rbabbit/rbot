@@ -1,0 +1,13 @@
+{
+  "job": "C:\\llama\\wz-runs\\external-42543e2185f4476c9c8d911d4b80bd88",
+  "package": "a2fcafc3140e41708fbabfad74e933a87ddda0a24c352dfe6b7d8848152cf726",
+  "model": "00ab6d0a081dc494191aeeccf9402cb7d1589117561a03c849506de8f589604c",
+  "seconds": 879,
+  "outcome": -1.0,
+  "score": {
+    "kills": 8,
+    "droidsLost": 312,
+    "structureKills": 0,
+    "structuresLost": 97
+  }
+}

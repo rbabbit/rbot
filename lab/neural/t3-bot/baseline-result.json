@@ -1,0 +1,26 @@
+{
+  "complete": true,
+  "seconds": 1119,
+  "players": [
+    {
+      "usertype": "loser",
+      "kills": 64,
+      "droidsLost": 266,
+      "droidsBuilt": 262,
+      "droids": 0,
+      "position": 0,
+      "structureKills": 0,
+      "structuresLost": 106
+    },
+    {
+      "usertype": "contender",
+      "kills": 266,
+      "droidsLost": 64,
+      "droidsBuilt": 257,
+      "droids": 150,
+      "position": 1,
+      "structureKills": 106,
+      "structuresLost": 0
+    }
+  ]
+}

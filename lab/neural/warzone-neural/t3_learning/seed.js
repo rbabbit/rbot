@@ -1,0 +1,167 @@
+// t3-bot experimental controller, Warzone 4.7, 1v1 ground combat.
+// All probabilities, including object selection, are reproduced by the trainer.
+const home=startPositions[me], goal=startPositions[1-me], H=T3.heads, P=T3.params;
+const avg=(a,f)=>a.length?a.reduce((s,v)=>s+f(v),0)/a.length:0;
+const yes=x=>Number(!!x);
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const log=(tag,r)=>dump(tag+"@"+JSON.stringify(r));
+function dot(w,x,b=0){
+    for(let i=0;i<x.length;i++) b+=w[i]*x[i];
+    return b;
+}
+let state, cache, trace, visible, money;
+function start(d){
+    const local=d?[d.x/37,d.y/150,1-d.health/100,(d.range||0)/2048,yes(d.canHitGround)]:[0,0,0,0,0];
+    const x=state.concat(local);
+    cache=P["encoder.weight"].map((w,i)=>Math.tanh(dot(w,x,P["encoder.bias"][i])));
+    trace=[local,[]];
+}
+function finish(id,accepted,info){
+    if(trace[1].length) log("T3",[...trace,id,yes(accepted),info]);
+}
+function score(h,i){
+    return dot(P["heads."+h+".weight"][i],cache,P["heads."+h+".bias"][i]);
+}
+function sample(h,ids,z,features){
+    const max=Math.max(...z), w=z.map(v=>Math.exp(v-max)), sum=w.reduce((a,b)=>a+b,0);
+    let r=Math.random()*sum, k=0;
+    while(k+1<w.length && r>=w[k]) r-=w[k++];
+    const i=ids?ids[k]:k;
+    trace[1].push([h,i,ids,Math.log(w[k]/sum),features||null]);
+    return i;
+}
+function choose(h,legal){
+    const ids=legal?legal.map(a=>H[h].indexOf(a)):null;
+    if(ids&&ids.length===1)return H[h][ids[0]];
+    const z=ids?ids.map(i=>score(h,i)):H[h].map((_,i)=>score(h,i));
+    return H[h][sample(h,ids,z)];
+}
+function point(d,items){
+    if(items.length===1)return items[0];
+    const features=items.map(o=>[o.x/37,o.y/150,(o.health||0)/100,dist(d,o)/150,
+        yes(o.type===STRUCTURE),yes(o.canHitGround),yes(o.droidType===DROID_CONSTRUCT),yes(o.stattype===FACTORY)]);
+    const weights=H.target.map((_,i)=>score("target",i));
+    return items[sample("target",null,features.map(x=>dot(weights,x)),features)];
+}
+function command(d,repairs){
+    const targets=visible.filter(e=>e.isVTOL?d.canHitAir:d.canHitGround);
+    const actions=["keep","stop","move","scout"];
+    if(targets.length)actions.push("attack");
+    if(repairs&&d.health<100)actions.push("rtr");
+    start(d);
+    const op=choose("order",actions);
+    let x=d.x,y=d.y,ok=true,enemy=null;
+    if(op==="attack"){
+        const e=point(d,targets);
+        x=e.x;y=e.y;enemy=e.id;
+        ok=orderDroidObj(d,DORDER_ATTACK,e);
+    }else if(op==="move"||op==="scout"){
+        x=choose("x");y=choose("y");
+        ok=droidCanReach(d,x,y)&&orderDroidLoc(d,op==="move"?DORDER_MOVE:DORDER_SCOUT,x,y);
+    }else if(op!=="keep"){
+        ok=orderDroid(d,op==="stop"?DORDER_STOP:DORDER_RTR);
+    }
+    finish(d.id,ok,[op,d.x,d.y,x,y,enemy,d.order,d.weapons[0].lastFired]);
+}
+function labs(free){
+    const pool=new Map(enumResearch().map(r=>[r.id,r.power]));
+    for(const lab of free){
+        const ids=Array.from(pool.keys()).filter(k=>pool.get(k)<=money && H.lab.includes(k));
+        if(!ids.length)break;
+        start();
+        const id=choose("lab",["wait",...ids]);
+        const ok=id==="wait"||pursueResearch(lab,id);
+        if(ok&&id!=="wait"){money-=pool.get(id);pool.delete(id);}
+        finish(lab.id,ok,["lab",id]);
+    }
+}
+function plants(free,room,truckRoom){
+    const bodies=H.body.filter(b=>componentAvailable(b));
+    const drives=H.drive.filter(p=>componentAvailable(p));
+    const parts=H.tank.slice(1).filter(k=>componentAvailable(k));
+    const robots=H.borg.slice(1).filter(k=>componentAvailable(k)&&componentAvailable(T3.borgs[k])&&componentAvailable("CyborgLegs"));
+    for(const f of free){
+        if(room<=0)break;
+        const borg=f.stattype===CYBORG_FACTORY;
+        const choices=borg?robots:parts.filter(p=>p!=="Spade1Mk1"||truckRoom>0);
+        const legalBodies=bodies.filter(b=>T3.sizes[b]<=f.modules);
+        if(!choices.length||(!borg&&(!legalBodies.length||!drives.length)))continue;
+        start();
+        const h=borg?"borg":"tank",part=choose(h,["wait",...choices]);
+        if(part==="wait"){finish(f.id,true,[h,part]);continue;}
+        const body=borg?T3.borgs[part]:choose("body",legalBodies);
+        const prop=borg?"CyborgLegs":choose("drive",drives);
+        const t=makeTemplate(me,"t3",body,prop,"",part);
+        const ok=t&&t.cost<=money&&buildDroid(f,"t3",body,prop,"","",part);
+        if(ok){
+            money-=t.cost;room--;
+            if(part==="Spade1Mk1")truckRoom--;
+        }
+        finish(f.id,ok,[h,part,body,prop,t?t.cost:null]);
+    }
+}
+function work(idle,all){
+    const damaged=all.filter(s=>s.status===BUILT && s.health<100);
+    const sites=all.filter(s=>s.status!==BUILT);
+    const oil=enumFeature(me,"OilResource").filter(o=>!all.some(s=>dist(s,o)<=1));
+    const kinds=Object.keys(T3.costs).filter(k=>isStructureAvailable(k,me));
+    const taken=new Set();
+    for(const d of idle){
+        const legal=["wait"];
+        if(damaged.length)legal.push("repair");
+        if(sites.length)legal.push("assist");
+        for(const k of kinds)if(T3.costs[k]<=money&&(k!=="A0ResourceExtractor"||oil.length))legal.push(k);
+        if(legal.length===1)continue;
+        start(d);
+        const k=choose("build",legal);
+        let ok=true,p=null;
+        if(k==="repair"||k==="assist"){
+            p=point(d,k==="repair"?damaged:sites);
+            ok=orderDroidObj(d,k==="repair"?DORDER_REPAIR:DORDER_HELPBUILD,p);
+        }else if(k!=="wait"){
+            p=k==="A0ResourceExtractor"?point(d,oil):pickStructLocation(d,k,choose("bx"),choose("by"));
+            ok=p&&!taken.has(p.x+","+p.y)&&droidCanReach(d,p.x,p.y)&&orderDroidBuild(d,DORDER_BUILD,k,p.x,p.y);
+            if(ok){taken.add(p.x+","+p.y);money-=T3.costs[k];}
+        }
+        finish(d.id,ok,["build",k,p?p.x:null,p?p.y:null]);
+    }
+}
+function t3Tick(){
+    const army=enumDroid(me),all=enumStruct(me),built=all.filter(s=>s.status===BUILT);
+    const units=army.filter(d=>d.weapons&&d.weapons.length), trucks=army.filter(d=>d.droidType===DROID_CONSTRUCT);
+    visible=enumRange(home.x,home.y,Math.ceil(Math.hypot(mapWidth,mapHeight)),ENEMIES,true)
+        .filter(o=>o.type===DROID||o.type===STRUCTURE);
+    const e=visible.filter(o=>o.type===DROID);
+    const labsBuilt=built.filter(s=>s.stattype===RESEARCH_LAB),freeLabs=labsBuilt.filter(structureIdle);
+    const fac=built.filter(s=>s.stattype===FACTORY||s.stattype===CYBORG_FACTORY);
+    const free=fac.filter(structureIdle);
+    const busy=fac.filter(s=>!structureIdle(s)).map(s=>getDroidProduction(s)).filter(Boolean);
+    const cx=avg(units,d=>d.x),cy=avg(units,d=>d.y);
+    const isBorg=d=>Object.prototype.hasOwnProperty.call(T3.borgs,d.weapons[0].id);
+    state=[gameTime/1800000,Math.min(3,playerPower(me)/3000),queuedPower(me)/3000,units.length/150,trucks.length/30,
+        units.filter(isBorg).length/150,avg(units,d=>d.health)/100,cx/37,cy/150,
+        avg(units,d=>yes(d.order===DORDER_MOVE||d.order===DORDER_SCOUT)),avg(units,d=>Math.hypot(d.x-cx,d.y-cy))/50,
+        e.length/100,avg(e,d=>d.x)/37,avg(e,d=>d.y)/150,(visible.length-e.length)/60,all.length/120,
+        labsBuilt.length/5,freeLabs.length/5,fac.filter(s=>s.stattype===FACTORY).length/5,fac.filter(s=>s.stattype===CYBORG_FACTORY).length/5,
+        enumStruct(me,"A0ResourceExtractor").length/40,enumStruct(me,"A0PowerGenerator").length/10,home.x/37,home.y/150,goal.x/37,goal.y/150];
+    log("FRAME",[gameTime,state,visible.map(e=>e.id)]);
+    money=playerPower(me)-queuedPower(me);
+    const idle=trucks.filter(d=>![DORDER_BUILD,DORDER_HELPBUILD,DORDER_REPAIR,DORDER_DEMOLISH].includes(d.order));
+    const repairs=enumStruct(me,"A0RepairCentre3").some(s=>s.status===BUILT);
+    const jobs=[];
+    if(freeLabs.length)jobs.push(()=>labs(freeLabs));
+    if(idle.length)jobs.push(()=>work(idle,all));
+    if(free.length)jobs.push(()=>plants(free,getDroidLimit(me)-army.length-busy.length,
+        getDroidLimit(me,DROID_CONSTRUCT)-trucks.length-busy.filter(d=>d.droidType===DROID_CONSTRUCT).length));
+    // Don't give a fixed spending priority to one action family.
+    while(jobs.length)jobs.splice(Math.floor(Math.random()*jobs.length),1)[0]();
+    for(const d of units)command(d,repairs);
+}
+function eventStartLevel(){
+    if(mapWidth!==37||mapHeight!==150){debug("t3 training fixture requires 37x150");return;}
+    setTimer("t3Tick",6000);
+    queue("t3Tick",200);
+}
+function eventDroidBuilt(d,f){if(d.player===me)log("UNIT",[gameTime,d.id,f?f.id:null,d.weapons.length?d.weapons[0].id:d.droidType]);}
+function eventStructureBuilt(s,d){if(s.player===me)log("SITE",[gameTime,s.id,s.x,s.y]);}
+function eventResearched(r,lab,player){if(player===me)log("TECH",[gameTime,r.id]);}

@@ -1,0 +1,128 @@
+{
+ "package": "4957c4afad99433d64a4c58525bbdfcf5f056d19fc86c20557e46164cfb501c8",
+ "traits": {
+  "period": 1500,
+  "interval": 12000,
+  "temp": {
+   "lab": 0.36,
+   "tank": 0.9,
+   "body": 0.8,
+   "borg": 0.8
+  },
+  "prior": {
+   "tank": {
+    "MG2Mk1": 5.27113368296877,
+    "Rocket-Pod": 6.13580433634822,
+    "Rocket-MRL": 6.786803195834937,
+    "Rocket-LtA-T": 6.19854935717388
+   },
+   "borg": {
+    "CyborgChaingun": 7.01158288900927
+   },
+   "drive": {
+    "HalfTrack": 7.106418995950228
+   },
+   "body": {
+    "Body1REC": 7.011724642912774,
+    "Body2SUP": 6.386720985116755
+   },
+   "lab": {
+    "R-Cyborg-Metals01": 16.371973333333333,
+    "R-Vehicle-Metals01": 16.063973333333333,
+    "R-Struc-Research-Upgrade02": 15.755973333333333,
+    "R-Wpn-Rocket-Damage02": 15.755973333333333,
+    "R-Struc-Factory-Upgrade01": 15.755973333333333,
+    "R-Cyborg-Metals02": 15.233306666666667,
+    "R-Wpn-Rocket02-MRL": 14.71464,
+    "R-Vehicle-Metals02": 14.454640000000001,
+    "R-Struc-Research-Upgrade03": 14.198640000000001,
+    "R-Wpn-Rocket-Damage03": 14.198640000000001,
+    "R-Wpn-Rocket-ROF01": 14.195973333333333,
+    "R-Struc-RepairFacility": 13.747973333333334,
+    "R-Wpn-Rocket01-LtAT": 12.85464,
+    "R-Cyborg-Metals03": 12.85464,
+    "R-Struc-Research-Upgrade04": 12.409306666666666,
+    "R-Vehicle-Metals03": 12.409306666666666,
+    "R-Wpn-Rocket-Accuracy01": 12.40664,
+    "R-Vehicle-Body02": 11.62264,
+    "R-Wpn-Rocket-Damage04": 11.229306666666666,
+    "R-Wpn-Rocket-ROF02": 11.229306666666666,
+    "R-Sys-Sensor-Upgrade01": 11.02664,
+    "R-Cyborg-Metals04": 10.57464,
+    "R-Struc-Research-Upgrade05": 10.451973333333335,
+    "R-Wpn-Rocket-Accuracy02": 9.745306666666668,
+    "R-Wpn-Rocket-Damage05": 9.397306666666665,
+    "R-Struc-Power-Upgrade01": 8.811973333333334,
+    "R-Wpn-Rocket-ROF03": 8.175973333333333,
+    "R-Struc-Research-Upgrade06": 8.125306666666667,
+    "R-Wpn-RocketSlow-Accuracy01": 8.013306666666667,
+    "R-Sys-Sensor-Upgrade02": 7.7959733333333325,
+    "R-Wpn-Rocket02-MRLHvy": 7.69464,
+    "R-Wpn-Rocket07-Tank-Killer": 6.43464,
+    "R-Wpn-RocketSlow-Accuracy02": 5.905306666666666,
+    "R-Struc-Factory-Upgrade04": 5.75464,
+    "R-Cyborg-Metals05": 5.695973333333333,
+    "R-Struc-Research-Upgrade07": 5.501306666666666,
+    "R-Cyborg-Hvywpn-TK": 5.391973333333334,
+    "R-Struc-Power-Upgrade01b": 4.2973066666666675,
+    "R-Vehicle-Metals04": 4.054639999999999
+   }
+  },
+  "trust": {
+   "lab": 0.95,
+   "body": 0.92,
+   "drive": 0.87,
+   "borg": 0.85,
+   "tank": 0.93
+  },
+  "bias": {
+   "tank": {
+    "Rocket-MRL": 3,
+    "Rocket-MRL-Hvy": 10,
+    "Rocket-HvyA-T": 7,
+    "Rocket-Pod": 1,
+    "Rocket-LtA-T": 3
+   },
+   "body": {
+    "Body2SUP": 5
+   },
+   "build": {
+    "wait": 8
+   }
+  },
+  "plan": [
+   -1.0268350551664736,
+   0.635414697965872,
+   0.21162043147624024,
+   -0.14625440640687176,
+   0.24483121438030997,
+   2.326802891228564,
+   -0.20251634689960107
+  ],
+  "rally": 0.11864406779661017,
+  "focus": 7,
+  "center": 1.5,
+  "engage": -4,
+  "reach": 10,
+  "keep": 11,
+  "repair": -6,
+  "scout": 4,
+  "advance": 1,
+  "aim": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   -4,
+   -7
+  ]
+ },
+ "model": "round2",
+ "parent": "volley",
+ "controller": "group.js"
+}

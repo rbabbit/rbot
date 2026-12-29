@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Warzone 2100 · Neural Lab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 40'%3E%3Cpath fill='%23ffb644' d='M0 4h9l9 20 3-7-6-13h9l9 20 8-20h7L33 39l-8-16-7 16z'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--ink:#f1f3f6;--dim:#a2adbc;--line:#30353d;--bg:#0e1014;--card:#191c22;--gold:#ffb644;--green:#66dcb1;--red:#ff8385;--font:"Segoe UI",Arial,sans-serif;--display:Bahnschrift,"Arial Narrow",var(--font)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.46 var(--font);font-variant-numeric:tabular-nums}h1,h2,h3,p{margin:0}h1,h2,.title{font-family:var(--display);font-weight:600;line-height:1.18}h1{font-size:32px;letter-spacing:-.8px}h2{font-size:21px;letter-spacing:-.4px}h3{font-size:15px;font-weight:600}small,.muted,time{font-size:13px;color:var(--dim)}button,select,input,.btn{color:inherit;font:inherit;background:#22262e;border:1px solid #393f49;padding:10px 14px;border-radius:8px;min-width:0}button,select,.btn,a{cursor:pointer;transition:background .16s,color .16s,border-color .16s}a{text-decoration:none;color:inherit}button,.btn,.inline{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600}button:hover:not(:disabled),.btn:hover,select:hover{border-color:#666f7b;background:#2c313b}button:disabled{opacity:.47;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}svg{width:19px;height:19px;vertical-align:middle;flex:none}select,input{width:100%;min-height:44px}select{appearance:none;padding-right:32px;text-overflow:ellipsis;background:#111419 url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%23cad1da' stroke-width='1.7' fill='none'/%3E%3C/svg%3E") no-repeat right 13px center}input{background:#111419}input[type=checkbox]{min-height:auto;width:16px;height:16px;accent-color:var(--gold)}label,.label{font-size:14px;color:#d0d5dd;display:block;margin-bottom:7px;font-weight:500}header{background:#14161b;border-bottom:1px solid #2b2f36}.wrap{width:min(1300px,92%);margin:auto}.between,.row,nav,.brand,.navwrap,.status,.tag,.links{display:flex;align-items:center;gap:12px}.between{justify-content:space-between}.navwrap{min-height:74px;gap:clamp(24px,5vw,80px)}.brand{flex:none;gap:11px}.brand svg{width:46px;height:42px}.brand b{font:700 21px/1 var(--display);letter-spacing:.4px}.brand span{display:block;font:600 12px/1 var(--display);letter-spacing:3.2px;color:var(--gold);margin-top:5px}nav{gap:clamp(12px,2.2vw,35px);align-self:stretch}nav a{align-self:stretch;color:#b0b7c3;position:relative;display:flex;gap:9px;align-items:center;font-weight:500;white-space:nowrap}nav a.active,nav a:hover{color:var(--gold)}nav a.active:after{content:'';position:absolute;bottom:-1px;width:100%;height:3px;background:var(--gold)}.status{margin-left:auto;font-size:13px;white-space:nowrap;color:#c4ccd6;gap:9px}.dot:before{content:'';width:7px;height:7px;background:currentColor;border-radius:50%;display:inline-block;flex:none}.online:before{background:var(--green);box-shadow:0 0 10px #64d8a544}.ghost,.link{border:0;background:none;padding:4px;color:var(--dim);font-size:14px;font-weight:500}.link{color:var(--gold);padding:4px 0}.link:hover:not(:disabled),a.link:hover{background:none;color:#ffd596}.icon{padding:8px;line-height:1;display:inline-flex;align-items:center;justify-content:center;border-radius:7px}.icon:hover{background:#373e49;color:white}.status .icon{margin-left:5px}main{padding-bottom:60px}.pagehead{margin:31px 0 20px}.pagehead .row{gap:15px}.tag{font-size:13px;font-weight:600;gap:7px;padding:4px 11px;background:#252a33;color:#c4cbd5;border-radius:6px;width:fit-content;line-height:1.45}.win,.ok{color:var(--green)}.loss,.error{color:var(--red)}.tag.win{background:#1c3531}.tag.loss{background:#3a242b}.tag.warn{color:var(--gold);background:#362d20}.grid{display:grid;grid-template-columns:minmax(0,1.93fr) minmax(350px,1fr);gap:20px;align-items:start}.panel{border-radius:14px;border:1px solid var(--line);background:var(--card);min-width:0;overflow:hidden}.pad{padding:23px 25px}.hero{align-self:stretch;display:flex;flex-direction:column}.scene{flex:auto;position:relative;isolation:isolate;display:flex;align-items:center;min-height:240px;background:radial-gradient(ellipse at 81% 68%,#4c422f88,transparent 56%),linear-gradient(112deg,#20242b,#1a1f25 62%,#292a28);overflow:hidden}.scene:before,.scene:after{content:'';position:absolute;inset:0;z-index:-3;background-image:linear-gradient(#d3dbed12 1px,transparent 1px),linear-gradient(90deg,#d3dbed12 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(90deg,transparent,#000 60%)}.scene:after{z-index:-1;background:linear-gradient(0deg,#0e111652,transparent 45%)}.scene .terrain{position:absolute;inset:0 0 0 auto;height:100%;width:66%;opacity:.32;z-index:-2;mask-image:linear-gradient(90deg,transparent,black 30%)}.tank{position:absolute;right:2.2%;width:48%;height:89%;object-fit:contain;z-index:0;filter:drop-shadow(0 10px 7px #0007)}.plus{position:absolute;top:17px;right:19px;font:18px monospace;color:#c9b48699}.plus.low{top:auto;bottom:17px;right:48%}.intro{width:51%;padding:26px 0 26px 29px;position:relative}.kicker{font:600 12px/1.4 var(--display);letter-spacing:1.8px;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:9px}.kicker:before{content:'';display:block;width:24px;height:2px;background:currentColor}.title{font-size:clamp(35px,3.25vw,49px);letter-spacing:-1.3px;line-height:1.04;margin:12px 0 10px;overflow-wrap:anywhere}.intro p{max-width:395px;color:#c2cad5;line-height:1.5;font-size:15px}.versionline{margin-top:17px;display:flex;flex-wrap:wrap;gap:6px 9px;align-items:center;color:#c1c8d0;font-size:14px}.versionline svg{width:16px;color:var(--gold)}.versionline b{overflow-wrap:anywhere;color:var(--ink);font-weight:600}.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding:21px 0;background:#191d23}.stat{min-width:0;padding:0 clamp(14px,2vw,29px);border-right:1px solid var(--line)}.stat:last-child{border:0}.stat span{display:flex;align-items:center;gap:8px;font-size:14px;color:#b6bfcc;white-space:nowrap}.stat svg{width:17px;height:17px}.stat strong{display:block;font:600 32px/1 var(--display);letter-spacing:-.7px;margin-top:10px}.stat em{font-style:normal;color:#7e8896;font-size:18px}.setup h2,.sectionTitle{display:flex;gap:10px;align-items:center}.setup h2 svg,.sectionTitle svg{color:var(--gold);width:21px;height:21px}.setup{align-self:stretch;display:flex;flex-direction:column}.setup h2{margin-bottom:20px}.setup .full{margin-top:auto}.setup details{padding-bottom:3px}.segments{display:flex;gap:7px}.segments button{flex:1;padding:8px 6px;font-weight:500;font-size:14px}.segments button:last-child{flex:2.2}.segments [aria-pressed=true]{border-color:var(--gold);background:#392e1e;color:var(--gold);font-weight:600}.space{margin-top:16px}.primary{background:var(--gold);border:1px solid var(--gold);font-weight:650;color:#241909;padding:12px 16px}.primary:hover:not(:disabled){background:#ffc463;border-color:#ffc463}.full{width:100%}.setup details{margin:15px 0 18px}summary{cursor:pointer;color:#bec7d3;font-size:14px}details[open] summary{margin-bottom:12px}summary:hover{color:white}.setup details .space{margin:11px 0}.setup details small{line-height:1.4;display:block}.stop{color:var(--red);background:#39232a;border-color:#69414a}.subhead{padding:21px 24px 16px;flex-wrap:wrap}.tablewrap{overflow:auto}table{border-spacing:0;width:100%;white-space:nowrap;text-align:left;font-size:14px}th{color:var(--dim);font-size:13px;font-weight:500;background:#15181e;padding:10px 14px}td{padding:14px;border-top:1px solid #2a2f37}td:first-child,th:first-child{padding-left:24px}td:last-child,th:last-child{padding-right:24px;text-align:right}td small{display:block;margin-top:3px}td b{font-weight:600}.tag svg{width:14px;height:14px}.preview th,.preview td{padding-left:10px;padding-right:10px}.preview td:first-child,.preview th:first-child{padding-left:24px}.preview td:last-child,.preview th:last-child{padding-right:17px}.preview td{padding-block:16px}.download{color:#c7d2df;border:1px solid #383d46;background:#22262c}.download svg{width:16px;height:16px}.detail{margin-left:7px}.hint{color:#b3bdca;font-size:14px;line-height:1.55}.summary{margin:14px 0;color:#d3d9e1}.bar{height:7px;background:#343a43;border-radius:6px;overflow:hidden;margin:9px 0 10px}.bar i{display:block;height:100%;background:var(--gold);border-radius:6px}.callout{border:1px solid #51412d;background:#2b261f;color:#e7d7be;padding:13px 15px;display:flex;align-items:flex-start;gap:11px;font-size:14px;border-radius:9px}.callout svg{color:var(--gold);margin-top:1px}.bottom{margin-top:20px}.foot{padding:15px 24px;color:var(--dim);font-size:14px;border-top:1px solid var(--line)}.foot a{white-space:nowrap}.sub{margin:8px 0 20px}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.facts b,.facts span{display:block;overflow-wrap:anywhere}.facts b{font-weight:600}.facts span{font-size:13px;color:var(--dim);margin-bottom:4px}.links{flex-wrap:wrap}nav a svg,.link svg{width:17px}.filter{width:auto;max-width:100%}.log{background:#0e1115;border-radius:8px;margin:18px 0 0;padding:20px;white-space:pre-wrap;font:13px/1.6 Consolas,monospace;color:#cad3df;overflow-wrap:anywhere;max-height:63vh;overflow:auto}.message:empty{display:none}.message{margin-top:12px;font-size:14px;overflow-wrap:anywhere}.errorbox{border:1px solid #72464e;color:var(--red);padding:14px;border-radius:10px;margin:18px 0}dialog{color:inherit;background:var(--card);padding:0;max-width:min(94vw,590px);width:100%;border-radius:14px;border:1px solid #474e59;box-shadow:0 18px 60px #0008}dialog::backdrop{background:#06080cbb;backdrop-filter:blur(4px)}.sep{border-top:1px solid var(--line);padding-top:16px;margin-top:17px}.lineage{margin-top:12px;font-size:14px;color:#c1c8d2}.live{grid-column:1/-1}.live .facts{grid-template-columns:repeat(4,1fr);margin-top:20px}.live b{font:600 24px var(--display)}[hidden]{display:none!important}
+@media(max-width:1100px){.wrap{width:95%}.grid{grid-template-columns:minmax(0,1.7fr) minmax(310px,1fr);gap:14px}.pad{padding:20px}.navwrap{gap:30px}nav{gap:20px}.intro{padding-left:20px;width:54%}.tank{width:44%}.stat{padding:0 14px}.stat span{font-size:13px;gap:5px}.stat strong{font-size:28px}.preview .optional{display:none}.preview td:first-child,.preview th:first-child{padding-left:16px}.brand b{font-size:18px}}
+@media(max-width:925px){.navwrap{flex-wrap:wrap;padding-top:15px;gap:8px}nav{order:3;width:100%;height:49px;gap:26px;overflow:auto}nav a.active:after{bottom:0}.grid{grid-template-columns:1fr}.wrap{width:92%}.tank{width:44%;right:3%}.setup{align-self:stretch}.preview .optional{display:table-cell}.pagehead{margin:23px 0 16px}.setup details{margin:14px 0}.stat{padding:0 22px}.intro{padding:28px}.scene{min-height:240px}.preview td:first-child,.preview th:first-child{padding-left:22px}}
+@media(max-width:640px){body{font-size:14px}.brand{gap:6px}.brand svg{width:34px}.brand b{font-size:16px}.brand span{font-size:10px;letter-spacing:2.5px}.status{font-size:12px;gap:6px}.status .icon{margin:0;padding:6px}nav{gap:19px;font-size:13px}nav a{gap:5px}nav a svg{display:none}.pagehead h1{font-size:25px}.pagehead .row{gap:8px}.pagehead time{display:none}.intro{width:100%;padding:19px}.title{font-size:33px;margin:14px 0 20px;max-width:55%}.intro p{font-size:14px;max-width:100%;margin-top:30px}.intro .kicker{font-size:10px;max-width:55%;letter-spacing:1px}.tank{width:42%;height:102px;right:3%;top:7px}.plus{display:none}.scene{min-height:0}.versionline{margin-top:12px;font-size:13px}.stats{grid-template-columns:1fr 1fr;gap:19px 0;padding:16px 0}.stat{padding:0 18px}.stat:nth-child(2){border:0}.stat strong{font-size:25px;margin-top:6px}.subhead{padding:18px 15px 14px}.preview .optional,.preview .suboptional{display:none}.preview td:first-child,.preview th:first-child{padding-left:12px}.preview td:last-child,.preview th:last-child{padding-right:10px}.preview td,.preview th{padding:11px 5px;font-size:13px}.detail{margin:0;padding:6px}.preview .icon{padding:6px}.preview .tag{font-size:12px;padding:4px 7px}.foot{padding:13px 15px}.pad{padding:17px}.between{flex-wrap:wrap;gap:9px}.live .facts{grid-template-columns:1fr 1fr}.row{flex-wrap:wrap}h2{font-size:19px}.pagehead .tag{font-size:12px}.wrap{width:94%}nav{justify-content:space-between;gap:8px}.filter{width:100%}}
+.remote-panel{padding:23px 25px;background:linear-gradient(112deg,#20252d,#191d23);margin-bottom:20px}
+.remote-panel .facts{grid-template-columns:repeat(4,1fr)}
+.mpgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#mpSummary{display:grid;gap:4px;margin:12px 0}#mpSummary .link{justify-self:start}#mp td[colspan]{white-space:normal}#mpTest+small{display:block}#mp .hint{margin-top:11px}
+#mp .callout{margin-top:15px}
+#mp .links{margin-top:17px}
+#mp .links a{font-size:15px}
+#mp summary{font-size:15px}
+#mp .message{margin:14px 0 0}
+#mp .dot{display:inline-flex}
+#mp .step{font-size:13px;color:var(--gold);font-family:var(--display);letter-spacing:1.4px;margin-bottom:12px}
+#mp .panel.pad{overflow-wrap:anywhere}
+#mp h2{line-height:1.3}
+#mp .stat{padding:0}
+#mp .light{color:var(--ink)}
+@media(max-width:1120px){.navwrap{gap:18px}nav{gap:17px}nav a{font-size:14px}}
+@media(max-width:1000px){nav a svg{display:none}}
+@media(max-width:760px){.mpgrid{grid-template-columns:1fr}.remote-panel .facts{grid-template-columns:1fr 1fr}.remote-panel{padding:17px}}
+@media(max-width:640px){nav{gap:12px}nav a{font-size:13px}.navwrap{gap:5px}}
+#compare .space{margin-top:18px}.compareInputs{display:grid;grid-template-columns:1.2fr 1.2fr .85fr auto;gap:18px;align-items:end;margin-top:18px}.pairCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}.pairCards .score{font-size:29px;font-weight:650;margin-top:12px}.score span{font-size:15px;font-weight:400;color:var(--dim);margin-right:10px}.pairCards h2{overflow-wrap:anywhere}.pairCards .win{color:#58d6ae}.pairCards .loss{color:#ff8985}#pairLink{margin:10px 0 0 8px}#pairMsg:empty{display:none}#compare .between{flex-wrap:wrap;gap:12px}#compare .kicker{font-size:13px}#pairReport .bar{margin-bottom:14px}
+@media(max-width:1050px){.compareInputs{grid-template-columns:1fr 1fr}}@media(max-width:720px){.compareInputs,.pairCards{grid-template-columns:1fr}#compare .pad{padding:17px}.pairCards .score{font-size:24px}.score span{font-size:13px;margin-right:4px}#pairLink{margin-left:0}}
+@media(max-width:720px){
+ #pairReport thead{display:none}
+ #pairReport table,#pairReport tbody{display:block}
+ #pairReport tr{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:15px;border-bottom:1px solid #343943}
+ #pairReport tr:last-child{border:0}
+ #pairReport td{border:0;padding:0;white-space:normal;overflow-wrap:anywhere;text-align:left}
+ #pairReport td::before{display:block;font-size:12px;color:var(--dim);margin-bottom:4px;content:attr(data-label)}
+}
+</style>
+</head><body>
+<header><div class="wrap navwrap">
+<a class="brand" href="#overview"><svg viewBox="0 0 48 40" fill="#ffb644" aria-hidden="true"><path d="M0 4h9l9 20 3-7-6-13h9l9 20 8-20h7L33 39l-8-16-7 16z"/><path d="m28 4 4 10 4-10z"/></svg><b>WARZONE 2100<span>NEURAL LAB</span></b></a>
+<nav><a href="#overview" data-i="dashboard">Overview</a><a href="#mp" data-i="game">VPS learning</a><a href="#compare" data-i="chart">Compare</a><a href="#matches" data-i="history">Matches</a><a href="#versions" data-i="layers">Bot versions</a><a href="#logs" data-i="terminal">Log</a></nav>
+<div class="status dot" id="connection"><span id="connectionText">Connecting</span><button id="refresh" class="icon" title="Refresh now" aria-label="Refresh now" data-i="refresh"></button></div></div></header>
+<main class="wrap">
+<p id="offline" class="errorbox" role="alert" hidden></p>
+<div class="between pagehead"><div class="row"><h1 id="heading">Training overview</h1><span id="state" class="dot tag" role="status">Loading</span></div><time id="sync"></time></div>
+<section id="overview">
+<div class="grid">
+<div class="panel hero">
+<div class="scene"><svg class="terrain" viewBox="0 0 500 250" preserveAspectRatio="none" aria-hidden="true"></svg><span class="plus">+</span><span class="plus low">+</span>
+<img class="tank" alt="">
+<div class="intro"><div id="selected" class="kicker">Selected bot</div><div id="bot" class="title">GateHold</div><p id="description"></p><div id="version" class="versionline"></div></div></div>
+<div class="stats">
+<div class="stat"><span data-i="game">Matches</span><strong id="total">–</strong></div>
+<div class="stat"><span data-i="trophy">Wins <em>/</em> Losses</span><strong><b id="wins" class="win">–</b> <em>/</em> <b id="losses" class="loss">–</b></strong></div>
+<div class="stat"><span data-i="chart">Win rate</span><strong id="rate">–</strong></div>
+<div class="stat"><span data-i="cpu">Training steps</span><strong id="steps">–</strong></div></div></div>
+<div class="panel pad setup">
+<h2 data-i="settings">Local training</h2><div id="mpSummary"></div>
+<label for="mode">Bot and learning mode</label><select id="mode"></select>
+<div id="rivals"><label for="opponent" class="space">Practice opponent</label>
+<select id="opponent"><option value="Rotate">Rotate all four</option><option>BFC</option><option>GateHold</option><option>Version4</option><option value="SelfPlay">Self-play against frozen copy</option></select></div>
+<div class="label space" id="countlabel">Matches to play</div>
+<div class="segments" role="group" aria-labelledby="countlabel"><button data-limit="1" aria-pressed="true">1</button><button data-limit="5" aria-pressed="false">5</button><button data-limit="10" aria-pressed="false">10</button><button data-limit="0" aria-pressed="false">Continuous</button></div>
+<details><summary>Advanced settings</summary>
+<label for="lr" class="space">Learning rate</label><select id="lr"><option>0.0001</option><option selected>0.0003</option><option>0.001</option></select>
+<label for="entropy" class="space">Exploration bonus</label><select id="entropy"><option>0</option><option>0.01</option><option>0.05</option></select>
+<label for="epochs" class="space">Passes over each match</label><select id="epochs"><option>1</option><option selected>2</option><option>4</option></select><small class="space">These PPO settings apply to the next run. A backup of the current model is kept before training.</small></details>
+<button id="start" class="primary full" data-i="play" disabled>Start local training</button><button id="stop" class="stop full" data-i="stop" hidden>Stop after match</button>
+<p id="message" role="status" class="message"></p></div>
+<section class="panel pad live" id="live" hidden></section>
+<section class="panel"><div class="between subhead"><h2>Recent local matches</h2><a href="#matches" id="viewAll" class="link inline">View all <i data-i="arrow"></i></a></div><div class="tablewrap"><table class="preview"><thead><tr><th>Played</th><th>Result</th><th class="optional">Opponent</th><th>Duration</th><th class="suboptional">Decisions</th><th>Replay</th></tr></thead><tbody id="recent"></tbody></table></div>
+<div class="foot" id="recentNote"></div></section>
+<section class="panel pad"><h2 class="sectionTitle" data-i="pulse">Learning progress</h2><div id="learning"></div></section>
+</div>
+<section class="panel bottom"><div class="between subhead"><h2>Saved bot tests</h2><span class="muted">Local games · RO_1v1Full_FIX</span></div><div id="diagnostic"></div><div class="tablewrap"><table><thead><tr><th>Bot version</th><th>Result</th><th>Duration</th><th>Kills</th><th>Units lost</th><th>Destinations</th><th>Replay</th></tr></thead><tbody id="tests"></tbody></table></div>
+<p class="foot">These games test fixed bots. They don't update the model or count toward training wins.</p></section>
+</section>
+<section id="matches" hidden><div class="panel"><div class="between subhead"><h2 id="historyTitle">Local training matches</h2><select class="filter" id="filter" aria-label="Filter training matches"></select></div><div class="tablewrap"><table><thead><tr><th>Played</th><th>Bot / mode</th><th>Opponent</th><th>Result</th><th>Duration</th><th>Decisions</th><th>Model updated</th><th>Replay</th></tr></thead><tbody id="history"></tbody></table></div><div class="foot between" id="pages"></div></div></section>
+<section id="versions" hidden>
+<div class="grid"><div class="panel pad hero"><h2 class="sectionTitle" data-i="layers">Working model</h2><div id="modelInfo"></div></div>
+<div class="panel pad"><h2>Save a copy</h2><label class="space" for="versionPolicy">Learning mode</label><select id="versionPolicy"></select><label class="space" for="versionName">Version name</label><input id="versionName" placeholder="e.g. GateHold test 2" maxlength="48"><button id="createVersion" class="primary full space" data-i="plus">Create version</button><p class="message" id="createMsg" role="status"></p></div></div>
+<section class="panel bottom"><div class="between subhead"><h2>Saved versions</h2><span class="muted">Fixed copies · training never changes them</span></div><div class="tablewrap"><table><thead><tr><th>Name</th><th>Learning mode</th><th>Saved</th><th>Steps</th><th>Current weights</th><th>Package</th></tr></thead><tbody id="versionList"></tbody></table></div></section>
+<div class="panel pad bottom"><div class="between"><h2>Upload a saved bot</h2><a href="https://wz2100.uk/lobby" target="_blank" rel="noopener" class="link inline">Open VPS lobby <i data-i="arrow"></i></a></div>
+<p class="hint space">Uploading sends a fixed copy to the VPS. Choose it in the lobby to host a game. This selection has no effect on local training.</p>
+<div class="facts space"><div><label for="savedVersion">Copy to upload</label><select id="savedVersion"></select></div><div><label for="destination">Configured VPS</label><input id="destination" readonly value="wz2100.uk"></div></div>
+<button id="uploadVersion" class="space" data-i="upload">Upload to VPS</button><p class="message" id="uploadMsg" role="status"></p></div></section>
+<section id="logs" class="panel pad" hidden><div class="between"><h2 id="logMode"></h2><label class="row"><input type="checkbox" id="auto" checked> Auto refresh</label></div><p class="hint space">Latest output from the training worker. Changing the next bot doesn't change this log.</p><pre id="log" class="log"></pre></section>
+<section id="compare" hidden>
+<div class="panel pad">
+<div class="between"><h2 class="sectionTitle" data-i="settings">Offline comparison</h2><span class="muted">RO_1v1Full_FIX · 30 min game limit</span></div>
+<div class="compareInputs">
+<div><label for="pairBot">Trained copy</label><select id="pairBot"></select></div>
+<div><label for="pairRival">Practice opponent</label><select id="pairRival"><option value="All">BFC, GateHold &amp; Version4</option><option>BFC</option><option>GateHold</option><option>Version4</option></select></div>
+<div><label for="pairRounds">Rounds per opponent</label><select id="pairRounds"><option>1</option><option>2</option><option>3</option><option>5</option></select></div>
+<button class="primary" data-i="play" id="pairStart" disabled>Run comparison</button>
+<button class="stop" data-i="stop" id="pairStop" hidden>Stop after pair</button>
+</div>
+<p id="pairInfo" class="hint space"></p><div role="status" class="message" id="pairMsg"></div>
+</div>
+<div class="between space"><h2 id="pairTitle">Results</h2><select id="pairHistory" class="filter" aria-label="Comparison history"><option value="">Latest batch</option></select></div>
+<div id="pairReport"></div>
+</section>
+<section id="mp" hidden>
+<div class="panel remote-panel">
+<div class="between"><h2 class="sectionTitle" data-i="pulse">wz2100.uk</h2><button id="syncVps" data-i="refresh">Check VPS &amp; get games</button></div>
+<div id="mpStatus"></div><p id="mpMsg" class="message" role="status"></p>
+</div>
+<div class="mpgrid">
+<section class="panel pad">
+<div class="step">01 &nbsp; MULTIPLAYER</div><h2>Choose a recording bot</h2>
+<p class="hint">These copies use fixed neural weights and sample actions during play. Only games hosted with a recording bot can be used for training here.</p>
+<label for="mpBot" class="space">Version to host or train from</label><select id="mpBot"></select>
+<div id="mpIdentity"></div>
+<div class="links"><button id="mpUpload" data-i="upload">Upload to VPS</button><a class="btn" target="_blank" rel="noopener" href="https://wz2100.uk/lobby">Open lobby &#8599;</a></div>
+<div id="mpGuide"></div>
+<button id="mpTest" class="space" disabled>Test copy locally</button><a id="pairLink" class="btn" href="#compare" hidden>Compare with parent &#8594;</a>
+<small class="space">Plays BFC and the parent bot in parallel. First-generation copies face GateHold.</small><div id="mpBench"></div>
+<details class="sep"><summary>Create another recording bot</summary>
+<label class="space" for="mpPolicy">Local checkpoint</label><select id="mpPolicy"><option value="combined">Combined PPO</option><option value="external">External PPO</option></select>
+<label class="space" for="mpNew">New recording version</label><input id="mpNew" maxlength="48" placeholder="e.g. GateHold test">
+<button id="mpCreate" class="space" data-i="plus">Create local copy</button></details>
+</section>
+<section class="panel pad">
+<div class="step">02 &nbsp; LEARNING ON THIS PC</div><h2>Train a new version</h2>
+<p class="hint">For a manual update, click <b class="light">Check VPS &amp; get games</b>. Only unused games for the selected version go into this update.</p>
+<div id="mpTraining"></div>
+<label class="space" for="mpBatch">Automatic training for the active VPS bot</label>
+<select id="mpBatch"><option value="0">Manual only</option><option value="1">After each game</option><option value="3">After 3 games</option><option value="5">After 5 games</option><option value="10">After 10 games</option></select>
+<p class="hint">The local Lab checks every 90 seconds when automatic training is on. Each update creates a separate candidate from the active version and its unused games. Hosting changes only when you select another version.</p>
+<label class="space" for="mpName">Name for the trained copy</label><input id="mpName" maxlength="48" placeholder="e.g. GateHoldMP2">
+<button id="mpLearn" class="primary full space" data-i="cpu">Train and save new version</button>
+<p class="hint">Your original, local training model and live hosts stay unchanged. Upload the new copy when you want to try it.</p>
+<div id="mpResult"></div>
+</section></div>
+<section class="panel bottom"><div class="subhead between"><h2>Multiplayer training games</h2><span class="muted">Finished 1v1 games with a verified result</span></div>
+<div class="tablewrap"><table><thead><tr><th>Game</th><th>Version</th><th>Finished</th><th>Result</th><th>Decisions</th><th>Training</th></tr></thead><tbody id="mpRows"></tbody></table></div>
+<p class="foot">The Lab retrieves bot decisions and match outcomes over SSH. No player names or chat messages are imported.</p></section>
+</section>
+</main>
+<dialog id="dialog"><div class="pad"><div class="between"><h2>Match details</h2><button aria-label="Close details" class="icon" id="close" data-i="x"></button></div><div id="details"></div></div></dialog>
+<script>
+const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)];
+const icons={
+ dashboard:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ history:'M3 12a9 9 0 1 0 3-6L3 9m0-6v6h6m3-2v5l3 2',
+ layers:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+ terminal:'M4 6l6 6-6 6m9 0h7',refresh:'M20 10A8 8 0 0 0 6 6L3 9m0-6v6h6m-5 5a8 8 0 0 0 14 4l3-3m0 6v-6h-6',
+ settings:'M3 6h4m4 0h10M3 12h10m4 0h4M3 18h5m4 0h9M7 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0M13 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0M8 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+ play:'M6 4L20 12 6 20Z',stop:'M5 5h14v14H5z',
+ trophy:'M7 3h10v6a5 5 0 0 1-10 0zM7 5H3q0 7 5 7m9-7h4q0 7-5 7m-4 2v6m-4 1h8',
+ game:'M8 5h8q4 0 5 6l1 6q0 5-6-1H8q-6 6-6 1l1-6q1-6 5-6zm-2 5h4m-2-2v4m7-1h.1M18 9h.1',
+ chart:'M3 17l6-6 4 4 8-9m-6 0h6v6',cpu:'M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3',
+ pulse:'M2 12h5l3-9 4 18 3-9h5',arrow:'M4 12h16m-6-6 6 6-6 6',plus:'M12 4v16M4 12h16',
+ download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',upload:'M12 15V3M7 8l5-5 5 5M4 15v5h16v-5',
+ x:'M6 6l12 12M6 18 18 6',check:'M4 12l5 5L20 6',next:'M9 5l7 7-7 7',warn:'M12 3 2 21h20zM12 10v4m0 3v.3'};
+function icon(key){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="'+(['play','stop'].includes(key)?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[key]+'"/></svg>'}
+all('[data-i]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.i)));
+document.querySelector('.terrain').innerHTML=Array.from({length:42},(_,i)=>'<path stroke="#bda071" stroke-width=".8" fill="none" transform="translate('+i*9+' '+i*3+')" d="M-200 180Q30 195 36 95T142 5C192 17 213 89 293 62S327 -51 410 -88"/>').join('');
+const modes={
+ combined:['Combined PPO','One model for research, production, gates, movement, scouting, defence and retreats.','The network chooses priorities and group objectives. Scripts assign units, hold the gate and regroup small waves. Warzone handles pathfinding and firing.'],
+ external:['External PPO','Learns army movement, research priorities, unit mix and which gate row to build first.','This flamer and cannon bot started with a new network independent of Version4. Warzone handles pathfinding and firing.'],
+ cannon:['Flamer + cannon','Learns where to gather the army, how to approach the enemy and what idle trucks should build.','Started from Version4. This mode now trains its own copy.'],
+ navigation:['Army movement','Learns staging areas, unit spacing, routes and jobs for idle trucks.','GateHold issues individual orders.'],
+ management:['Base planning','Learns how to balance construction, production, repairs, gates and research.','GateHold executes the chosen priorities.'],
+ economy:['Research budget','Learns when to spend power on research and when to hold back.','The bot follows its existing research plan.'],
+ research:['Research order','Learns which order to use for research priorities.','Research order supports training only.']};
+const entries=Object.entries(modes),label=m=>modes[m]?.[0]||m;
+for(let id of ['mode','filter','versionPolicy']){
+ if(id==='filter')$(id).add(new Option('All learning modes','all'));
+ const legacy=document.createElement('optgroup');legacy.label='Earlier separate modes';
+ for(let [k,v] of entries)(k==='combined'?$(id):legacy).append(new Option((id==='mode'?'GateHold · ':'')+v[0],k));
+ $(id).append(legacy);
+}
+const esc=x=>String(x??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const num=n=>n==null?'—':n.toLocaleString('en-GB');
+const duration=n=>n==null?'—':Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+const date=(t,year=false)=>t?new Date(t*1000).toLocaleString('en-GB',{day:'numeric',month:'short',year:year?'numeric':undefined,hour:'2-digit',minute:'2-digit'}):'—';
+const opponent=r=>r.opponent==='bfc_trainer.js'?'BFC':esc((r.opponent||'—').replace(/\.js$/,''));
+const badge=v=>{let x=({loser:'loss',winner:'win'})[v]||v;return '<span class="tag '+(x==='loss'||x==='win'?x:'')+'">'+(x==='loss'?icon('x')+'Loss':x==='win'?icon('check')+'Win':x==='draw'?'Draw':x==='timeout'?'Time limit':'Unknown')+'</span>'};
+const empty=(n,str)=>'<tr><td colspan="'+n+'" style="text-align:left;color:var(--dim)">'+str+'</td></tr>';
+function facts(pairs){return '<div class="facts space">'+pairs.map(([k,v])=>'<div><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div>').join('')+'</div>'}
+function put(id,s){if($(id).dataset.last!==s){$(id).innerHTML=s;$(id).dataset.last=s}}
+let data=null,limit=1,page=0,connected=false,loading=false,sending=false,versionOp='',first=true;
+const mode=()=>$('mode').value;
+const matches=m=>data.history.filter(r=>r.mode===m);
+function saved(m){let hash=data.checkpoints[m]?.hash;return data.versions.versions.filter(v=>hash&&v.policy_sha256===hash)}
+function identity(m){let cp=data.checkpoints[m],found=saved(m);
+ const latest=data.versions.versions.find(v=>v.mode===m&&!data.mp?.recordings?.[v.id]?.parent);
+ return cp?.error?'Checkpoint unreadable':found.length?found.map(v=>v.name).join(', '):!cp?(m==='cannon'?'Starts from Version4':'New model'):latest?'Unsaved · last local copy '+latest.name:m==='cannon'?'Unsaved · started from Version4':'No saved copy'}
+function setLimit(n){limit=n;all('[data-limit]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.limit)===n)))}
+function showPage(){
+ let key=location.hash.slice(1),names={overview:'Training overview',mp:'VPS learning',compare:'Compare bots',matches:'Match history',versions:'Bot versions',logs:'Training log'};
+ if(!Object.hasOwn(names,key))key='overview';
+ for(let id in names)$(id).hidden=key!==id;
+ $('heading').textContent=names[key];all('nav a').forEach(a=>{a.classList.toggle('active',a.hash==='#'+key);if(a.classList.contains('active'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ window.scrollTo(0,0)
+}
+window.onhashchange=showPage;showPage();
+function replay(r){return r.replay?'<a class="download icon" href="/replay/'+encodeURIComponent(r.job)+'" title="Download replay" aria-label="Download replay '+date(r.timestamp)+'">'+icon('download')+'</a>':'—'}
+function row(r,short){
+ let cells=short?'<td>'+date(r.timestamp)+'</td><td>'+badge(r.outcome)+'</td><td class="optional">'+opponent(r)+'</td>':'<td>'+date(r.timestamp,true)+'</td><td>GateHold · '+esc(label(r.mode))+'</td><td>'+opponent(r)+'</td><td>'+badge(r.outcome)+'</td>';
+ return '<tr>'+cells+'<td>'+duration(r.seconds)+'</td><td class="suboptional">'+num(r.decisions)+'</td>'+(short?'':'<td>'+(r.updated==null?'Unreported':r.updated?'Yes':'No')+'</td>')+'<td>'+replay(r)+'<button class="ghost icon detail" data-job="'+esc(r.job)+'" title="Match details" aria-label="Open match details">'+icon('next')+'</button></td></tr>'
+}
+function historyRows(){
+ const f=$('filter').value,rows=f==='all'?data.history:matches(f),size=12;
+ page=Math.max(0,Math.min(page,Math.ceil(rows.length/size)-1));
+ $('historyTitle').textContent=num(rows.length)+' training matches';
+ put('history',rows.slice(page*size,(page+1)*size).map(r=>row(r,false)).join('')||empty(8,'No training matches in this mode.'));
+ put('pages','<button data-page="-1" '+(page?'':'disabled')+'>Previous</button>Page '+(page+1)+' of '+Math.max(1,Math.ceil(rows.length/size))+'<button data-page="1" '+((page+1)*size>=rows.length?'disabled':'')+'>Next</button>')
+}
+function details(r){
+ let p=r.proof,e=p?.example;
+ $('details').innerHTML='<div class="row space">'+badge(r.outcome)+'<b>GateHold · '+esc(label(r.mode))+'</b></div>'+
+ facts([['Played',date(r.timestamp,true)],['Opponent',opponent(r)],['Game time',duration(r.seconds)],['Decisions',num(r.decisions)],['Model updated',r.updated==null?'Unreported':r.updated?'Yes':'No'],['Total steps after match',num(r.timesteps)]])+
+ (p?'<h3 class="sep">What Warzone recorded</h3>'+facts([['Accepted unit orders',num(p.orders)],['Orders still active after 3s',num(p.matched)],['Position checks',num(p.observed)],['Closer to target',num(p.closer)],['Unit production orders',num(p.production)],['Research requests',num(p.research)],['Construction orders',num(p.builds)],['Unanswered decisions',num(p.pending)]])+
+ (p?.roles?facts([...Object.entries(p.roles).map(([k,v])=>[k+' orders',num(v)]),['Repairs',num(p.repairs)],['Resource orders',num(p.resources)]]):'')+
+ (e?'<p class="hint space">At '+duration(Math.floor(e.time/1000))+', unit '+esc(e.id)+' moved from ('+esc(e.from)+') to ('+esc(e.after)+') toward ('+esc(e.target)+').</p>':'')+
+ '<p class="hint space">Decision network ID changed from '+esc(p.actor_before.slice(0,10))+' to '+esc(p.actor_after.slice(0,10))+'.</p>':'')+
+ '<div class="links sep">'+(r.replay?'<a class="btn primary" href="/replay/'+encodeURIComponent(r.job)+'">'+icon('download')+'Download replay</a>':'No replay recorded')+
+ (p?'<a class="link" target="_blank" rel="noopener" href="/proof/'+encodeURIComponent(r.job)+'">Technical report &#8599;</a>':'')+'</div>';
+ $('dialog').showModal()
+}
+function renderLive(s){
+ $('live').hidden=!s.running;if(!s.running)return;
+ let l=s.live,a=l?.last?.action,m=s.mode;
+ const completed=matches(m).filter(r=>r.timestamp>=s.started).length;
+ let title=s.stopping?'Stopping after this game':s.limit&&completed>=s.limit?'Finishing run':'Match '+(completed+1)+(s.limit?' of '+s.limit:' · continuous');
+ let html='<div class="between"><h2 class="sectionTitle" data-i="pulse">'+icon('pulse')+title+'</h2><span class="muted">'+esc(label(m))+' · '+esc(s.opponent==='Rotate'?(s.log?.split('Opponent ').pop()?.split('\n')[0]?.match(/^(GateHold|BFC|SelfPlay|Version4)$/)?.[0]||'Rotating opponents'):s.opponent||'BFC')+'</span></div>';
+ if(!l||a==null){put('live',html+'<p class="hint space">Waiting for the next game update…</p>');return}
+ let msg='',items=[['Game time',duration(l.seconds)],['Decisions in recent log',l.recent_samples]];
+ if(m==='combined'){
+   const o=l.last.roles||{};
+   items.push(['Army',l.last.units],['Power',l.last.power]);
+   msg='Group objective ('+(l.last.actual||l.last.target).join(', ')+'). Accepted orders · '+o.main+' main, '+o.scout+' scout, '+o.defend+' defend, '+o.retreat+' retreat.'
+ }else if(m==='external'){
+   items=[['Game time',duration(l.seconds)],['Decisions',l.last.seq],['Army size',l.last.units],['Power',l.last.power]];
+   msg=(a[2]?'Scout':'Move')+' toward ('+l.last.target.join(', ')+'). Warzone accepted '+l.last.accepted+' orders for '+l.last.eligible+' eligible units. Research priority is '+['opening tech','specialist tech','the full plan'][a[3]]+'. Targeting '+[50,75,95][a[4]]+' cyborgs and prioritising gate row '+(a[5]?37:38)+'.'
+ }else if(m==='navigation'||m==='cannon')msg='Rally area '+(a[0]+1)+' · spacing option '+(a[1]+1)+' · route '+(a[2]+1)+' · construction choice '+(a[3]+1);
+ else if(m==='management')msg=[['Balanced plan','Infrastructure plan','Research plan'][a[0]],a[1]?'Research on':'Research deferred',a[2]?'Resources on':'Resources deferred',a[3]?'Construction on':'Construction deferred',a[4]?'Factories on':'Factories deferred',a[5]?'Urgent repairs only':'Repair priority',a[6]?'Forward gates first':'Rear gates first'].join(' · ');
+ else msg=m==='economy'?(a?'Defer research spending':'Allow research spending'):(a?'Reverse the research order':'Use the original research order');
+ put('live',html+facts(items)+'<p class="summary">'+esc(msg)+'</p><small>Last engine update '+l.age_seconds+'s ago</small>')
+}
+function renderOverview(s){
+ const m=mode(),rows=matches(m),r=rows[0],p=r?.proof,n=rows.length,w=rows.filter(x=>x.outcome==='win').length,l=rows.filter(x=>x.outcome==='loss').length,d=rows.filter(x=>x.outcome==='draw').length,updates=rows.filter(x=>x.updated).length;
+ $('selected').textContent=(s.running?'Training now':'Selected bot')+(['combined','external','cannon','navigation'].includes(m)?' · Flamer + cannon':'');
+ $('rivals').hidden=m!=='combined';$('bot').textContent='GateHold';
+ put('description','<strong style="color:var(--ink)">'+esc(label(m))+'</strong> · '+esc(modes[m][1]));
+ put('version',icon('layers')+(saved(m).length?'Same weights as':'Working model')+' <a href="#versions" id="modelLink"><b>'+esc(identity(m))+'</b> '+icon('next')+'</a>');
+ $('total').textContent=num(n);$('wins').textContent=w;$('losses').textContent=l;$('rate').textContent=n?+(100*w/n).toFixed(1)+'%':'—';
+ $('steps').textContent=num(s.checkpoints[m]?.steps);
+ put('recent',rows.slice(0,4).map(x=>row(x,true)).join('')||empty(6,'No matches yet. Start training to record the first one.'));
+ $('recentNote').textContent=label(m)+' · '+(d?d+' draws · ':'')+(r?'Last played '+date(r.timestamp,true):'Waiting for a game');
+ let info='<p class="summary">'+(n?updates?'The model updated after <b>'+updates+' of '+n+' matches</b>. '+(!w?'It hasn’t won yet.':'It won '+w+' of '+n+' games.'):'No weight updates were recorded for these games.':'This model has no match history yet.')+'</p>';
+ if(m==='combined')info+='<p class="hint">'+modes[m][2]+'</p>';
+ if(p?.roles)info+=facts(Object.entries(p.roles).map(([k,v])=>[k+' orders',num(v)]));
+ if(p?.observed){
+  const percent=Math.round(p.closer*100/p.observed);
+  info+='<div class="between"><h3>Moved closer to target</h3><b>'+percent+'%</b></div><div class="bar"><i style="width:'+percent+'%"></i></div><p class="hint">'+num(p.closer)+' of '+num(p.observed)+' position checks showed progress after 3 seconds in the last game.</p>';
+ }else info+='<p class="hint">'+modes[m][2]+'</p>';
+ if(r)info+='<button class="link space" data-job="'+esc(r.job)+'">Last match details '+icon('arrow')+'</button>';
+ put('learning',info);
+ let tests=[...s.bench].reverse(),test=tests.find(x=>x.decisions);
+ put('tests',tests.map(b=>'<tr><td><b>'+esc(b.label==='Original'?'Original GateHold':b.label)+'</b><small>vs '+opponent(b)+'</small></td><td>'+badge(b.outcome)+'</td><td>'+duration(b.seconds)+'</td><td>'+num(b.kills)+'</td><td>'+num(b.losses)+'</td><td>'+(b.decisions?num(b.destinations)+' in '+num(b.decisions)+' decisions':'Untracked')+'</td><td>'+replay(b)+'</td></tr>').join('')||empty(7,'No saved bot tests yet.'));
+ put('diagnostic',test&&test.destinations===1?'<div class="callout" style="margin:0 22px 17px">'+icon('warn')+'<span><b>'+esc(test.label)+'</b> picked the same destination ('+esc(test.common_target.join(', '))+') on all '+num(test.decisions)+' decisions in its test.</span></div>':'');
+ renderLive(s)
+}
+function versions(s){
+ let v=s.versions,t=v.task,which=$('versionPolicy').value,cp=s.checkpoints[which],sel=$('savedVersion');
+ const key=JSON.stringify(v.versions);
+ if(sel.dataset.key!==key){
+  const prev=sel.value;sel.replaceChildren(...v.versions.map(r=>new Option(r.name+(r.uploaded_to.length?' · uploaded':''),r.id)));
+  if(prev&&v.versions.some(r=>r.id===prev)&&versionOp!=='create')sel.value=prev;
+  sel.dataset.key=key
+ }
+ put('modelInfo','<div class="title" style="font-size:30px">GateHold · '+label(which)+'</div><p class="hint">'+modes[which][2]+'</p>'+facts([['Saved version match',identity(which)],['Training steps',num(cp?.steps)],['Checkpoint ID',cp?.hash?.slice(0,12)],['Training games',matches(which).length]])+'<p class="hint sep">Training updates the working model. Saving makes a fixed bot with the same weights. Version matches are checked against the checkpoint file.</p>');
+ put('versionList',v.versions.map(r=>'<tr><td><b>'+esc(r.name)+'</b>'+(r.uploaded_to.length?'<small>Uploaded to '+esc(r.uploaded_to.join(', '))+'</small>':'')+'</td><td>'+esc(label(r.mode))+'</td><td>'+date(r.created,true)+'</td><td>'+num(r.timesteps)+'</td><td>'+(s.checkpoints[r.mode]?.hash===r.policy_sha256?'<span class="ok">Exact match</span>':'Different')+'</td><td><a class="link inline" href="/snapshot/'+encodeURIComponent(r.id)+'">'+icon('download')+' Download</a></td></tr>').join('')||empty(6,'No saved versions yet.'));
+ if(!versionOp && !s.policyReady[which])$('createMsg').textContent=which==='research'?'Research order is training only.':'Complete a training match before saving a version.';
+ else if(!versionOp && ['Research order is training only.','Complete a training match before saving a version.'].includes($('createMsg').textContent))$('createMsg').textContent='';
+ if(versionOp){let target=$(versionOp+'Msg');target.textContent=t.message;target.className='message '+(t.state==='error'?'error':t.state==='success'?'ok':'');if(t.state==='error'||t.state==='success')versionOp=''}
+}
+function multiplayer(s){
+ const {recordings,games,remote:r,auto,last}=s.mp;
+ const list=s.versions.versions.filter(v=>recordings[v.id]);
+ const select=$('mpBot'),key=JSON.stringify(list.map(x=>x.id));
+ const name=id=>list.find(v=>v.id===id)?.name||r.versions?.[id]||(!id?'Default scripts':'Unknown version');
+ if(select.dataset.key!==key){
+   const prev=select.value;
+   select.replaceChildren(...list.map(x=>new Option(x.name+' · '+label(x.mode),x.id)));
+   if(recordings[prev])select.value=prev;
+   else if(recordings[r.selected])select.value=r.selected;
+   select.dataset.key=key
+ }
+ const id=select.value, v=list.find(x=>x.id===id), stored=!!r.versions?.[id], live=stored&&r.selected===id&&r.enabled;
+ const played=games.filter(g=>g.version===id), eligible=played.filter(g=>!g.used);
+ const score=r.results?.[id]||{wins:0,losses:0}, parent=recordings[id]?.parent;
+ const roomText=r.rooms?.join(' / ')||'No open rooms';
+ const active=r.synced?r.enabled?name(r.selected):'Hosting off':'Not checked';
+ const activity=recordings[r.selected]?'Recording bot selected':'No recording bot active';
+ const progress=(r.live||[]).map(g=>'<p class="hint">Game #'+g.game+' · '+(g.decisions?duration(g.seconds)+' · '+g.decisions+' recorded decisions':'Waiting for the first recorded decision')+'</p>').join('');
+ if(document.activeElement!==$('mpBatch'))$('mpBatch').value=String(auto.batch);
+ put('mpStatus',facts([['Selected on VPS',active],['Host slots',roomText],['Last VPS check',date(r.synced)],['Profile space',r.spaceMB==null?'Unknown':r.spaceMB+' MB free']])+
+   '<p class="hint">'+(r.enabled?activity+' · ':'')+esc(games.length)+(games.length===1?' game':' games')+' imported · '+esc(r.skipped?.length||0)+' skipped · '+esc(r.unmatched||0)+' pending or missing traces. '+(r.spaceMB<20?'Low space on VPS. Check storage before more games.':'')+'</p>'+progress);
+ put('mpSummary','<a class="link" href="#mp">VPS · '+esc(active)+' '+icon('next')+'</a><small>'+esc(roomText)+' · '+games.length+' imported · '+esc(date(r.synced))+'</small>');
+ put('mpIdentity',v?facts([['Status',live?'Selected on VPS':stored?'On VPS':'Local only'],['Model steps',num(v.timesteps)],['Parent',parent?name(parent):'Local '+label(v.mode)],['Policy ID',v.policy_sha256.slice(0,12)]])+
+    (parent?'<p class="hint">Trained from '+esc(name(parent))+' on '+(recordings[id].games.length===1?'game ':'games ')+esc(recordings[id].games.join(', '))+' · '+esc(recordings[id].decisions)+' decisions.</p><p class="hint">Actor weights changed from '+esc(recordings[id].before.slice(0,10))+' to '+esc(recordings[id].after.slice(0,10))+'.</p>':''):'No recording bot saved.');
+ const checked=s.bench.filter(b=>b.label===v?.name).slice(-4).reverse();
+ put('mpBench',checked.length?'<h3 class="space">Local tests for '+esc(v.name)+'</h3>'+checked.map(b=>'<div class="between space"><span>vs '+(b.opponent==='Parent'?esc(name(parent)):opponent(b))+' · '+duration(b.seconds)+'</span><span>'+badge(b.outcome)+' '+replay(b)+'</span></div>').join(''):'');
+ put('mpGuide','<p class="hint">'+(live?'This is the selected lobby version. Completed games appear below after sync.':(stored?'':'Upload this version first. ')+'In the lobby, stop hosting, let games finish, choose RBot 1v1 and select <b>'+esc(v?.name)+'</b> under Bot version. Then click Host.')+'</p>');
+ put('mpTraining',facts([['Lobby wins / losses (incl. skipped)',score.wins+' / '+score.losses],['Unused games',eligible.length],['Unused decisions',num(eligible.reduce((n,g)=>n+g.decisions,0))],['Updates made',Object.values(recordings).filter(x=>x.parent===id).length]]));
+ const children=list.filter(x=>recordings[x.id].parent===id);
+ put('mpResult',(last.message?'<p class="hint '+(last.error?'error':'')+'">'+esc(date(last.at))+' · '+esc(last.message.replace('from 1 games.','from 1 game.'))+'</p>':'')+
+   (children.length?'<p class="hint">Latest copy <b>'+esc(children[0].name)+'</b> · '+esc(recordings[children[0].id].decisions)+' new decisions. Select this copy on the left to upload it.</p>':''));
+ put('mpRows',[...games,...(r.skipped||[])].sort((a,b)=>b.closed-a.closed).map(g=>{
+   const child=list.find(x=>recordings[x.id].games?.includes(g.game));
+   return '<tr><td>#'+g.game+'</td><td>'+esc(name(g.version))+'</td><td>'+date(g.closed,true)+'</td><td>'+badge(g.reward===1?'win':'loss')+'</td><td>'+num(g.decisions)+(g.roles?'<small>'+num(g.orders)+' total · '+g.roles.scout+' scout · '+g.roles.defend+' defend · '+g.roles.retreat+' retreat</small>':'')+'</td><td>'+esc(g.reason?'Skipped · '+g.reason:child?child.name:'Unused')+'</td></tr>'
+ }).join('')||empty(6,'No completed multiplayer traces yet. Local matches are listed separately.'));
+}
+$('syncVps').onclick=()=>send('/mp/sync',{},'mp');
+$('mpBot').onchange=()=>render();
+$('mpBatch').onchange=()=>send('/mp/auto',{batch:Number($('mpBatch').value)});
+$('mpLearn').onclick=()=>send('/mp/learn',{id:$('mpBot').value,name:$('mpName').value.trim()},'mp');
+$('mpTest').onclick=()=>send('/mp/test',{id:$('mpBot').value},'mp');
+$('mpUpload').onclick=()=>send('/mp/upload',{id:$('mpBot').value},'mp');
+$('mpCreate').onclick=()=>send('/mp/recording',{name:$('mpNew').value.trim(),policy:$('mpPolicy').value},'mp');
+for(let el of [$('mpName'),$('mpNew')])el.oninput=()=>controls();
+let savedReport=null;
+function pairControls(){
+ const s=data;if(!s?.comparison)return;
+ const busy=s.comparison.running, vs=s.versions.versions, rec=s.mp.recordings;
+ const candidates=vs.filter(v=>v.mode==='combined'&&rec[v.id]?.parent&&vs.some(x=>x.id===rec[v.id].parent&&x.mode==='combined'));
+ const select=$('pairBot'), key=candidates.map(x=>x.id).join(',');
+ if(select.dataset.key!==key){
+   const prev=select.value||s.comparison.current?.versions[1].id;
+   select.replaceChildren(...candidates.map(v=>new Option(v.name,v.id)));
+   if(candidates.some(v=>v.id===prev))select.value=prev;
+   select.dataset.key=key;
+ }
+ if(busy && s.comparison.current){
+   const r=s.comparison.current;
+   select.value=r.versions[1].id;
+   $('pairRival').value=r.rival;
+   $('pairRounds').value=String(r.rounds);
+ }
+ const parent=vs.find(v=>v.id===rec[select.value]?.parent);
+ const count=Number($('pairRounds').value)*($('pairRival').value==='All'?6:2);
+ $('pairInfo').textContent=parent?'Parent · '+parent.name+'   /   '+count+' local games. Both copies use fixed weights and the same starting side. Each game samples actions independently.':'No trained multiplayer copy with a local parent yet.';
+ $('pairStart').textContent='Run '+count+' games';
+ $('pairStart').hidden=busy;$('pairStop').hidden=!busy;
+ $('pairStop').disabled=s.comparison.stopping||!connected||sending;
+ $('pairStop').textContent=s.comparison.stopping?'Finishing pair…':'Stop after pair';
+ $('pairStart').disabled=!connected||sending||!parent||s.running||busy||s.versions.task.message==='Test in progress';
+ for(const el of [select,$('pairRival'),$('pairRounds')])el.disabled=busy||sending;
+ $('pairLink').hidden=!candidates.some(v=>v.id===$('mpBot').value);
+ const options=$('pairHistory'), ids=s.comparison.past;
+ if(options.dataset.key!==ids.join()){
+   const old=options.value;
+   options.replaceChildren(new Option('Latest batch',''),...ids.map(id=>new Option(date(Number(id)/1e9,true),id)));
+   if(ids.includes(old))options.value=old;else savedReport=null;
+   options.dataset.key=ids.join();
+ }
+ options.hidden=!ids.length;
+}
+function decisionScore(d,title){
+ if(!d)return '';
+ const biggest=Object.entries(d.shifts).sort((a,b)=>b[1]-a[1])[0];
+ const changed=Object.entries(d.heads).filter(([,n])=>n).map(([head,n])=>esc(head)+' ('+num(n)+')');
+ const detail=d.changed?'Different top choices for '+changed.join(', ')+'.':'Both networks preferred the same actions throughout.';
+ return '<div class="panel pad"><h3>'+esc(title)+'</h3><div class="score">'+num(d.changed)+' <span>of '+num(d.states)+' states differed</span></div><p class="hint">'+detail+'</p><p class="hint">Largest probability shift · '+esc(biggest[0])+' '+(biggest[1]*100).toFixed(2)+' percentage points.</p></div>';
+}
+function pairReport(s){
+ const r=savedReport||s.comparison?.current;
+ if(!r){put('pairReport','<p class="muted space">Run a comparison to see results and decision changes.</p>');return}
+ const done=r.trials.filter(t=>t.state==='finished');
+ const running=r.state==='running';
+ const stage=({running:'Playing',stopped:'Stopped',error:'Check failed',finished:'Completed',interrupted:'Interrupted'})[r.state];
+ $('pairTitle').textContent=stage+' · '+done.length+' of '+r.trials.length+' games';
+ const cards=r.versions.map((v,side)=>{
+   const own=done.filter(t=>t.side===side),n=type=>own.filter(t=>t.outcome===type).length;
+   return '<div class="panel pad"><div class="between"><span class="kicker">'+(side?'Trained copy':'Parent')+'</span><small>'+num(v.timesteps)+' training steps</small></div><h2 class="space">'+esc(v.name)+'</h2><div class="score"><b class="win">'+n('winner')+'</b> <span>'+(n('winner')===1?'win':'wins')+'</span> <b class="loss">'+n('loser')+'</b> <span>'+(n('loser')===1?'loss':'losses')+'</span> '+(n('timeout')+n('draw'))+' <span>unresolved</span></div></div>'
+ }).join('');
+ const rows=r.trials.map(t=>'<tr><td>'+t.round+'</td><td>'+esc(t.opponent)+'</td><td>'+esc(r.versions[t.side].name)+'</td><td>'+(t.outcome?badge(t.outcome):esc(t.state))+'</td><td>'+duration(t.seconds)+'</td><td>'+num(t.decisions)+'</td><td>'+num(t.kills)+' / '+num(t.losses)+'</td><td>'+replay({...t,timestamp:r.created})+'</td></tr>').join('');
+ const error=r.error||r.trials.find(t=>t.error)?.error;
+ const report='<div class="bar space"><i style="width:'+100*done.length/r.trials.length+'%"></i></div>'+(error?'<p class="error space">'+esc(error)+'</p>':'')+'<div class="pairCards">'+cards+'</div><div class="panel space"><div class="tablewrap"><table><thead><tr><th>Round</th><th>Opponent</th><th>Version</th><th>Result</th><th>Game time</th><th>Decisions</th><th>Kills / lost</th><th>Replay</th></tr></thead><tbody>'+rows+'</tbody></table></div></div><div class="between space"><h2>Same-state decisions</h2><a class="link" target="_blank" href="/comparison/'+r.id+'">Detailed report &#8599;</a></div><p class="hint space">Both networks review the same inputs. We compare the highest-probability choice for each of 16 decisions. A different preference doesn’t establish a stronger bot.</p><div class="pairCards">'+decisionScore(r.source,'Training games · '+esc(r.games.join(', ')))+decisionScore(r.offline,'New offline games')+'</div>';
+ put('pairReport',report);
+ const headers=all('#pairReport th');
+ for(const cell of all('#pairReport td'))cell.dataset.label=headers[cell.cellIndex].textContent;
+}
+$('pairHistory').onchange=async()=>{
+ const id=$('pairHistory').value;
+ const response=id?await fetch('/comparison/'+id):null;
+ const report=response?.ok?await response.json():null;
+ if(id!==$('pairHistory').value)return;
+ savedReport=report;pairReport(data)
+};
+for(const id of ['pairBot','pairRival','pairRounds'])$(id).onchange=pairControls;
+$('pairLink').onclick=()=>{$('pairBot').value=$('mpBot').value;pairControls()};
+async function runPair(op){
+ if(sending||!connected)return;
+ ++request;loading=false;sending=true;pairControls();
+ const msg=$('pairMsg');msg.textContent='Requesting…';
+ try{
+   const res=await fetch('/comparison/'+op,{method:'POST',headers:{'Content-Type':'application/json','X-Lab':'1'},body:JSON.stringify({id:$('pairBot').value,rival:$('pairRival').value,rounds:+$('pairRounds').value})});
+   if(!res.ok)throw Error(res.status===409?'A local test or training run is active.':'Could not start comparison. Check the saved pair.');
+   savedReport=null;$('pairHistory').value='';msg.textContent='';await refresh(true);
+ }catch(e){msg.textContent=e.message}finally{sending=false;pairControls()}
+}
+$('pairStart').onclick=()=>runPair('start');
+$('pairStop').onclick=()=>runPair('stop');
+function controls(){
+ const off=!connected||sending||!data,running=data?.running;
+ for(let el of [$('start'),$('mode'),$('opponent'),$('lr'),$('entropy'),$('epochs'),...all('[data-limit]')])el.disabled=off||running;
+ $('start').hidden=!!running;$('stop').hidden=!running;$('stop').disabled=off||data?.stopping;
+ const working=off||data?.versions.task.state==='running';
+ const id=$('mpBot').value;
+ $('syncVps').disabled=$('mpBatch').disabled=working;
+ $('mpBot').disabled=off;
+ $('mpUpload').disabled=working||!id||!!data?.mp?.remote.versions?.[id];
+ pairControls();
+ $('start').disabled=$('start').disabled||!!data?.comparison?.running;
+ $('mpTest').disabled=working||running||data?.comparison?.running||data?.versions.versions.find(v=>v.id===id)?.mode!=='combined';
+ $('mpLearn').disabled=working||!$('mpName').value.trim()||!data?.mp?.games.some(g=>g.version===id&&!g.used);
+ $('mpCreate').disabled=working||!$('mpNew').value.trim()||!data?.policyReady[$('mpPolicy').value];
+ $('createVersion').disabled=working||!data?.policyReady[$('versionPolicy').value];
+ $('uploadVersion').disabled=working||!$('savedVersion').value;
+ $('connectionText').textContent=connected?'Local PC':'Offline';$('connection').classList.toggle('online',connected);
+ const operation=data?.versions.task.state==='running'?data.versions.task.message:'';
+ const flag=$('state');flag.textContent=!connected?'Disconnected':data.stopping?'Stopping':running?'Training running':data.comparison?.running?'Comparing bots':operation?(operation==='Cycle in progress'?'Checking VPS':operation):data.exitCode?'Run failed':'PC idle';
+ flag.className='dot tag '+(!connected||data.exitCode?'loss':running?'win':'')
+}
+function render(){
+ if(!data)return;
+ let s=data;
+ if(s.running||first){
+  $('opponent').value=s.opponent||'Rotate';$('mode').value=s.mode;setLimit(s.running?s.limit:1);
+  $('lr').value=s.settings.learning_rate;$('entropy').value=s.settings.ent_coef;$('epochs').value=s.settings.n_epochs;
+  if(first)$('versionPolicy').value=s.mode;
+  first=false
+ }
+ if(s.running)$('message').textContent='';else if(s.exitCode)$('message').textContent='Training stopped after an error. See Training log.';
+ renderOverview(s);historyRows();versions(s);if(s.mp?.auto)multiplayer(s);pairReport(s);controls();
+ $('logMode').textContent='GateHold · '+label(s.mode);
+ let el=$('log'),bottom=el.scrollHeight-el.scrollTop-el.clientHeight<35;
+ if(el.textContent!==s.log){el.textContent=s.log||'No training output yet.';if(bottom)el.scrollTop=el.scrollHeight}
+}
+let request=0;
+async function refresh(force=false){
+ if(!force&&(loading||sending))return;
+ const id=++request;loading=true;
+ try{
+  const res=await fetch('/status',{cache:'no-store',signal:AbortSignal.timeout(8000)});if(!res.ok)throw Error();
+  const s=await res.json();if(request!==id)return;
+  if(!(s.apiVersion>=7)&&['11620','11621','11622','11623','11624','11625','11626','11627','11628','11629'].includes(location.port)&&!s.running&&s.versions?.task?.state!=='running'){
+   location.replace('http://127.0.0.1:11630/'+location.hash);return
+  }
+  if(!s.checkpoints)throw Error('Update pending');
+  if(first)document.querySelector('.tank').src='/gatehold.png';
+  data=s;connected=true;$('offline').hidden=true;
+  $('sync').textContent='Last updated '+new Date().toLocaleTimeString('en-GB');render()
+ }catch(e){if(request!==id)return;connected=false;controls();$('offline').hidden=false;$('offline').textContent='Cannot refresh the local Lab. '+(data?'Showing the last known results. ':'')+'Use Refresh to retry.';console.error(e)}
+ finally{if(request===id)loading=false}
+}
+async function send(path,body,op){
+ if(sending||!connected)return;
+ ++request;loading=false;sending=true;controls();
+ const msg=op?$(op+'Msg'):$('message');msg.className='message';msg.textContent='Requesting…';
+ try{
+   let res=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-Lab':'1'},body:JSON.stringify(body)});
+   if(path==='/mp/sync'&&res.status===400){
+     await refresh(true);
+     const current=data?.versions?.task;
+     if(current?.state==='running'&&/^(Cycle|Sync)/.test(current.message)){
+       versionOp='mp';msg.textContent='A VPS check is already running.';return
+     }
+     throw Error('VPS check unavailable. Wait for the current operation to finish and retry.')
+   }
+   if(!res.ok)throw Error(res.status===409?'Another training run is active.':op?'Check the name, selected version and destination.':'Request rejected ('+res.status+').');
+   msg.textContent='';versionOp=op||'';await refresh(true);
+ }catch(e){msg.className='message error';msg.textContent=e.message}finally{sending=false;controls()}
+}
+$('start').onclick=()=>send('/start/'+mode(),{limit,opponent:$('opponent').value,settings:{learning_rate:+$('lr').value,ent_coef:+$('entropy').value,n_epochs:+$('epochs').value}});
+$('stop').onclick=()=>send('/stop',{});
+$('refresh').onclick=()=>refresh(true);
+$('auto').onchange=()=>{if($('auto').checked)refresh(true)};
+$('createVersion').onclick=()=>{let n=$('versionName').value.trim();if(!n){$('createMsg').textContent='Enter a version name first.';return}send('/versions/create',{name:n,policy:$('versionPolicy').value},'create')};
+$('uploadVersion').onclick=()=>send('/versions/upload',{id:$('savedVersion').value,destination:$('destination').value.trim()},'upload');
+$('versionPolicy').onchange=()=>{if(data){versions(data);controls()}};
+$('filter').onchange=()=>{page=0;if(data)historyRows()};
+$('viewAll').onclick=()=>{$('filter').value=mode();page=0;historyRows()};
+$('mode').onchange=()=>{$('versionPolicy').value=mode();render()};
+$('close').onclick=()=>$('dialog').close();
+document.addEventListener('click',e=>{
+ if(e.target.closest('#modelLink')){$('versionPolicy').value=mode();versions(data);controls()}
+ const el=e.target.closest('button');if(!el)return;
+ if(el.hasAttribute('data-limit'))setLimit(+el.dataset.limit);
+ if(el.dataset.job)details(data.history.find(r=>r.job===el.dataset.job));
+ if(el.dataset.page){page+=Number(el.dataset.page);historyRows();window.scrollTo(0,0)}
+});
+refresh();setInterval(()=>{if($('auto').checked||versionOp||data?.comparison?.running)refresh()},3000);
+</script></body></html>

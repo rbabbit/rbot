@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T3 Battlefield vs BFC · Live matches</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1115;color:#f1f5f5;font:15px/1.5 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1200px;margin:auto;padding:34px 4% 70px}header,.line{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+header{border-bottom:1px solid #303b43;padding-bottom:17px}small,th,.eyebrow{font:600 12px/1.5 Consolas,monospace;letter-spacing:1.2px;color:#a6b8c4;text-transform:uppercase}
+.eyebrow,#phase,a,.win{color:#79e2bb}h1{font-size:clamp(30px,4vw,48px);margin:16px 0 0;font-weight:650;letter-spacing:-1.8px}h1 span,.muted,footer{color:#96aab7}
+h2{font-size:21px;margin:28px 0 14px}b{font-weight:600}.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:25px 0}
+.stats strong{display:block;font-size:clamp(22px,3vw,32px);font-weight:600}.track,.mix{height:6px;border-radius:3px;overflow:hidden;background:#27343d;display:flex}.track i{background:#79e2bb}
+#lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.lane{border:1px solid #2b3740;background:#141e25;padding:15px;border-radius:10px}
+.lane strong{font-size:18px;display:block;min-height:55px;margin:14px 0 8px;line-height:1.35}.mix{height:4px;gap:3px;margin-bottom:12px}.lane .line:last-child{font-size:13px;color:#b4c3ce}
+table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:right;padding:12px 10px;border-bottom:1px solid #27343c}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}a{text-underline-offset:4px}.loss{color:#f8a484}footer{font-size:13px;margin-top:22px}
+@media(max-width:850px){#lanes{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(3,1fr)}}@media(max-width:470px){#lanes{grid-template-columns:1fr}}
+</style>
+<main><header><b class="eyebrow">WARZONE 2100 &nbsp; / &nbsp; NEURAL LAB</b><b id="phase">Connecting…</b></header>
+<div class="line"><h1>T3 Battlefield <span>vs</span> BFC</h1><span class="muted">RO_1v1Full_FIX · Full bases · T1</span></div>
+<div class="stats" id="stats"></div><div class="track"><i id="progress"></i></div>
+<div class="line"><h2>Live games</h2><span class="muted" id="running"></span></div><div id="lanes"></div>
+<div class="line"><h2>Match history</h2><span class="muted" id="learned"></span></div>
+<div style="overflow:auto"><table><thead><tr><th>Game</th><th>Opening plan</th><th>Layout</th><th>Walls</th><th>Gates</th><th>Guns</th><th>Result</th><th>Kills</th><th>Lost</th><th>Time</th><th>Replay</th></tr></thead><tbody id="rows"></tbody></table></div>
+<footer>Game clocks update when Warzone reports a new game state. Plans show opening targets. T3 adapts during play. Only games in this series count here. Defence counts show completed sites reported by Warzone. A dash means the game could not be verified.</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),fmt=t=>Math.floor(t/60)+'m '+String(t%60).padStart(2,'0')+'s';
+const names={'CANNON':'Cannon','MACHINE GUN':'MG','MORTARS':'Mortar','FLAME':'Flamer','ROCKET':'Rocket'};
+const colours={'CANNON':'#ffba72','MACHINE GUN':'#75c0fc','MORTARS':'#c4a2ff','FLAME':'#ff886e','ROCKET':'#68dbb5'};
+const name=m=>Object.entries(m).map(([k,v])=>Math.round(v*100)+'% '+names[k]).join(' · ');
+const id=n=>'#'+String(n).padStart(3,'0');
+const events=new EventSource('/events');let rendered=-1;
+events.onerror=()=>el('phase').textContent='Reconnecting…';
+events.onmessage=ev=>{
+ const s=JSON.parse(ev.data),r=s.results,n=r.length,tot=k=>r.reduce((a,b)=>a+b[k],0),count=t=>r.filter(d=>d.outcome===t).length;
+ el('phase').textContent='●  '+s.phase;el('progress').style.width=(100*n/s.total)+'%';
+ el('running').textContent=s.active.length+' / '+s.width+' slots in use';
+ el('lanes').innerHTML=s.active.map(g=>'<div class="lane"><div class="line"><small>'+id(g.num)+' · Layout '+g.layout+'</small><small>'+g.state+'</small></div><strong>'+name(g.mix)+'</strong><div class="mix">'+Object.entries(g.mix).map(([k,v])=>'<i style="width:'+v*100+'%;background:'+colours[k]+'"></i>').join('')+'</div><div class="line"><span>Game time</span><b>'+fmt(g.seconds)+'</b></div></div>').join('')||(s.phase.startsWith('Waiting')?'<span style="grid-column:1/-1">The next eight games will start automatically once the <a href="http://127.0.0.1:11632/">first series</a> finishes.</span>':'');
+ if(n===s.total&&s.phase==='Complete')events.close();
+ if(n===rendered)return;rendered=n;
+ el('stats').innerHTML=[['Completed',n+' / '+s.total],['Wins',count(1)],['Losses',count(-1)],['Draws',count(0)],['Win rate',n?(count(1)*100/n).toFixed(1)+'%':'—'],['Kills / loss',tot('lost')?(tot('kills')/tot('lost')).toFixed(3):'—']].map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('');
+ el('learned').textContent=r.filter(d=>d.learned).length+' games added to strategy memory';
+ el('rows').innerHTML=r.slice().reverse().map(d=>'<tr><td>'+id(d.num)+'</td><td>'+name(d.mix)+'</td><td>'+d.layout+'</td><td>'+(d.learned?d.built.wall||0:'—')+'</td><td>'+(d.learned?d.built.gate||0:'—')+'</td><td>'+(d.learned?(d.built.crossfire||0)+(d.built.outpost||0):'—')+'</td><td class="'+(d.outcome>0?'win':d.outcome<0?'loss':'')+'">'+['Loss','Draw','Win'][d.outcome+1]+'</td><td>'+d.kills+'</td><td>'+d.lost+'</td><td>'+fmt(d.seconds)+'</td><td><a href="/replay/'+d.num+'">Download</a></td></tr>').join('')||'<tr><td class="muted" colspan="11">Results and replays will appear as games finish.</td></tr>';
+ 
+};
+</script></html>

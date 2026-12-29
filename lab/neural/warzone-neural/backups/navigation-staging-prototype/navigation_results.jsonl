@@ -1,0 +1,1 @@
+{"job": "C:\\llama\\wz-runs\\navigation-8f32947e3a8d4ac6bac7eb688b726013", "decisions": 102, "reward": -1.0, "weights_changed": true, "timesteps": 32, "orders": 102, "observed_moves": 58, "actions": [{"0": 45, "1": 25, "2": 32}, {"0": 35, "1": 34, "2": 33}, {"0": 32, "1": 32, "2": 38}]}

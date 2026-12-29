@@ -1,0 +1,11 @@
+{
+ "package": "9d2d3533d899bc1ec16888e5b1f5d8f5b56773b7e116d0f70d43a00d147f7f3d",
+ "traits": {
+  "period": 6000,
+  "interval": 12000,
+  "temp": {}
+ },
+ "model": "round2",
+ "parent": null,
+ "controller": "field.js"
+}

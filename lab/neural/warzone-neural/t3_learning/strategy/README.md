@@ -1,0 +1,19 @@
+# T3 match strategy
+
+This experiment extends the local t3-bot Brain candidate. It does not use the Dumbot scripts, games, or checkpoint. The parent neural weights, tactical forecasts, target selection and all BFC files are preserved. The original Lab package remains installed. The candidate runs only on the existing two-player RO_1v1Full_FIX ground fixture.
+
+## What learns
+
+The local Python selector implements a contextual linear upper confidence bound (LinUCB) bandit. Its actions represent whole match strategies. Inputs include the intended shares of each family, pairs of families, continuous preferences for vehicles, armour, attack, research and spending, plus interactions with the opponent's recent visible armament. A deterministic exploration bonus favours options with little evidence. There is no specific counter table or forced weapon order.
+
+The initial family list comes from the intersection of legal tank choices at the opening of two verified parent matches. The catalogue includes singles and ordered pairs with three generated build styles per combination. The selector begins with no strategic history. A mixture refers to different units in the army. Each vehicle still uses the existing one-turret template adapter. The game can choose other weapons when needed. The native component, affordability, factory, limit, reachability and research masks are retained.
+
+The local runner updates memory.json only after confirming the engine report, native orders and SHA-256 of the bot and replay. The reward weights the terminal outcome most heavily, followed by unit exchanges and structure exchanges. Poor execution discounts how much credit a plan receives. The model is refitted from the stored action, context, reward and adherence records before each game. The first decision uses a seeded tie break. Each later selection file includes the recommendation that would have been made with the previous result reversed. These comparisons rerun the selector only. They cannot prove a different army would have won.
+
+During a game, the strategic preferences adjust the existing neural scores for native available research and production, body, propulsion, job order and attack plans. A rolling count of accepted jobs helps balance the mix. The controller revisits shares at 30-second game intervals using visible enemy weapon range and pressure, health lost and changes in native unit experience. Disappearing units contribute remaining health as damage, which can include recycling. Credit is a proxy and cannot isolate equipment from tactics. A REVIEW record includes these measurements. MACRO compares the neural recommendation and the final choice using the same state and draw. UNIT and TECH events distinguish accepted commands from actual deliveries.
+
+## Scope and use
+
+Cross-game learning runs locally through experiment.py. Each packaged .wz is a single match snapshot and adapts in RAM. Standalone games cannot write permanent strategy memory by themselves. The end-of-series memory is stored separately and has a next-plan preview. Subsequent practice can read it when explicitly started. The T3 neural network stays frozen so that only the strategic learning system changes between games. No background service or remote update is enabled.
+
+The scripts use the existing warzone-neural Python environment, Node, Warzone 4.7.0 WSL fixture and WZ_MP pointing to its verified data/mp.wz. Running test_memory.py checks the selection model. Running audit.py verifies the local results without playing games. Running experiment.py with a positive game count plays that many additional games, one at a time. Use the original local job paths for re-verification. The archive preserves copies of the new logs and replays for review. It omits the installed game, BFC assets and unrelated local jobs.

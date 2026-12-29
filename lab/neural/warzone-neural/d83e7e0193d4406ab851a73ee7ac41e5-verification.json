@@ -1,0 +1,65 @@
+{
+  "snapshot": {
+    "format": 1,
+    "id": "d83e7e0193d4406ab851a73ee7ac41e5",
+    "name": "ExternalTrial1",
+    "created": 1798441662,
+    "mode": "external",
+    "timesteps": 223,
+    "bot_sha256": "f18c5e73a4d17ebe367018b05f6de9a1966b905def7c0d0184d1d348e2a9b9e0",
+    "policy_sha256": "70a22984bcee9584604dffa84db7032e2eb4bf0d1586e23c07d0d806e767de10"
+  },
+  "verified_matches": [
+    {
+      "job": "external-1688af050e194c18be85a32121b565c5",
+      "decisions": 108,
+      "changed_argmax": 108,
+      "complete": true,
+      "seconds": 1080,
+      "players": [
+        {
+          "usertype": "loser",
+          "kills": 23,
+          "droidsLost": 360,
+          "droidsBuilt": 356,
+          "droids": 0,
+          "position": 0
+        },
+        {
+          "usertype": "contender",
+          "kills": 360,
+          "droidsLost": 23,
+          "droidsBuilt": 215,
+          "droids": 150,
+          "position": 1
+        }
+      ]
+    },
+    {
+      "job": "external-5ac0923c4c23425c8ddd6b7533d22e25",
+      "decisions": 115,
+      "changed_argmax": 38,
+      "complete": true,
+      "seconds": 1143,
+      "players": [
+        {
+          "usertype": "loser",
+          "kills": 15,
+          "droidsLost": 379,
+          "droidsBuilt": 375,
+          "droids": 0,
+          "position": 0
+        },
+        {
+          "usertype": "contender",
+          "kills": 379,
+          "droidsLost": 15,
+          "droidsBuilt": 200,
+          "droids": 150,
+          "position": 1
+        }
+      ]
+    }
+  ],
+  "export_agreement": 223
+}

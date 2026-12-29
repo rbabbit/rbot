@@ -1,0 +1,1683 @@
+{
+ "package": "551a41f1442b9533987eedb11efbd20c838dbd77f84202a0419ef57d8e17b897",
+ "traits": {
+  "period": 1500,
+  "interval": 12000,
+  "temp": {
+   "lab": 0.95,
+   "tank": 0.9,
+   "body": 0.8,
+   "borg": 0.8
+  },
+  "prior": {
+   "lab": {
+    "R-Wpn-MG-Damage06": 8.029969387165572,
+    "R-Cyborg-Metals05": 5.695973333333333,
+    "R-Wpn-MG-Damage04": 8.27804097333724,
+    "R-Wpn-MG-Damage10": 6.741075711186678,
+    "R-Cyborg-Metals04": 10.57464,
+    "R-Struc-Research-Upgrade04": 12.409306666666666,
+    "R-Wpn-MG1Mk1": 9.08279061918758,
+    "R-Struc-Research-Upgrade02": 15.755973333333335,
+    "R-Struc-Research-Upgrade07": 8.197032284026994,
+    "R-Wpn-MG-ROF02": 7.409790421736397,
+    "R-Wpn-Rocket02-MRL": 9.187028988718389,
+    "R-Wpn-MG-Damage02": 8.650148352594744,
+    "R-Wpn-Rocket01-LtAT": 8.025745129988838,
+    "R-Wpn-MG-Damage08": 6.741075711186678,
+    "R-Wpn-RocketSlow-Accuracy02": 3.686955544541942,
+    "R-Cyborg-Metals02": 15.23330666666667,
+    "R-Wpn-Rocket-ROF01": 8.863201446750079,
+    "R-Vehicle-Body02": 11.62264,
+    "R-Wpn-MG-Damage01": 8.958754826101746,
+    "R-Wpn-MG5": 6.741075711186678,
+    "R-Struc-PowerModuleMk1": 6.618659625080444,
+    "R-Struc-Factory-Upgrade04": 5.817022786612776,
+    "R-Wpn-Rocket-Accuracy02": 6.08444480127392,
+    "R-Wpn-Rocket-Accuracy01": 7.746038050036774,
+    "R-Sys-Sensor-Upgrade02": 7.795973333333331,
+    "R-Sys-Sensor-Turret01": 5.822885527677309,
+    "R-Struc-Power-Upgrade01": 8.811973333333333,
+    "R-Struc-Power-Upgrade01b": 4.2973066666666675,
+    "R-Vehicle-Metals03": 12.409306666666666,
+    "R-Cyborg-Hvywpn-TK": 3.3664578487635355,
+    "R-Struc-Research-Upgrade01": 5.822885527677309,
+    "R-Struc-Research-Module": 5.822885527677309,
+    "R-Struc-Factory-Module": 6.618659625080444,
+    "R-Sys-Engineering01": 6.618659625080444,
+    "R-Struc-Research-Upgrade03": 14.198640000000003,
+    "R-Wpn-MG-Damage09": 6.741075711186678,
+    "R-Cyborg-Metals01": 16.371973333333333,
+    "R-Wpn-Rocket-ROF02": 7.010974503615131,
+    "R-Sys-Sensor-Tower01": 5.822885527677309,
+    "R-Wpn-Rocket-Damage04": 7.010974503615131,
+    "R-Struc-Research-Upgrade08": 5.662503597396809,
+    "R-Vehicle-Metals01": 16.063973333333333,
+    "R-Wpn-Rocket07-Tank-Killer": 4.017442778890064,
+    "R-Wpn-MG-ROF01": 7.533826214822231,
+    "R-Cyborg-Metals03": 12.854640000000002,
+    "R-Struc-CommandRelay": 5.822885527677309,
+    "R-Wpn-Rocket-Damage03": 8.86486636984503,
+    "R-Wpn-MG-ROF03": 7.037683042478893,
+    "R-Wpn-MG3Mk1": 8.27804097333724,
+    "R-Wpn-MG2Mk1": 8.526112559508912,
+    "R-Wpn-MG4": 7.161718835564726,
+    "R-Wpn-MG-Damage05": 8.154005180251405,
+    "R-Struc-RepairFacility": 13.747973333333334,
+    "R-Wpn-Rocket-Damage05": 5.867172337382582,
+    "R-Wpn-Rocket02-MRLHvy": 4.804118941255245,
+    "R-Wpn-Rocket-ROF03": 5.1046375598942175,
+    "R-Wpn-MG-Damage07": 7.905933594079737,
+    "R-Struc-Factory-Cyborg": 6.618659625080444,
+    "R-Struc-Research-Upgrade05": 10.478504806460638,
+    "R-Sys-Sensor-Upgrade01": 11.02664,
+    "R-Wpn-RocketSlow-Accuracy01": 5.003077251102099,
+    "R-Vehicle-Metals04": 4.054639999999998,
+    "R-Vehicle-Metals02": 14.454640000000001,
+    "R-Wpn-Rocket-Damage02": 9.837181457297445,
+    "R-Struc-Research-Upgrade06": 9.437163531441591,
+    "R-Vehicle-Engine01": 6.618659625080444,
+    "R-Wpn-MG-Damage03": 8.402076766423075,
+    "R-Struc-Factory-Upgrade01": 15.755973333333335,
+    "R-Wpn-Cannon-Accuracy01": 0.1866740499986141,
+    "R-Wpn-Cannon-Damage05": 0.19574483130136366,
+    "R-Wpn-Cannon-Damage07": 0.18969764376619727,
+    "R-Wpn-Cannon-Damage04": 0.19876842506894682,
+    "R-Wpn-Flamer-Damage02": 0.13803362852010198,
+    "R-Wpn-Cannon-Damage09": 0.18365045623103088,
+    "R-Wpn-Cannon-Damage02": 0.2048156126041132,
+    "R-Cyborg-Hvywpn-Mcannon": 0.16432574823821663,
+    "R-Wpn-Cannon-ROF03": 0.16432574823821663,
+    "R-Wpn-Cannon-Damage03": 0.20179201883653003,
+    "R-Wpn-Flamer-Damage01": 0.13803362852010198,
+    "R-Wpn-Cannon-ROF06": 0.16432574823821663,
+    "R-Wpn-Flamer-Damage03": 0.13803362852010198,
+    "R-Wpn-Cannon3Mk1": 0.16432574823821663,
+    "R-Wpn-Cannon-Damage06": 0.19272123753378045,
+    "R-Wpn-Cannon-ROF02": 0.16432574823821663,
+    "R-Wpn-Flamer01Mk1": 0.13803362852010198,
+    "R-Wpn-Cannon5": 0.19272123753378045,
+    "R-Cyborg-Hvywpn-Acannon": 0.16432574823821663,
+    "R-Wpn-Cannon-ROF05": 0.16432574823821663,
+    "R-Wpn-Cannon-ROF04": 0.16432574823821663,
+    "R-Wpn-Cannon6TwinAslt": 0.16432574823821663,
+    "R-Wpn-Cannon2Mk1": 0.18969764376619727,
+    "R-Wpn-Cannon-Damage08": 0.1866740499986141,
+    "R-Wpn-Cannon-Damage01": 0.2078392063716964,
+    "R-Wpn-Cannon1Mk1": 0.21086280013927958,
+    "R-Wpn-Cannon4AMk1": 0.18365045623103088,
+    "R-Wpn-PlasmaCannon": 0.16432574823821663,
+    "R-Wpn-Cannon-ROF01": 0.19574483130136366,
+    "R-Cyborg-Hvywpn-HPV": 0.16432574823821663,
+    "R-Wpn-Cannon-Accuracy02": 0.17457967492828133,
+    "R-Wpn-Flamer-Damage04": 0.13803362852010198,
+    "R-Wpn-Flame2": 0.13803362852010198,
+    "R-Wpn-Mortar01Lt": 1.122035298745808,
+    "R-Wpn-Mortar-Acc01": 0.7480235324972053,
+    "R-Wpn-Mortar-Damage02": 0.9350294156215067,
+    "R-Wpn-Mortar-Damage01": 0.9973647099962738,
+    "R-Wpn-Mortar3": 0.8726941212467396
+   },
+   "tank": {
+    "Rocket-LtA-T": 4.873648791873487,
+    "MG4ROTARYMk1": 6.6440042209455905,
+    "Rocket-MRL": 6.546520177419005,
+    "MG1Mk1": 3.7750023982645398,
+    "MG5TWINROTARY": 7.010718739634145,
+    "Rocket-Pod": 4.660003661392299,
+    "MG2Mk1": 6.7863977529353905,
+    "MG3Mk1": 4.799645906364915,
+    "Cannon375mmMk1": 0.1708987781677453,
+    "Cannon2A-TMk1": 0.13698194373137737,
+    "Cannon4AUTOMk1": 0.14697294922426096,
+    "Cannon5VulcanMk1": 0.1319864409849356,
+    "Cannon1Mk1": 0.10201342450628488,
+    "Laser4-PlasmaCannon": 0.1708987781677453,
+    "Cannon6TwinAslt": 0.1708987781677453,
+    "Rocket-MRL-Hvy": 3.919483714503138,
+    "Rocket-HvyA-T": 2.7436386001521966,
+    "Mortar3ROTARYMk1": 0.8726941212467396,
+    "Mortar2Mk1": 0.6233529437476711,
+    "Mortar1Mk1": 0.6856882381224383
+   },
+   "borg": {
+    "CyborgChaingun": 6.962936041819807,
+    "CyborgRotMG": 6.6440042209455905,
+    "CyborgCannon": 0.10201342450628488,
+    "Cyb-Hvywpn-Mcannon": 0.1708987781677453,
+    "Cyb-Hvywpn-Acannon": 0.1708987781677453,
+    "Cyb-Hvywpn-HPV": 0.1708987781677453
+   },
+   "drive": {
+    "HalfTrack": 7.106418995950228
+   },
+   "body": {
+    "Body1REC": 7.011724642912774,
+    "Body2SUP": 10.247665336635952
+   }
+  },
+  "trust": {
+   "lab": 0.94,
+   "body": 0.92,
+   "drive": 0.87,
+   "borg": 0.94,
+   "tank": 0.94
+  },
+  "bias": {},
+  "plan": [
+   -1.0268350551664736,
+   0.635414697965872,
+   0.21162043147624024,
+   -0.14625440640687176,
+   0.24483121438030997,
+   2.326802891228564,
+   -0.20251634689960107
+  ],
+  "rally": 0.11864406779661017,
+  "focus": 5,
+  "center": 2,
+  "engage": 4,
+  "reach": 5,
+  "keep": 9,
+  "repair": -4,
+  "scout": 4,
+  "advance": 1,
+  "aim": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   -5
+  ],
+  "settle": 2,
+  "wounded": 0.0,
+  "distance": 0.0,
+  "far": 0.0,
+  "reserve": 0.0,
+  "idleBorg": 0.0,
+  "idleTank": 0.0,
+  "offset": -0.45,
+  "mass": 0.5,
+  "contact": -1,
+  "inertia": -1.7,
+  "bandit": {
+   "family": {
+    "Cannon1Mk1": "CANNON",
+    "Cannon2A-TMk1": "CANNON",
+    "Cannon375mmMk1": "CANNON",
+    "Cannon4AUTOMk1": "CANNON",
+    "Cannon5VulcanMk1": "CANNON",
+    "Cannon6TwinAslt": "CANNON",
+    "EMP-Cannon": "EMP",
+    "Flame1Mk1": "FLAME",
+    "Flame2": "FLAME",
+    "HeavyLaser": "ENERGY",
+    "ParticleGun": "ENERGY",
+    "Howitzer-Incendiary": "HOWITZERS",
+    "Howitzer03-Rot": "HOWITZERS",
+    "Howitzer105Mk1": "HOWITZERS",
+    "Howitzer150Mk1": "HOWITZERS",
+    "Laser2PULSEMk1": "ENERGY",
+    "Laser3BEAMMk1": "ENERGY",
+    "Laser4-PlasmaCannon": "CANNON",
+    "MG1Mk1": "MACHINE GUN",
+    "MG2Mk1": "MACHINE GUN",
+    "MG3Mk1": "MACHINE GUN",
+    "MG4ROTARYMk1": "MACHINE GUN",
+    "MG5TWINROTARY": "MACHINE GUN",
+    "Missile-A-T": "MISSILE",
+    "Missile-HvyArt": "MISSILE",
+    "Missile-MdArt": "MISSILE",
+    "Mortar-Incendiary": "MORTARS",
+    "Mortar1Mk1": "MORTARS",
+    "Mortar2Mk1": "MORTARS",
+    "Mortar3ROTARYMk1": "MORTARS",
+    "MortarEMP": "EMP",
+    "PlasmaHeavy": "FLAME",
+    "PlasmiteFlamer": "FLAME",
+    "RailGun1Mk1": "GAUSS",
+    "RailGun2Mk1": "GAUSS",
+    "RailGun3Mk1": "GAUSS",
+    "Rocket-BB": "ROCKET",
+    "Rocket-HvyA-T": "ROCKET",
+    "Rocket-IDF": "ROCKET",
+    "Rocket-LtA-T": "ROCKET",
+    "Rocket-MRL": "ROCKET",
+    "Rocket-MRL-Hvy": "ROCKET",
+    "Rocket-Pod": "ROCKET",
+    "SpyTurret01": "ELECTRONIC",
+    "Cyb-Hvywpn-HPV": "CANNON",
+    "Cyb-Wpn-Atmiss": "MISSILE",
+    "CyborgCannon": "CANNON",
+    "CyborgChaingun": "MACHINE GUN",
+    "CyborgFlamer01": "FLAME",
+    "Cyb-Wpn-Grenade": "MORTARS",
+    "Cyb-Hvywpn-A-T": "MISSILE",
+    "Cyb-Hvywpn-Acannon": "CANNON",
+    "Cyb-Hvywpn-Mcannon": "CANNON",
+    "Cyb-Hvywpn-PulseLsr": "ENERGY",
+    "Cyb-Hvywpn-RailGunner": "GAUSS",
+    "Cyb-Hvywpn-TK": "ROCKET",
+    "Cyb-Wpn-Laser": "ENERGY",
+    "Cyb-Wpn-Rail1": "GAUSS",
+    "CyborgRocket": "ROCKET",
+    "CyborgRotMG": "MACHINE GUN",
+    "Cyb-Wpn-Thermite": "FLAME"
+   },
+   "members": {
+    "MORTARS": [
+     "Mortar-Incendiary",
+     "Mortar1Mk1",
+     "Mortar2Mk1",
+     "Mortar3ROTARYMk1",
+     "Cyb-Wpn-Grenade"
+    ],
+    "ROCKET": [
+     "Rocket-BB",
+     "Rocket-HvyA-T",
+     "Rocket-IDF",
+     "Rocket-LtA-T",
+     "Rocket-MRL",
+     "Rocket-MRL-Hvy",
+     "Rocket-Pod",
+     "Cyb-Hvywpn-TK",
+     "CyborgRocket"
+    ],
+    "CANNON": [
+     "Cannon1Mk1",
+     "Cannon2A-TMk1",
+     "Cannon375mmMk1",
+     "Cannon4AUTOMk1",
+     "Cannon5VulcanMk1",
+     "Cannon6TwinAslt",
+     "Laser4-PlasmaCannon",
+     "Cyb-Hvywpn-HPV",
+     "CyborgCannon",
+     "Cyb-Hvywpn-Acannon",
+     "Cyb-Hvywpn-Mcannon"
+    ],
+    "MACHINE GUN": [
+     "MG1Mk1",
+     "MG2Mk1",
+     "MG3Mk1",
+     "MG4ROTARYMk1",
+     "MG5TWINROTARY",
+     "CyborgChaingun",
+     "CyborgRotMG"
+    ],
+    "FLAME": [
+     "Flame1Mk1",
+     "Flame2",
+     "PlasmaHeavy",
+     "PlasmiteFlamer",
+     "CyborgFlamer01",
+     "Cyb-Wpn-Thermite"
+    ],
+    "ENERGY": [
+     "HeavyLaser",
+     "ParticleGun",
+     "Laser2PULSEMk1",
+     "Laser3BEAMMk1",
+     "Cyb-Hvywpn-PulseLsr",
+     "Cyb-Wpn-Laser"
+    ],
+    "HOWITZERS": [
+     "Howitzer-Incendiary",
+     "Howitzer03-Rot",
+     "Howitzer105Mk1",
+     "Howitzer150Mk1"
+    ],
+    "MISSILE": [
+     "Missile-A-T",
+     "Missile-HvyArt",
+     "Missile-MdArt",
+     "Cyb-Wpn-Atmiss",
+     "Cyb-Hvywpn-A-T"
+    ],
+    "ELECTRONIC": [
+     "SpyTurret01"
+    ],
+    "EMP": [
+     "EMP-Cannon",
+     "MortarEMP"
+    ],
+    "GAUSS": [
+     "RailGun1Mk1",
+     "RailGun2Mk1",
+     "RailGun3Mk1",
+     "Cyb-Hvywpn-RailGunner",
+     "Cyb-Wpn-Rail1"
+    ]
+   },
+   "related": {
+    "R-Cyborg-Hvywpn-A-T": [
+     "Cyb-Hvywpn-A-T"
+    ],
+    "R-Cyborg-Hvywpn-Acannon": [
+     "Cyb-Hvywpn-Acannon"
+    ],
+    "R-Cyborg-Hvywpn-HPV": [
+     "Cyb-Hvywpn-HPV"
+    ],
+    "R-Cyborg-Hvywpn-Mcannon": [
+     "Cyb-Hvywpn-Mcannon"
+    ],
+    "R-Cyborg-Hvywpn-PulseLsr": [
+     "Cyb-Hvywpn-PulseLsr"
+    ],
+    "R-Cyborg-Hvywpn-RailGunner": [
+     "Cyb-Hvywpn-RailGunner"
+    ],
+    "R-Cyborg-Hvywpn-TK": [
+     "Cyb-Hvywpn-TK"
+    ],
+    "R-Sys-SpyTurret": [
+     "SpyTurret01"
+    ],
+    "R-Wpn-Cannon-Accuracy01": [
+     "Cannon1Mk1",
+     "Cannon2A-TMk1",
+     "Cannon375mmMk1",
+     "Cannon4AUTOMk1",
+     "Cannon5VulcanMk1",
+     "Cannon6TwinAslt",
+     "Cyb-Hvywpn-Acannon",
+     "Cyb-Hvywpn-HPV",
+     "Cyb-Hvywpn-Mcannon",
+     "CyborgCannon",
+     "Laser4-PlasmaCannon"
+    ],
+    "R-Wpn-Cannon-Accuracy02": [
+     "Cannon1Mk1",
+     "Cannon2A-TMk1",
+     "Cannon375mmMk1",
+     "Cannon4AUTOMk1",
+     "Cannon5VulcanMk1",
+     "Cannon6TwinAslt",
+     "Cyb-Hvywpn-Acannon",
+     "Cyb-Hvywpn-HPV",
+     "Cyb-Hvywpn-Mcannon",
+     "CyborgCannon",
+     "Laser4-PlasmaCannon"
+    ],
+    "R-Wpn-Cannon-Damage01": [
+     "Cannon1Mk1",
+     "Cannon2A-TMk1",
+     "Cannon375mmMk1",
+     "Cannon4AUTOMk1",
+     "Cannon5VulcanMk1",
+     "Cannon6TwinAslt",
+     "Cyb-Hvywpn-Acannon",
+     "Cyb-Hvywpn-HPV",
+     "Cyb-Hvywpn-Mcannon",
+     "CyborgCannon",
+     "Laser4-PlasmaCannon"
+    ],
+    "R-Wpn-Cannon-Damage02": [
+     "Cannon1Mk1",
+     "Cannon2A-TMk1",
+     "Cannon375mmMk1",
+     "Cannon4AUTOMk1",
+     "Cannon5VulcanMk1",
+     "Cannon6TwinAslt",
+     "Cyb-Hvywpn-Acannon",
+     "Cyb-Hvywpn-HPV",
+     "Cyb-Hvywpn-Mcannon",
+     "CyborgCannon",
+     "Laser4-PlasmaCannon"
+    ],
+    "R-Wpn-Cannon-Damage03": [
+     "Cannon1Mk1",
+     "Cannon2A-TMk1",
+     "Cannon375mmMk1",
+     "Cannon4AUTOMk1",
+     "Cannon5VulcanMk1",
+     "Cannon6TwinAslt",
+     "Cyb-Hvywpn-Acannon",
+     "Cyb-Hvywpn-HPV",
+     "Cyb-Hvywpn-Mcannon",
+     "CyborgCannon",
+     "Laser4-PlasmaCannon"
+    ],
+    "R-Wpn-Cannon-Damage04": [
+     "Cannon1Mk1",
+     "Cannon2A-TMk1",
+     "Cannon375mmMk1",
+     "Cannon4AUTOMk1",
+     "Cannon5VulcanMk1",
+     "Cannon6TwinAslt",
+     "Cyb-Hvywpn-Acannon",
+     "Cyb-Hvywpn-HPV",
+     "Cyb-Hvywpn-Mcannon",
+     "CyborgCannon",
+     "Laser4-PlasmaCannon"
+    ],
+    "R-Wpn-Cannon-Damage05": [
+     "Cannon1Mk1",
+     "Cannon2A-TMk1",
+     "Cannon375mmMk1",
+     "Cannon4AUTOMk1",
+     "Cannon5VulcanMk1",
+     "Cannon6TwinAslt",
+     "Cyb-Hvywpn-Acannon",
+     "Cyb-Hvywpn-HPV",
+     "Cyb-Hvywpn-Mcannon",
+     "CyborgCannon",
+     "Laser4-PlasmaCannon"
+    ],
+    "R-Wpn-Cannon-Damage06": [
+     "Cannon1Mk1",
+     "Cannon2A-TMk1",
+     "Cannon375mmMk1",
+     "Cannon4AUTOMk1",
+     "Cannon5VulcanMk1",
+     "Cannon6TwinAslt",
+     "Cyb-Hvywpn-Acannon",
+     "Cyb-Hvywpn-HPV",
+     "Cyb-Hvywpn-Mcannon",
+     "CyborgCannon",
+     "Laser4-PlasmaCannon"
+    ],
+    "R-Wpn-Cannon-Damage07": [
+     "Cannon1Mk1",
+     "Cannon2A-TMk1",
+     "Cannon375mmMk1",
+     "Cannon4AUTOMk1",
+     "Cannon5VulcanMk1",
+     "Cannon6TwinAslt",
+     "Cyb-Hvywpn-Acannon",
+     "Cyb-Hvywpn-HPV",
+     "Cyb-Hvywpn-Mcannon",
+     "CyborgCannon",
+     "Laser4-PlasmaCannon"
+    ],
+    "R-Wpn-Cannon-Damage08": [
+     "Cannon1Mk1",
+     "Cannon2A-TMk1",
+     "Cannon375mmMk1",
+     "Cannon4AUTOMk1",
+     "Cannon5VulcanMk1",
+     "Cannon6TwinAslt",
+     "Cyb-Hvywpn-Acannon",
+     "Cyb-Hvywpn-HPV",
+     "Cyb-Hvywpn-Mcannon",
+     "CyborgCannon",
+     "Laser4-PlasmaCannon"
+    ],
+    "R-Wpn-Cannon-Damage09": [
+     "Cannon1Mk1",
+     "Cannon2A-TMk1",
+     "Cannon375mmMk1",
+     "Cannon4AUTOMk1",
+     "Cannon5VulcanMk1",
+     "Cannon6TwinAslt",
+     "Cyb-Hvywpn-Acannon",
+     "Cyb-Hvywpn-HPV",
+     "Cyb-Hvywpn-Mcannon",
+     "CyborgCannon",
+     "Laser4-PlasmaCannon"
+    ],
+    "R-Wpn-Cannon-ROF01": [
+     "Cannon1Mk1",
+     "Cannon2A-TMk1",
+     "Cannon375mmMk1",
+     "Cannon4AUTOMk1",
+     "Cannon5VulcanMk1",
+     "Cannon6TwinAslt",
+     "Cyb-Hvywpn-Acannon",
+     "Cyb-Hvywpn-HPV",
+     "Cyb-Hvywpn-Mcannon",
+     "CyborgCannon",
+     "Laser4-PlasmaCannon"
+    ],
+    "R-Wpn-Cannon-ROF02": [
+     "Cannon1Mk1",
+     "Cannon2A-TMk1",
+     "Cannon375mmMk1",
+     "Cannon4AUTOMk1",
+     "Cannon5VulcanMk1",
+     "Cannon6TwinAslt",
+     "Cyb-Hvywpn-Acannon",
+     "Cyb-Hvywpn-HPV",
+     "Cyb-Hvywpn-Mcannon",
+     "CyborgCannon",
+     "Laser4-PlasmaCannon"
+    ],
+    "R-Wpn-Cannon-ROF03": [
+     "Cannon1Mk1",
+     "Cannon2A-TMk1",
+     "Cannon375mmMk1",
+     "Cannon4AUTOMk1",
+     "Cannon5VulcanMk1",
+     "Cannon6TwinAslt",
+     "Cyb-Hvywpn-Acannon",
+     "Cyb-Hvywpn-HPV",
+     "Cyb-Hvywpn-Mcannon",
+     "CyborgCannon",
+     "Laser4-PlasmaCannon"
+    ],
+    "R-Wpn-Cannon-ROF04": [
+     "Cannon1Mk1",
+     "Cannon2A-TMk1",
+     "Cannon375mmMk1",
+     "Cannon4AUTOMk1",
+     "Cannon5VulcanMk1",
+     "Cannon6TwinAslt",
+     "Cyb-Hvywpn-Acannon",
+     "Cyb-Hvywpn-HPV",
+     "Cyb-Hvywpn-Mcannon",
+     "CyborgCannon",
+     "Laser4-PlasmaCannon"
+    ],
+    "R-Wpn-Cannon-ROF05": [
+     "Cannon1Mk1",
+     "Cannon2A-TMk1",
+     "Cannon375mmMk1",
+     "Cannon4AUTOMk1",
+     "Cannon5VulcanMk1",
+     "Cannon6TwinAslt",
+     "Cyb-Hvywpn-Acannon",
+     "Cyb-Hvywpn-HPV",
+     "Cyb-Hvywpn-Mcannon",
+     "CyborgCannon",
+     "Laser4-PlasmaCannon"
+    ],
+    "R-Wpn-Cannon-ROF06": [
+     "Cannon1Mk1",
+     "Cannon2A-TMk1",
+     "Cannon375mmMk1",
+     "Cannon4AUTOMk1",
+     "Cannon5VulcanMk1",
+     "Cannon6TwinAslt",
+     "Cyb-Hvywpn-Acannon",
+     "Cyb-Hvywpn-HPV",
+     "Cyb-Hvywpn-Mcannon",
+     "CyborgCannon",
+     "Laser4-PlasmaCannon"
+    ],
+    "R-Wpn-Cannon1Mk1": [
+     "Cannon1Mk1",
+     "CyborgCannon"
+    ],
+    "R-Wpn-Cannon2Mk1": [
+     "Cannon2A-TMk1"
+    ],
+    "R-Wpn-Cannon3Mk1": [
+     "Cannon375mmMk1"
+    ],
+    "R-Wpn-Cannon4AMk1": [
+     "Cannon4AUTOMk1"
+    ],
+    "R-Wpn-Cannon5": [
+     "Cannon5VulcanMk1"
+    ],
+    "R-Wpn-Cannon6TwinAslt": [
+     "Cannon6TwinAslt"
+    ],
+    "R-Wpn-EMPCannon": [
+     "EMP-Cannon"
+    ],
+    "R-Wpn-Energy-Accuracy01": [
+     "Cyb-Hvywpn-PulseLsr",
+     "Cyb-Wpn-Laser",
+     "HeavyLaser",
+     "Laser2PULSEMk1",
+     "Laser3BEAMMk1",
+     "ParticleGun"
+    ],
+    "R-Wpn-Energy-Damage01": [
+     "Cyb-Hvywpn-PulseLsr",
+     "Cyb-Wpn-Laser",
+     "HeavyLaser",
+     "Laser2PULSEMk1",
+     "Laser3BEAMMk1",
+     "ParticleGun"
+    ],
+    "R-Wpn-Energy-Damage02": [
+     "Cyb-Hvywpn-PulseLsr",
+     "Cyb-Wpn-Laser",
+     "HeavyLaser",
+     "Laser2PULSEMk1",
+     "Laser3BEAMMk1",
+     "ParticleGun"
+    ],
+    "R-Wpn-Energy-Damage03": [
+     "Cyb-Hvywpn-PulseLsr",
+     "Cyb-Wpn-Laser",
+     "HeavyLaser",
+     "Laser2PULSEMk1",
+     "Laser3BEAMMk1",
+     "ParticleGun"
+    ],
+    "R-Wpn-Energy-ROF01": [
+     "Cyb-Hvywpn-PulseLsr",
+     "Cyb-Wpn-Laser",
+     "HeavyLaser",
+     "Laser2PULSEMk1",
+     "Laser3BEAMMk1",
+     "ParticleGun"
+    ],
+    "R-Wpn-Energy-ROF02": [
+     "Cyb-Hvywpn-PulseLsr",
+     "Cyb-Wpn-Laser",
+     "HeavyLaser",
+     "Laser2PULSEMk1",
+     "Laser3BEAMMk1",
+     "ParticleGun"
+    ],
+    "R-Wpn-Energy-ROF03": [
+     "Cyb-Hvywpn-PulseLsr",
+     "Cyb-Wpn-Laser",
+     "HeavyLaser",
+     "Laser2PULSEMk1",
+     "Laser3BEAMMk1",
+     "ParticleGun"
+    ],
+    "R-Wpn-Flame2": [
+     "Cyb-Wpn-Thermite",
+     "Flame2"
+    ],
+    "R-Wpn-Flamer-Damage01": [
+     "Cyb-Wpn-Thermite",
+     "CyborgFlamer01",
+     "Flame1Mk1",
+     "Flame2",
+     "PlasmaHeavy",
+     "PlasmiteFlamer"
+    ],
+    "R-Wpn-Flamer-Damage02": [
+     "Cyb-Wpn-Thermite",
+     "CyborgFlamer01",
+     "Flame1Mk1",
+     "Flame2",
+     "PlasmaHeavy",
+     "PlasmiteFlamer"
+    ],
+    "R-Wpn-Flamer-Damage03": [
+     "Cyb-Wpn-Thermite",
+     "CyborgFlamer01",
+     "Flame1Mk1",
+     "Flame2",
+     "PlasmaHeavy",
+     "PlasmiteFlamer"
+    ],
+    "R-Wpn-Flamer-Damage04": [
+     "Cyb-Wpn-Thermite",
+     "CyborgFlamer01",
+     "Flame1Mk1",
+     "Flame2",
+     "PlasmaHeavy",
+     "PlasmiteFlamer"
+    ],
+    "R-Wpn-Flamer-Damage05": [
+     "Cyb-Wpn-Thermite",
+     "CyborgFlamer01",
+     "Flame1Mk1",
+     "Flame2",
+     "PlasmaHeavy",
+     "PlasmiteFlamer"
+    ],
+    "R-Wpn-Flamer-Damage06": [
+     "Cyb-Wpn-Thermite",
+     "CyborgFlamer01",
+     "Flame1Mk1",
+     "Flame2",
+     "PlasmaHeavy",
+     "PlasmiteFlamer"
+    ],
+    "R-Wpn-Flamer-Damage07": [
+     "Cyb-Wpn-Thermite",
+     "CyborgFlamer01",
+     "Flame1Mk1",
+     "Flame2",
+     "PlasmaHeavy",
+     "PlasmiteFlamer"
+    ],
+    "R-Wpn-Flamer-Damage08": [
+     "Cyb-Wpn-Thermite",
+     "CyborgFlamer01",
+     "Flame1Mk1",
+     "Flame2",
+     "PlasmaHeavy",
+     "PlasmiteFlamer"
+    ],
+    "R-Wpn-Flamer-Damage09": [
+     "Cyb-Wpn-Thermite",
+     "CyborgFlamer01",
+     "Flame1Mk1",
+     "Flame2",
+     "PlasmaHeavy",
+     "PlasmiteFlamer"
+    ],
+    "R-Wpn-Flamer-ROF01": [
+     "Cyb-Wpn-Thermite",
+     "CyborgFlamer01",
+     "Flame1Mk1",
+     "Flame2",
+     "PlasmaHeavy",
+     "PlasmiteFlamer"
+    ],
+    "R-Wpn-Flamer-ROF02": [
+     "Cyb-Wpn-Thermite",
+     "CyborgFlamer01",
+     "Flame1Mk1",
+     "Flame2",
+     "PlasmaHeavy",
+     "PlasmiteFlamer"
+    ],
+    "R-Wpn-Flamer-ROF03": [
+     "Cyb-Wpn-Thermite",
+     "CyborgFlamer01",
+     "Flame1Mk1",
+     "Flame2",
+     "PlasmaHeavy",
+     "PlasmiteFlamer"
+    ],
+    "R-Wpn-Flamer01Mk1": [
+     "CyborgFlamer01",
+     "Flame1Mk1"
+    ],
+    "R-Wpn-HeavyPlasmaLauncher": [
+     "PlasmaHeavy"
+    ],
+    "R-Wpn-Howitzer-Accuracy01": [
+     "Howitzer-Incendiary",
+     "Howitzer03-Rot",
+     "Howitzer105Mk1",
+     "Howitzer150Mk1"
+    ],
+    "R-Wpn-Howitzer-Accuracy02": [
+     "Howitzer-Incendiary",
+     "Howitzer03-Rot",
+     "Howitzer105Mk1",
+     "Howitzer150Mk1"
+    ],
+    "R-Wpn-Howitzer-Accuracy03": [
+     "Howitzer-Incendiary",
+     "Howitzer03-Rot",
+     "Howitzer105Mk1",
+     "Howitzer150Mk1"
+    ],
+    "R-Wpn-Howitzer-Damage01": [
+     "Howitzer-Incendiary",
+     "Howitzer03-Rot",
+     "Howitzer105Mk1",
+     "Howitzer150Mk1"
+    ],
+    "R-Wpn-Howitzer-Damage02": [
+     "Howitzer-Incendiary",
+     "Howitzer03-Rot",
+     "Howitzer105Mk1",
+     "Howitzer150Mk1"
+    ],
+    "R-Wpn-Howitzer-Damage03": [
+     "Howitzer-Incendiary",
+     "Howitzer03-Rot",
+     "Howitzer105Mk1",
+     "Howitzer150Mk1"
+    ],
+    "R-Wpn-Howitzer-Damage04": [
+     "Howitzer-Incendiary",
+     "Howitzer03-Rot",
+     "Howitzer105Mk1",
+     "Howitzer150Mk1"
+    ],
+    "R-Wpn-Howitzer-Damage05": [
+     "Howitzer-Incendiary",
+     "Howitzer03-Rot",
+     "Howitzer105Mk1",
+     "Howitzer150Mk1"
+    ],
+    "R-Wpn-Howitzer-Damage06": [
+     "Howitzer-Incendiary",
+     "Howitzer03-Rot",
+     "Howitzer105Mk1",
+     "Howitzer150Mk1"
+    ],
+    "R-Wpn-Howitzer-Incendiary": [
+     "Howitzer-Incendiary"
+    ],
+    "R-Wpn-Howitzer-ROF01": [
+     "Howitzer-Incendiary",
+     "Howitzer03-Rot",
+     "Howitzer105Mk1",
+     "Howitzer150Mk1"
+    ],
+    "R-Wpn-Howitzer-ROF02": [
+     "Howitzer-Incendiary",
+     "Howitzer03-Rot",
+     "Howitzer105Mk1",
+     "Howitzer150Mk1"
+    ],
+    "R-Wpn-Howitzer-ROF03": [
+     "Howitzer-Incendiary",
+     "Howitzer03-Rot",
+     "Howitzer105Mk1",
+     "Howitzer150Mk1"
+    ],
+    "R-Wpn-Howitzer-ROF04": [
+     "Howitzer-Incendiary",
+     "Howitzer03-Rot",
+     "Howitzer105Mk1",
+     "Howitzer150Mk1"
+    ],
+    "R-Wpn-Howitzer03-Rot": [
+     "Howitzer03-Rot"
+    ],
+    "R-Wpn-HowitzerMk1": [
+     "Howitzer105Mk1"
+    ],
+    "R-Wpn-HvArtMissile": [
+     "Missile-HvyArt"
+    ],
+    "R-Wpn-HvyHowitzer": [
+     "Howitzer150Mk1"
+    ],
+    "R-Wpn-HvyLaser": [
+     "HeavyLaser"
+    ],
+    "R-Wpn-ParticleGun": [
+     "ParticleGun"
+    ],
+    "R-Wpn-Laser01": [
+     "Cyb-Wpn-Laser",
+     "Laser3BEAMMk1"
+    ],
+    "R-Wpn-Laser02": [
+     "Laser2PULSEMk1"
+    ],
+    "R-Wpn-MG-Damage01": [
+     "CyborgChaingun",
+     "CyborgRotMG",
+     "MG1Mk1",
+     "MG2Mk1",
+     "MG3Mk1",
+     "MG4ROTARYMk1",
+     "MG5TWINROTARY"
+    ],
+    "R-Wpn-MG-Damage02": [
+     "CyborgChaingun",
+     "CyborgRotMG",
+     "MG1Mk1",
+     "MG2Mk1",
+     "MG3Mk1",
+     "MG4ROTARYMk1",
+     "MG5TWINROTARY"
+    ],
+    "R-Wpn-MG-Damage03": [
+     "CyborgChaingun",
+     "CyborgRotMG",
+     "MG1Mk1",
+     "MG2Mk1",
+     "MG3Mk1",
+     "MG4ROTARYMk1",
+     "MG5TWINROTARY"
+    ],
+    "R-Wpn-MG-Damage04": [
+     "CyborgChaingun",
+     "CyborgRotMG",
+     "MG1Mk1",
+     "MG2Mk1",
+     "MG3Mk1",
+     "MG4ROTARYMk1",
+     "MG5TWINROTARY"
+    ],
+    "R-Wpn-MG-Damage05": [
+     "CyborgChaingun",
+     "CyborgRotMG",
+     "MG1Mk1",
+     "MG2Mk1",
+     "MG3Mk1",
+     "MG4ROTARYMk1",
+     "MG5TWINROTARY"
+    ],
+    "R-Wpn-MG-Damage06": [
+     "CyborgChaingun",
+     "CyborgRotMG",
+     "MG1Mk1",
+     "MG2Mk1",
+     "MG3Mk1",
+     "MG4ROTARYMk1",
+     "MG5TWINROTARY"
+    ],
+    "R-Wpn-MG-Damage07": [
+     "CyborgChaingun",
+     "CyborgRotMG",
+     "MG1Mk1",
+     "MG2Mk1",
+     "MG3Mk1",
+     "MG4ROTARYMk1",
+     "MG5TWINROTARY"
+    ],
+    "R-Wpn-MG-Damage08": [
+     "CyborgChaingun",
+     "CyborgRotMG",
+     "MG1Mk1",
+     "MG2Mk1",
+     "MG3Mk1",
+     "MG4ROTARYMk1",
+     "MG5TWINROTARY"
+    ],
+    "R-Wpn-MG-Damage09": [
+     "CyborgChaingun",
+     "CyborgRotMG",
+     "MG1Mk1",
+     "MG2Mk1",
+     "MG3Mk1",
+     "MG4ROTARYMk1",
+     "MG5TWINROTARY"
+    ],
+    "R-Wpn-MG-Damage10": [
+     "CyborgChaingun",
+     "CyborgRotMG",
+     "MG1Mk1",
+     "MG2Mk1",
+     "MG3Mk1",
+     "MG4ROTARYMk1",
+     "MG5TWINROTARY"
+    ],
+    "R-Wpn-MG-ROF01": [
+     "CyborgChaingun",
+     "CyborgRotMG",
+     "MG1Mk1",
+     "MG2Mk1",
+     "MG3Mk1",
+     "MG4ROTARYMk1",
+     "MG5TWINROTARY"
+    ],
+    "R-Wpn-MG-ROF02": [
+     "CyborgChaingun",
+     "CyborgRotMG",
+     "MG1Mk1",
+     "MG2Mk1",
+     "MG3Mk1",
+     "MG4ROTARYMk1",
+     "MG5TWINROTARY"
+    ],
+    "R-Wpn-MG-ROF03": [
+     "CyborgChaingun",
+     "CyborgRotMG",
+     "MG1Mk1",
+     "MG2Mk1",
+     "MG3Mk1",
+     "MG4ROTARYMk1",
+     "MG5TWINROTARY"
+    ],
+    "R-Wpn-MG1Mk1": [
+     "CyborgChaingun",
+     "MG1Mk1"
+    ],
+    "R-Wpn-MG2Mk1": [
+     "MG2Mk1"
+    ],
+    "R-Wpn-MG3Mk1": [
+     "MG3Mk1"
+    ],
+    "R-Wpn-MG4": [
+     "CyborgRotMG",
+     "MG4ROTARYMk1"
+    ],
+    "R-Wpn-MG5": [
+     "MG5TWINROTARY"
+    ],
+    "R-Wpn-MdArtMissile": [
+     "Missile-MdArt"
+    ],
+    "R-Wpn-Missile-Accuracy01": [
+     "Cyb-Hvywpn-A-T",
+     "Cyb-Wpn-Atmiss",
+     "Missile-A-T",
+     "Missile-HvyArt",
+     "Missile-MdArt"
+    ],
+    "R-Wpn-Missile-Accuracy02": [
+     "Cyb-Hvywpn-A-T",
+     "Cyb-Wpn-Atmiss",
+     "Missile-A-T",
+     "Missile-HvyArt",
+     "Missile-MdArt"
+    ],
+    "R-Wpn-Missile-Damage01": [
+     "Cyb-Hvywpn-A-T",
+     "Cyb-Wpn-Atmiss",
+     "Missile-A-T",
+     "Missile-HvyArt",
+     "Missile-MdArt"
+    ],
+    "R-Wpn-Missile-Damage02": [
+     "Cyb-Hvywpn-A-T",
+     "Cyb-Wpn-Atmiss",
+     "Missile-A-T",
+     "Missile-HvyArt",
+     "Missile-MdArt"
+    ],
+    "R-Wpn-Missile-Damage03": [
+     "Cyb-Hvywpn-A-T",
+     "Cyb-Wpn-Atmiss",
+     "Missile-A-T",
+     "Missile-HvyArt",
+     "Missile-MdArt"
+    ],
+    "R-Wpn-Missile-ROF01": [
+     "Cyb-Hvywpn-A-T",
+     "Cyb-Wpn-Atmiss",
+     "Missile-A-T",
+     "Missile-HvyArt",
+     "Missile-MdArt"
+    ],
+    "R-Wpn-Missile-ROF02": [
+     "Cyb-Hvywpn-A-T",
+     "Cyb-Wpn-Atmiss",
+     "Missile-A-T",
+     "Missile-HvyArt",
+     "Missile-MdArt"
+    ],
+    "R-Wpn-Missile-ROF03": [
+     "Cyb-Hvywpn-A-T",
+     "Cyb-Wpn-Atmiss",
+     "Missile-A-T",
+     "Missile-HvyArt",
+     "Missile-MdArt"
+    ],
+    "R-Wpn-Missile2A-T": [
+     "Cyb-Wpn-Atmiss",
+     "Missile-A-T"
+    ],
+    "R-Wpn-Mortar-Acc01": [
+     "Cyb-Wpn-Grenade",
+     "Mortar-Incendiary",
+     "Mortar1Mk1",
+     "Mortar2Mk1",
+     "Mortar3ROTARYMk1"
+    ],
+    "R-Wpn-Mortar-Acc02": [
+     "Cyb-Wpn-Grenade",
+     "Mortar-Incendiary",
+     "Mortar1Mk1",
+     "Mortar2Mk1",
+     "Mortar3ROTARYMk1"
+    ],
+    "R-Wpn-Mortar-Acc03": [
+     "Cyb-Wpn-Grenade",
+     "Mortar-Incendiary",
+     "Mortar1Mk1",
+     "Mortar2Mk1",
+     "Mortar3ROTARYMk1"
+    ],
+    "R-Wpn-Mortar-Damage01": [
+     "Cyb-Wpn-Grenade",
+     "Mortar-Incendiary",
+     "Mortar1Mk1",
+     "Mortar2Mk1",
+     "Mortar3ROTARYMk1"
+    ],
+    "R-Wpn-Mortar-Damage02": [
+     "Cyb-Wpn-Grenade",
+     "Mortar-Incendiary",
+     "Mortar1Mk1",
+     "Mortar2Mk1",
+     "Mortar3ROTARYMk1"
+    ],
+    "R-Wpn-Mortar-Damage03": [
+     "Cyb-Wpn-Grenade",
+     "Mortar-Incendiary",
+     "Mortar1Mk1",
+     "Mortar2Mk1",
+     "Mortar3ROTARYMk1"
+    ],
+    "R-Wpn-Mortar-Damage04": [
+     "Cyb-Wpn-Grenade",
+     "Mortar-Incendiary",
+     "Mortar1Mk1",
+     "Mortar2Mk1",
+     "Mortar3ROTARYMk1"
+    ],
+    "R-Wpn-Mortar-Damage05": [
+     "Cyb-Wpn-Grenade",
+     "Mortar-Incendiary",
+     "Mortar1Mk1",
+     "Mortar2Mk1",
+     "Mortar3ROTARYMk1"
+    ],
+    "R-Wpn-Mortar-Damage06": [
+     "Cyb-Wpn-Grenade",
+     "Mortar-Incendiary",
+     "Mortar1Mk1",
+     "Mortar2Mk1",
+     "Mortar3ROTARYMk1"
+    ],
+    "R-Wpn-Mortar-Incendiary": [
+     "Mortar-Incendiary"
+    ],
+    "R-Wpn-Mortar-ROF01": [
+     "Cyb-Wpn-Grenade",
+     "Mortar-Incendiary",
+     "Mortar1Mk1",
+     "Mortar2Mk1",
+     "Mortar3ROTARYMk1"
+    ],
+    "R-Wpn-Mortar-ROF02": [
+     "Cyb-Wpn-Grenade",
+     "Mortar-Incendiary",
+     "Mortar1Mk1",
+     "Mortar2Mk1",
+     "Mortar3ROTARYMk1"
+    ],
+    "R-Wpn-Mortar-ROF03": [
+     "Cyb-Wpn-Grenade",
+     "Mortar-Incendiary",
+     "Mortar1Mk1",
+     "Mortar2Mk1",
+     "Mortar3ROTARYMk1"
+    ],
+    "R-Wpn-Mortar-ROF04": [
+     "Cyb-Wpn-Grenade",
+     "Mortar-Incendiary",
+     "Mortar1Mk1",
+     "Mortar2Mk1",
+     "Mortar3ROTARYMk1"
+    ],
+    "R-Wpn-Mortar01Lt": [
+     "Cyb-Wpn-Grenade",
+     "Mortar1Mk1"
+    ],
+    "R-Wpn-Mortar02Hvy": [
+     "Mortar2Mk1"
+    ],
+    "R-Wpn-Mortar3": [
+     "Mortar3ROTARYMk1"
+    ],
+    "R-Wpn-MortarEMP": [
+     "MortarEMP"
+    ],
+    "R-Wpn-PlasmaCannon": [
+     "Laser4-PlasmaCannon"
+    ],
+    "R-Wpn-Plasmite-Flamer": [
+     "PlasmiteFlamer"
+    ],
+    "R-Wpn-Rail-Accuracy01": [
+     "Cyb-Hvywpn-RailGunner",
+     "Cyb-Wpn-Rail1",
+     "RailGun1Mk1",
+     "RailGun2Mk1",
+     "RailGun3Mk1"
+    ],
+    "R-Wpn-Rail-Damage01": [
+     "Cyb-Hvywpn-RailGunner",
+     "Cyb-Wpn-Rail1",
+     "RailGun1Mk1",
+     "RailGun2Mk1",
+     "RailGun3Mk1"
+    ],
+    "R-Wpn-Rail-Damage02": [
+     "Cyb-Hvywpn-RailGunner",
+     "Cyb-Wpn-Rail1",
+     "RailGun1Mk1",
+     "RailGun2Mk1",
+     "RailGun3Mk1"
+    ],
+    "R-Wpn-Rail-Damage03": [
+     "Cyb-Hvywpn-RailGunner",
+     "Cyb-Wpn-Rail1",
+     "RailGun1Mk1",
+     "RailGun2Mk1",
+     "RailGun3Mk1"
+    ],
+    "R-Wpn-Rail-ROF01": [
+     "Cyb-Hvywpn-RailGunner",
+     "Cyb-Wpn-Rail1",
+     "RailGun1Mk1",
+     "RailGun2Mk1",
+     "RailGun3Mk1"
+    ],
+    "R-Wpn-Rail-ROF02": [
+     "Cyb-Hvywpn-RailGunner",
+     "Cyb-Wpn-Rail1",
+     "RailGun1Mk1",
+     "RailGun2Mk1",
+     "RailGun3Mk1"
+    ],
+    "R-Wpn-Rail-ROF03": [
+     "Cyb-Hvywpn-RailGunner",
+     "Cyb-Wpn-Rail1",
+     "RailGun1Mk1",
+     "RailGun2Mk1",
+     "RailGun3Mk1"
+    ],
+    "R-Wpn-RailGun01": [
+     "Cyb-Wpn-Rail1",
+     "RailGun1Mk1"
+    ],
+    "R-Wpn-RailGun02": [
+     "RailGun2Mk1"
+    ],
+    "R-Wpn-RailGun03": [
+     "RailGun3Mk1"
+    ],
+    "R-Wpn-Rocket-Accuracy01": [
+     "Cyb-Hvywpn-TK",
+     "CyborgRocket",
+     "Rocket-BB",
+     "Rocket-HvyA-T",
+     "Rocket-IDF",
+     "Rocket-LtA-T",
+     "Rocket-MRL",
+     "Rocket-MRL-Hvy",
+     "Rocket-Pod"
+    ],
+    "R-Wpn-Rocket-Accuracy02": [
+     "Cyb-Hvywpn-TK",
+     "CyborgRocket",
+     "Rocket-BB",
+     "Rocket-HvyA-T",
+     "Rocket-IDF",
+     "Rocket-LtA-T",
+     "Rocket-MRL",
+     "Rocket-MRL-Hvy",
+     "Rocket-Pod"
+    ],
+    "R-Wpn-Rocket-Damage01": [
+     "Cyb-Hvywpn-TK",
+     "CyborgRocket",
+     "Rocket-BB",
+     "Rocket-HvyA-T",
+     "Rocket-IDF",
+     "Rocket-LtA-T",
+     "Rocket-MRL",
+     "Rocket-MRL-Hvy",
+     "Rocket-Pod"
+    ],
+    "R-Wpn-Rocket-Damage02": [
+     "Cyb-Hvywpn-TK",
+     "CyborgRocket",
+     "Rocket-BB",
+     "Rocket-HvyA-T",
+     "Rocket-IDF",
+     "Rocket-LtA-T",
+     "Rocket-MRL",
+     "Rocket-MRL-Hvy",
+     "Rocket-Pod"
+    ],
+    "R-Wpn-Rocket-Damage03": [
+     "Cyb-Hvywpn-TK",
+     "CyborgRocket",
+     "Rocket-BB",
+     "Rocket-HvyA-T",
+     "Rocket-IDF",
+     "Rocket-LtA-T",
+     "Rocket-MRL",
+     "Rocket-MRL-Hvy",
+     "Rocket-Pod"
+    ],
+    "R-Wpn-Rocket-Damage04": [
+     "Cyb-Hvywpn-TK",
+     "CyborgRocket",
+     "Rocket-BB",
+     "Rocket-HvyA-T",
+     "Rocket-IDF",
+     "Rocket-LtA-T",
+     "Rocket-MRL",
+     "Rocket-MRL-Hvy",
+     "Rocket-Pod"
+    ],
+    "R-Wpn-Rocket-Damage05": [
+     "Cyb-Hvywpn-TK",
+     "CyborgRocket",
+     "Rocket-BB",
+     "Rocket-HvyA-T",
+     "Rocket-IDF",
+     "Rocket-LtA-T",
+     "Rocket-MRL",
+     "Rocket-MRL-Hvy",
+     "Rocket-Pod"
+    ],
+    "R-Wpn-Rocket-Damage06": [
+     "Cyb-Hvywpn-TK",
+     "CyborgRocket",
+     "Rocket-BB",
+     "Rocket-HvyA-T",
+     "Rocket-IDF",
+     "Rocket-LtA-T",
+     "Rocket-MRL",
+     "Rocket-MRL-Hvy",
+     "Rocket-Pod"
+    ],
+    "R-Wpn-Rocket-Damage07": [
+     "Cyb-Hvywpn-TK",
+     "CyborgRocket",
+     "Rocket-BB",
+     "Rocket-HvyA-T",
+     "Rocket-IDF",
+     "Rocket-LtA-T",
+     "Rocket-MRL",
+     "Rocket-MRL-Hvy",
+     "Rocket-Pod"
+    ],
+    "R-Wpn-Rocket-Damage08": [
+     "Cyb-Hvywpn-TK",
+     "CyborgRocket",
+     "Rocket-BB",
+     "Rocket-HvyA-T",
+     "Rocket-IDF",
+     "Rocket-LtA-T",
+     "Rocket-MRL",
+     "Rocket-MRL-Hvy",
+     "Rocket-Pod"
+    ],
+    "R-Wpn-Rocket-Damage09": [
+     "Cyb-Hvywpn-TK",
+     "CyborgRocket",
+     "Rocket-BB",
+     "Rocket-HvyA-T",
+     "Rocket-IDF",
+     "Rocket-LtA-T",
+     "Rocket-MRL",
+     "Rocket-MRL-Hvy",
+     "Rocket-Pod"
+    ],
+    "R-Wpn-Rocket-ROF01": [
+     "Cyb-Hvywpn-TK",
+     "CyborgRocket",
+     "Rocket-BB",
+     "Rocket-HvyA-T",
+     "Rocket-IDF",
+     "Rocket-LtA-T",
+     "Rocket-MRL",
+     "Rocket-MRL-Hvy",
+     "Rocket-Pod"
+    ],
+    "R-Wpn-Rocket-ROF02": [
+     "Cyb-Hvywpn-TK",
+     "CyborgRocket",
+     "Rocket-BB",
+     "Rocket-HvyA-T",
+     "Rocket-IDF",
+     "Rocket-LtA-T",
+     "Rocket-MRL",
+     "Rocket-MRL-Hvy",
+     "Rocket-Pod"
+    ],
+    "R-Wpn-Rocket-ROF03": [
+     "Cyb-Hvywpn-TK",
+     "CyborgRocket",
+     "Rocket-BB",
+     "Rocket-HvyA-T",
+     "Rocket-IDF",
+     "Rocket-LtA-T",
+     "Rocket-MRL",
+     "Rocket-MRL-Hvy",
+     "Rocket-Pod"
+    ],
+    "R-Wpn-Rocket01-LtAT": [
+     "CyborgRocket",
+     "Rocket-LtA-T"
+    ],
+    "R-Wpn-Rocket02-MRL": [
+     "Rocket-MRL"
+    ],
+    "R-Wpn-Rocket02-MRLHvy": [
+     "Rocket-MRL-Hvy"
+    ],
+    "R-Wpn-Rocket03-HvAT": [
+     "Rocket-BB"
+    ],
+    "R-Wpn-Rocket05-MiniPod": [
+     "Rocket-Pod"
+    ],
+    "R-Wpn-Rocket06-IDF": [
+     "Rocket-IDF"
+    ],
+    "R-Wpn-Rocket07-Tank-Killer": [
+     "Rocket-HvyA-T"
+    ],
+    "R-Wpn-RocketSlow-Accuracy01": [
+     "Cyb-Hvywpn-TK",
+     "CyborgRocket",
+     "Rocket-BB",
+     "Rocket-HvyA-T",
+     "Rocket-IDF",
+     "Rocket-LtA-T",
+     "Rocket-MRL",
+     "Rocket-MRL-Hvy",
+     "Rocket-Pod"
+    ],
+    "R-Wpn-RocketSlow-Accuracy02": [
+     "Cyb-Hvywpn-TK",
+     "CyborgRocket",
+     "Rocket-BB",
+     "Rocket-HvyA-T",
+     "Rocket-IDF",
+     "Rocket-LtA-T",
+     "Rocket-MRL",
+     "Rocket-MRL-Hvy",
+     "Rocket-Pod"
+    ]
+   },
+   "adapt": 145,
+   "transfer": 180,
+   "loss": 0.45,
+   "scale": 220,
+   "shared": 0.33,
+   "study": 1.6,
+   "model": {
+    "Cannon1Mk1": [
+     0.00046138041928899627,
+     0.0009540697068844053,
+     -0.0004386678580209696,
+     -0.0006264246146990586,
+     0.0004193685636756164,
+     -0.0005526426115274007,
+     -0.001204460530546526,
+     -0.00019297811042019546,
+     0.0011274706185745217,
+     -0.004503050609881319,
+     -0.0014674342543502701
+    ],
+    "CyborgChaingun": [
+     0.005461920832466668,
+     -0.0016822950042417809,
+     -0.0056367538620685125,
+     -0.003668680379396959,
+     -0.009926733045111397,
+     -0.0007685700182202136,
+     0.0027466891673807534,
+     0.000561307114445459,
+     -0.0028125882479408167,
+     0.004716760337714124,
+     -0.006700835526716204
+    ],
+    "CyborgFlamer01": [
+     0.00207295590196949,
+     -0.005727651669561033,
+     0.0029034937816948673,
+     -0.0010507816967099603,
+     -0.002425569435523269,
+     -0.0006618188374178627,
+     -0.0004898301030604197,
+     0.0010119692165866648,
+     -0.0003200650534243045,
+     -0.0014546913705485685,
+     -0.00045726513331246013
+    ],
+    "MG2Mk1": [
+     -0.0003868923197922203,
+     0.0010150564869551935,
+     0.00456589010621343,
+     -0.0035036759541295336,
+     -0.00454180052132587,
+     -0.0005986552291961339,
+     -0.0006707969511852412,
+     0.001891529970612341,
+     -0.0007172085263553174,
+     0.003403998017400595,
+     -0.0029906989388441413
+    ],
+    "Rocket-MRL": [
+     -0.000741225439546639,
+     0.0005114449057675554,
+     0.0029226706306896212,
+     -0.0008428989854018087,
+     0.00048269607092767813,
+     0.0017475988926147796,
+     1.2450815776814811e-05,
+     0.0007386947248723054,
+     0.0008056876871035635,
+     -0.0042296495674498304,
+     0.0004171729592584335
+    ],
+    "Rocket-Pod": [
+     -0.0003737694668515877,
+     0.0045625759750381155,
+     -0.0019844813016233797,
+     -0.0021878905938568166,
+     0.00022333999254819936,
+     0.0007844684444554674,
+     -0.0011632924073665726,
+     0.0007149429197071085,
+     0.003638798377507981,
+     -0.0060481895668570256,
+     -0.003780509202645034
+    ],
+    "MG1Mk1": [
+     0.0003500540593915154,
+     -0.0014856581614644763,
+     0.0023396068299825143,
+     -0.001344378143876699,
+     -0.003796714245998232,
+     -0.000948388878097407,
+     0.0010018119239275924,
+     0.0005682981253176597,
+     5.837177969170333e-05,
+     -0.00015360436052715837,
+     -0.00026821420228740483
+    ],
+    "Flame1Mk1": [
+     0.00040862473968885076,
+     -0.0014176662164583353,
+     0.00039883216848596303,
+     -0.0003717353891474935,
+     -7.701140675921148e-05,
+     -0.0010759824757865409,
+     0.00011061011477909652,
+     0.0002471079648945847,
+     0.0002507685409280794,
+     -0.00047569379997225957,
+     -0.0005867798647296273
+    ],
+    "Cyb-Wpn-Grenade": [
+     0.0008942189999079754,
+     -0.00022358382200105172,
+     -0.0026839339579044974,
+     0.0007919003623738617,
+     -0.0012679446659135674,
+     0.004422190987235265,
+     0.0005865906067425066,
+     0.0001400076518652826,
+     -0.0002304161037970237,
+     -0.0015210949202351335,
+     0.001358432557135112
+    ],
+    "Mortar1Mk1": [
+     0.00030144832749033233,
+     -0.001411546914662179,
+     0.00012200530801006679,
+     0.00043600029526869293,
+     0.0006456659393324661,
+     0.006410304614139393,
+     -0.001907248079528006,
+     0.0002656308911396473,
+     -8.7724285741172e-05,
+     -0.0035075050751245535,
+     0.000868608121558128
+    ],
+    "CyborgCannon": [
+     0.0005473845342261504,
+     0.0005067478901654102,
+     -0.001684574882576625,
+     -0.000719692280122539,
+     -0.0011967282556848702,
+     -0.0008291589641450338,
+     0.0008484607515811884,
+     -0.0004233789602030339,
+     -0.0007284270433002959,
+     0.0008897884915810336,
+     -0.0017657150060194013
+    ],
+    "MG3Mk1": [
+     0.0013241976915127048,
+     0.002267186292268455,
+     0.0009430574260758358,
+     -0.0001186119513138361,
+     -0.00034677230674703616,
+     -0.00268741444824476,
+     0.0015102578888163895,
+     0.0003450131631255735,
+     0.0011307555044086344,
+     0.0019221567849908236,
+     -0.0012208773419368213
+    ],
+    "Rocket-LtA-T": [
+     -0.0001193162467320809,
+     0.0008498281896120678,
+     0.0006262634453295208,
+     -0.00045799708207884277,
+     7.632202430711901e-05,
+     -0.0018053670776517305,
+     0.00024338700927203742,
+     -0.0001986551326192377,
+     -0.0002349710558848337,
+     0.0006205814964642779,
+     -0.0006149362389849394
+    ],
+    "CyborgRocket": [
+     0.0009968012884267147,
+     0.0010789519530066596,
+     -0.0012288783145369816,
+     -0.0001684773409057665,
+     -0.0007545031717387206,
+     -0.001954282155193117,
+     0.0016994552247946194,
+     0.0001598459434011979,
+     0.0005213928976943016,
+     0.001677706681707915,
+     -0.0008322347032684654
+    ],
+    "Cyb-Hvywpn-Mcannon": [
+     -0.0007712395695010574,
+     -5.141597130006205e-06,
+     -0.0007712395695010565,
+     -0.00028544902035244294,
+     -1.8936685858284008e-05,
+     -0.0019020184535912883,
+     -0.00027628184546865317,
+     -0.0003734591180319861,
+     -0.0006559246751769478,
+     -7.69343150416324e-05,
+     -0.00044033516175867246
+    ]
+   }
+  },
+  "mixture": {
+   "machine_gun": 0.5392860568949343,
+   "cannon": 0.01314605985905733,
+   "volley": 0.2461906783735695,
+   "arc": 0.06233529437476711,
+   "screen": 0.08342239870197721,
+   "formation": 0.05561951179569457
+  },
+  "trained": [
+   "online",
+   "explorer"
+  ]
+ },
+ "model": "round2",
+ "parent": "online",
+ "controller": "adaptive.js"
+}
